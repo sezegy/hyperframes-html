@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 架构 · 找图+批注演示</title><style>
+:root{--acc:#B5CCF3;--soft:#DCE8FF;--soft2:#EAF2FF;--line:#D5E2F7;--ink:#1A2740;--ink2:#3E5C8A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"微软雅黑",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#F4F8FF,#EAF2FF);line-height:1.7;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+.kick{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--ink2)}
+h1{font-size:24px;margin:6px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 30px rgba(181,204,243,.25);margin-bottom:20px}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stage svg.base{width:100%;height:auto;display:block}
+.anno{position:absolute;inset:0;pointer-events:none}
+.anno svg{width:100%;height:100%;overflow:visible}
+.hs{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid #fff;box-shadow:0 0 0 2px var(--acc),0 4px 12px rgba(91,141,217,.5);cursor:pointer;pointer-events:auto;transition:transform .15s}
+.hs:hover{transform:translate(-50%,-50%) scale(1.3);z-index:5}
+.hs .tip{position:absolute;bottom:130%;left:50%;transform:translateX(-50%) scale(.9);opacity:0;width:240px;background:#1A2740;color:#EAF2FF;font-size:12px;line-height:1.6;padding:10px 12px;border-radius:10px;transition:.15s;pointer-events:none}
+.hs:hover .tip{opacity:1;transform:translateX(-50%) scale(1)}
+.hs .tip b{color:var(--acc);display:block;margin-bottom:3px}
+.lead{stroke:#5B8DD9;stroke-width:1.5;fill:none;opacity:.7}
+.flow{stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:7 7;animation:dash 1.2s linear infinite;opacity:.85}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.flow-label{position:absolute;font-size:11px;color:var(--ink2);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;padding:2px 8px;transform:translate(-50%,-50%);white-space:nowrap}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:3px;border-radius:2px;display:inline-block}
+.body p{margin:10px 0;color:var(--ink2);font-size:14px}
+.seg{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 14px;border-radius:10px}
+.seg b{flex:none;font-size:12px;color:#fff;border-radius:6px;padding:2px 8px}
+.seg.what{background:#F4F8FF}.seg.what b{background:#5B8DD9}
+.seg.why{background:#FFF8EC}.seg.why b{background:#E5A22E}
+.seg.pit{background:#F6F1FF}.seg.pit b{background:#8E7CC3}
+.term{background:var(--soft);border-bottom:2px dotted var(--acc);cursor:pointer;position:relative;font-weight:600;color:var(--ink);padding:0 2px;border-radius:3px}
+.term:hover::after{content:attr(data-def);position:absolute;left:0;top:calc(100% + 6px);z-index:9;width:280px;background:#1A2740;color:#EAF2FF;font-size:12px;font-weight:400;padding:10px 12px;border-radius:10px}
+.qa details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#FBFDFF}
+.qa summary{cursor:pointer;font-size:13.5px;font-weight:700}
+.qa .ans{font-size:13px;color:var(--ink2);margin-top:8px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:8px}
+.tag.recite{background:var(--soft2);color:#5B8DD9}.tag.why{background:#FFF4E0;color:#C77E12}.tag.apply{background:#EAF7EF;color:#2E8B57}
+.src{font-size:11px;color:#8FA8DC;margin-top:14px}
+</style></head>
+<body><div class="wrap">
+<div class="kick">找图 + 批注 · 效果演示</div>
+<h1>MCP 架构学习（底图来自官方规范 + 批注层叠加）</h1>
+
+<div class="card">
+<div class="stage">
+  <svg class="base" viewBox="0 0 880 560"> viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" font-family="微软雅黑">
+<rect width="880" height="560" fill="#FFFFFF"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8FA8DC"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B8DD9"/></marker>
+<marker id="arrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E5A22E"/></marker>
+<marker id="arrowC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8E7CC3"/></marker>
+</defs>
+<g stroke="#D5E2F7" fill="#F7FAFF" stroke-width="1.5">
+<rect x="60" y="90" width="250" height="130" rx="10"/>
+<rect x="60" y="260" width="250" height="210" rx="10"/>
+<rect x="620" y="260" width="180" height="210" rx="10"/>
+</g>
+<g font-size="13" fill="#8FA8DC" text-anchor="middle">
+<text x="185" y="110">应用宿主进程</text>
+<text x="185" y="280">本机</text>
+<text x="710" y="280">互联网</text>
+</g>
+<g stroke="#5B8DD9" stroke-width="2" fill="#EAF2FF">
+<rect x="85" y="130" width="90" height="46" rx="8"/>
+<rect x="215" y="130" width="80" height="46" rx="8"/>
+<rect x="215" y="305" width="80" height="50" rx="8"/>
+<rect x="660" y="305" width="90" height="50" rx="8"/>
+</g>
+<g stroke="#E5A22E" stroke-width="2" fill="#FFF4E0">
+<rect x="85" y="400" width="80" height="46" rx="8"/>
+<rect x="215" y="400" width="80" height="46" rx="8"/>
+<rect x="660" y="400" width="90" height="46" rx="8"/>
+</g>
+<g font-size="13" fill="#1A2740" text-anchor="middle" stroke="none">
+<text x="130" y="157">Host</text>
+<text x="255" y="157">Client 1</text>
+<text x="255" y="326">Server 1</text>
+<text x="705" y="326">Server 3</text>
+<text x="125" y="427">资源 A</text>
+<text x="255" y="427">资源 B</text>
+<text x="705" y="427">资源 C</text>
+</g>
+<g font-size="11" fill="#3E5C8A" text-anchor="middle" stroke="none">
+<text x="255" y="345">文件/Git</text>
+<text x="705" y="345">外部API</text>
+</g>
+<g stroke="#8FA8DC" stroke-width="1.5" fill="none">
+<path d="M175 153 L215 153" marker-end="url(#arrow)"/>
+<path d="M255 176 L255 305" marker-end="url(#arrow)"/>
+<path d="M255 355 L255 400" marker-end="url(#arrow)"/>
+<path d="M705 355 L705 400" marker-end="url(#arrow)"/>
+</g>
+</svg>
+  <div class="anno"><svg viewBox="0 0 880 560"><path class="lead" d="M 130 150 L 100 124"/><path class="lead" d="M 258 150 L 288 124"/><path class="lead" d="M 258 330 L 288 304"/><path class="lead" d="M 130 430 L 100 404"/><path class="lead" d="M 700 330 L 730 304"/><path class="lead" d="M 700 430 L 730 404"/><path class="flow" stroke="#5B8DD9" d="M 220 155 C 240 155 250 155 258 155" marker-end="url(#arrowA)"/><path class="flow" stroke="#E5A22E" d="M 258 180 C 258 240 258 280 258 320" marker-end="url(#arrowB)"/><path class="flow" stroke="#8E7CC3" d="M 240 350 C 200 370 170 400 160 420" marker-end="url(#arrowC)"/></svg></div>
+  <div class="hs" style="left:14.8%;top:26.8%"><span class="tip"><b>Host 宿主</b>容器与协调者：管理多个 Client 的生命周期、权限与安全策略</span></div><div class="hs" style="left:29.3%;top:26.8%"><span class="tip"><b>Client 1</b>与 Server 1 一对一连接，路由协议消息</span></div><div class="hs" style="left:29.3%;top:58.9%"><span class="tip"><b>Server 1（文件/Git）</b>本地 MCP 服务器：暴露资源、工具、提示</span></div><div class="hs" style="left:14.8%;top:76.8%"><span class="tip"><b>本地资源 A</b>Server 操作的数据源（文件、git 历史）</span></div><div class="hs" style="left:79.5%;top:58.9%"><span class="tip"><b>Server 3（外部 API）</b>远程 MCP 服务器：连互联网服务</span></div><div class="hs" style="left:79.5%;top:76.8%"><span class="tip"><b>远程资源 C</b>云端数据，经 Server 3 访问</span></div>
+  <div class="flow-label" style="left:11.4%;top:22.1%;color:#5B8DD9">消息流：双向 JSON-RPC</div><div class="flow-label" style="left:32.7%;top:22.1%;color:#E5A22E">权限边界：Client ↔ Server 一对一</div><div class="flow-label" style="left:32.7%;top:54.3%;color:#8E7CC3">资源访问：Server ↔ Resource</div>
+</div>
+<div class="legend"><span><i style="background:#5B8DD9"></i>消息流：双向 JSON-RPC</span><span><i style="background:#E5A22E"></i>权限边界：Client ↔ Server 一对一</span><span><i style="background:#8E7CC3"></i>资源访问：Server ↔ Resource</span></div>
+<div class="src">底图来源：modelcontextprotocol/modelcontextprotocol 官方规范（Apache-2.0）· 批注层：本项目生成 · 悬停蓝点查看每个部件的作用</div>
+</div>
+
+<div class="card">
+<h2 style="font-size:18px;margin-bottom:12px">Host / Client / Server 各自做什么</h2>
+<div class="body">
+<div class="seg what"><b>是什么</b><p><span class="term" data-def="运行 AI 应用的程序，如 Claude Desktop、Codex CLI。它不是协议本身，而是承载协议的一端">Host（宿主）</span>是承载 AI 应用的容器，它创建多个 <span class="term" data-def="Host 内部的一个连接实例，每个 Client 只连一个 Server，负责协议消息的路由">Client</span>，每个 Client 与一个 <span class="term" data-def="提供具体能力的独立进程或服务，如操作文件、查数据库、调外部 API">Server</span> 一对一连接。</p></div>
+<div class="seg why"><b>为什么</b><p>这样拆分是因为 Host 要统一管权限与安全（不让 Server 直接乱来），而 Server 只做一件事并保持简单，才能被任意 Host 复用。</p></div>
+<div class="seg pit"><b>常见误解</b><p>以为 Client 和 Server 是多对多——规范明确是 <b>1:1</b>。一个 Host 可以有多个 Client，但每个 Client 只连一个 Server，这是安全边界的一部分。</p></div>
+</div>
+</div>
+
+<div class="card qa">
+<h2 style="font-size:18px;margin-bottom:12px">3 个关键问题</h2>
+<details><summary><span class="tag recite">复述</span>MCP 的三大原语是什么？</summary><div class="ans">Prompts（用户控制）、Resources（应用控制）、Tools（模型控制）。</div></details>
+<details><summary><span class="tag why">因果</span>为什么 Client 与 Server 必须一对一？</summary><div class="ans">为了隔离：每个 Server 的能力、权限、上下文被限制在自己的 Client 连接里，一个 Server 出问题不影响其他。</div></details>
+<details><summary><span class="tag apply">易错</span>Host 和 Client 是同一个东西吗？</summary><div class="ans">不是。Host 是进程（如 Claude Desktop），Client 是它内部创建的连接实例。一个 Host 管多个 Client。</div></details>
+</div>
+
+<div class="src">讲解内容依据：MCP 官方规范 2026-07-28 版 architecture/index.mdx 与 server/index.mdx · 本页演示「找图+批注」路线在技术类知识上的可行性</div>
+</div></body></html>

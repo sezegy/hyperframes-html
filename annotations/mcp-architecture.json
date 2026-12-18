@@ -1,0 +1,24 @@
+{
+  "title": "MCP 架构（官方 2026-07-28 规范）",
+  "source": "modelcontextprotocol/modelcontextprotocol GitHub",
+  "license": "Apache-2.0",
+  "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/architecture/index.mdx",
+  "hotspots": [
+    { "id": "host", "label": "Host 宿主", "note": "容器与协调者：管理多个 Client 的生命周期、权限与安全策略", "x": 130, "y": 150, "side": "left" },
+    { "id": "c1", "label": "Client 1", "note": "与 Server 1 一对一连接，路由协议消息", "x": 258, "y": 150, "side": "right" },
+    { "id": "s1", "label": "Server 1（文件/Git）", "note": "本地 MCP 服务器：暴露资源、工具、提示", "x": 258, "y": 330, "side": "right" },
+    { "id": "r1", "label": "本地资源 A", "note": "Server 操作的数据源（文件、git 历史）", "x": 130, "y": 430, "side": "left" },
+    { "id": "s3", "label": "Server 3（外部 API）", "note": "远程 MCP 服务器：连互联网服务", "x": 700, "y": 330, "side": "right" },
+    { "id": "r3", "label": "远程资源 C", "note": "云端数据，经 Server 3 访问", "x": 700, "y": 430, "side": "right" }
+  ],
+  "flows": [
+    { "id": "f1", "label": "消息流：双向 JSON-RPC", "color": "#5B8DD9", "d": "M 220 155 C 240 155 250 155 258 155" },
+    { "id": "f2", "label": "权限边界：Client ↔ Server 一对一", "color": "#E5A22E", "d": "M 258 180 C 258 240 258 280 258 320" },
+    { "id": "f3", "label": "资源访问：Server ↔ Resource", "color": "#8E7CC3", "d": "M 240 350 C 200 370 170 400 160 420" }
+  ],
+  "regions": [
+    { "label": "应用宿主进程", "x": 60, "y": 90, "w": 250, "h": 130 },
+    { "label": "本机", "x": 60, "y": 260, "w": 250, "h": 210 },
+    { "label": "互联网", "x": 620, "y": 260, "w": 180, "h": 210 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "image": "images/anatomy/Human_Heart_and_Circulatory_System_1618c5.webp",
+  "width": 1400,
+  "height": 788,
+  "caption": "心脏前面观与全身血管（真实解剖图）",
+  "source": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Human_Heart_and_Circulatory_System.png",
+  "hotspots": [
+    { "id": "arch",  "label": "主动脉弓", "note": "左心室射出的血从这里转向全身", "x": 705, "y": 300, "side": "right" },
+    { "id": "svc",   "label": "上腔静脉", "note": "把上半身的缺氧血送回右心房", "x": 592, "y": 175, "side": "left" },
+    { "id": "ra",    "label": "右心房",   "note": "接收全身回流的缺氧血",       "x": 604, "y": 430, "side": "left" },
+    { "id": "rv",    "label": "右心室",   "note": "泵血入肺动脉，送往肺换气",   "x": 648, "y": 545, "side": "left" },
+    { "id": "lv",    "label": "左心室",   "note": "泵血入主动脉，送往全身",     "x": 762, "y": 512, "side": "right" },
+    { "id": "apex",  "label": "心尖",     "note": "左心室的最低点，听诊常用位置", "x": 668, "y": 648, "side": "right" }
+  ],
+  "flows": [
+    { "id": "ven", "label": "缺氧血（回流）", "color": "#5B7FC7", "d": "M 470 250 C 520 210 575 200 600 300 C 620 380 610 470 650 520" },
+    { "id": "art", "label": "富氧血（泵出）", "color": "#D9433F", "d": "M 770 560 C 780 480 760 400 730 330 C 720 305 712 300 706 300" }
+  ]
+}

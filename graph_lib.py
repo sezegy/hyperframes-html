@@ -15,10 +15,53 @@ import os
 import re
 import subprocess
 import tempfile
+import difflib
 
 
 GRAPH_LIB = Path(__file__).parent / "graph-library"
 REQUESTS = GRAPH_LIB / "_requests"
+ALIASES = GRAPH_LIB / "aliases.json"
+
+
+def _load_aliases():
+    if not ALIASES.exists():
+        return {}
+    try:
+        return json.loads(ALIASES.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def resolve_graph(name):
+    """
+    把教材里的叫法解析成图库文件（按可信度：精确 > 别名 > 子串 > 相似度）。
+    避免同一张图因为换了说法就被当成"图库没有"而重复画。
+    """
+    if not name:
+        return None
+    name = str(name).strip()
+    if (GRAPH_LIB / f"{name}.svg").exists():
+        return name
+
+    aliases = _load_aliases()
+    if name in aliases:
+        target = aliases[name]
+        if (GRAPH_LIB / f"{target}.svg").exists():
+            return target
+    hits = [a for a in aliases if a and a in name and (GRAPH_LIB / f"{aliases[a]}.svg").exists()]
+    if hits:
+        return aliases[max(hits, key=len)]
+
+    stems = [p.stem for p in GRAPH_LIB.glob("*.svg")]
+    # 子串：图库名包含教材叫法，或反过来
+    subs = [s for s in stems if name in s or s in name]
+    if subs:
+        return max(subs, key=len)
+    # 近似：只认唯一的最高分，防止张冠李戴
+    scored = sorted(((difflib.SequenceMatcher(None, name, s).ratio(), s) for s in stems), reverse=True)
+    if scored and scored[0][0] >= 0.72 and (len(scored) == 1 or scored[1][0] < scored[0][0] - 0.05):
+        return scored[0][1]
+    return None
 
 
 SVG_PROMPT = """你是教材插画师。请为知识点「{name}」画一张教学用的 SVG 结构图。
@@ -121,9 +164,10 @@ def get_graph(name, ai_backend=None, use_codex=False, hint=""):
     if not name:
         return None, None
 
+    name = resolve_graph(name) or name
     svg_path = GRAPH_LIB / f"{name}.svg"
     if svg_path.exists():
-        return svg_path.read_text(encoding="utf-8"), "图库"
+        return svg_path.read_text(encoding="utf-8"), f"图库:{name}"
 
     # AI 兜底（暂未接入）
     backend = ai_backend or (codex_backend if use_codex else None)

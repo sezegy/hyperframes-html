@@ -19,6 +19,7 @@ DATA = PROTO / "data"
 sys.path.insert(0, str(ROOT))
 
 from course_model import load_course, build_dependency_graph  # noqa: E402
+from chapter_media import resolve_chapter  # noqa: E402
 
 
 COURSES = {
@@ -66,7 +67,7 @@ def build(course_id="os"):
         }
         chapters.append(ch)
         if f.exists():
-            static_chs[c["id"]] = json.loads(f.read_text(encoding="utf-8"))
+            static_chs[c["id"]] = resolve_chapter(json.loads(f.read_text(encoding="utf-8")))
 
     payload = {
         "courseTitle": course["课程标题"],

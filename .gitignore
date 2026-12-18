@@ -8,6 +8,8 @@ _*
 
 # 构建产物与缓存
 outputs/教学站.html
+outputs/*教学站.html
+outputs/shots/
 work/proto/data/
 node_modules/
 

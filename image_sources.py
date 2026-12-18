@@ -106,7 +106,26 @@ def download(cand, out_dir, max_bytes=8 * 1024 * 1024):
         if len(data) > max_bytes:
             raise ValueError(f"图片过大（>8MB）：{cand['title']}")
         dest.write_bytes(data)
-    return dest
+    return _to_webp(dest)
+
+
+def _to_webp(dest, width=1400, quality=82):
+    """统一压成 WebP：教学站里真图体积约占 90%，压缩后单页可降一个数量级。"""
+    if dest.suffix.lower() == ".webp":
+        return dest
+    try:
+        from PIL import Image
+        im = Image.open(dest)
+        if im.mode not in ("RGB", "RGBA"):
+            im = im.convert("RGB")
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        out = dest.with_suffix(".webp")
+        im.save(out, "WEBP", quality=quality, method=6)
+        dest.unlink()
+        return out
+    except Exception:
+        return dest
 
 
 def record(dest, cand, out_dir):

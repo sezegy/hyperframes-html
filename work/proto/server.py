@@ -27,6 +27,7 @@ DATA.mkdir(exist_ok=True)
 sys.path.insert(0, str(ROOT))
 
 from course_model import load_course, build_dependency_graph  # noqa: E402
+from chapter_media import compact_chapter, resolve_chapter  # noqa: E402
 
 MODEL = os.environ.get("AI_MODEL", "auto/deepseek-v4.1-flash-1214-free")
 
@@ -184,8 +185,10 @@ def generate_chapter(ch_id):
         kp["图片"] = result
 
     out = _data_dir() / f"{ch_id}.json"
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    return data, None
+    # 存盘只留图名（体积小），返回给前端时再补回 SVG
+    compact = compact_chapter(data)
+    out.write_text(json.dumps(compact, ensure_ascii=False, indent=2), encoding="utf-8")
+    return resolve_chapter(compact), None
 
 
 def ask(question, ch_id):
@@ -244,7 +247,8 @@ class Handler(BaseHTTPRequestHandler):
         if m:
             f = _data_dir() / f"{m.group(1)}.json"
             if f.exists():
-                return self._send(200, "application/json; charset=utf-8", f.read_bytes())
+                data = resolve_chapter(json.loads(f.read_text(encoding="utf-8")))
+                return self._json(200, data)
             return self._json(404, {"error": "章未生成"})
         # 静态文件
         rel = path.lstrip("/") or "index.html"

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="900" height="560" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="微软雅黑" font-size="24" font-weight="bold" fill="#1A2740">心脏传导系统（示意）</text>
+<defs><marker id="cv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B8DD9"/></marker></defs>
+<g font-family="微软雅黑" font-size="18" fill="#1A2740" stroke="#5B8DD9" stroke-width="2">
+  <ellipse cx="450" cy="300" rx="300" ry="200" fill="#F7FAFF"/>
+  <circle cx="470" cy="170" r="34" fill="#FFF4E0"/><text x="470" y="176" text-anchor="middle" font-size="14" stroke="none">窦房结</text>
+  <circle cx="470" cy="255" r="30" fill="#DCE8FF"/><text x="470" y="261" text-anchor="middle" font-size="14" stroke="none">房室结</text>
+  <path d="M470 204 V225" stroke="#5B8DD9" stroke-width="3" marker-end="url(#cv)"/>
+  <line x1="470" y1="285" x2="470" y2="360" stroke="#5B8DD9" stroke-width="4"/>
+  <path d="M470 360 C400 390 360 440 350 480" fill="none" stroke="#5B8DD9" stroke-width="3" marker-end="url(#cv)"/>
+  <path d="M470 360 C540 390 580 440 590 480" fill="none" stroke="#5B8DD9" stroke-width="3" marker-end="url(#cv)"/>
+  <text x="560" y="352" font-size="13" stroke="none" fill="#3E5C8A">希氏束</text>
+  <text x="300" y="470" font-size="13" stroke="none" fill="#3E5C8A">左束支</text>
+  <text x="600" y="470" font-size="13" stroke="none" fill="#3E5C8A">右束支</text>
+  <text x="450" y="512" text-anchor="middle" font-size="13" stroke="none" fill="#E5A22E">浦肯野纤维：让心室肌几乎同步收缩</text>
+  <text x="120" y="120" font-size="13" stroke="none" fill="#3E5C8A">起搏顺序：</text>
+  <text x="120" y="150" font-size="13" stroke="none" fill="#3E5C8A">窦房结 → 房室结</text>
+  <text x="120" y="178" font-size="13" stroke="none" fill="#3E5C8A">→ 希氏束 → 束支 → 浦肯野</text>
+</g>
+</svg>

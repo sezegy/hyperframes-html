@@ -129,6 +129,15 @@ button{font-family:inherit;}
   box-shadow:0 10px 26px rgba(181,204,243,.5);
 }
 .gal-item svg{width:100%;height:auto;display:block;border-radius:6px;background:#fff;}
+.gal-item img{width:100%;height:auto;display:block;border-radius:6px;background:#fff;}
+.gal-item .src-badge{
+  display:inline-block;margin-top:6px;font-size:11px;color:#5B8DD9;text-decoration:none;
+  border:1px solid rgba(91,141,217,.4);border-radius:999px;padding:1px 8px;background:#F1F6FF;
+}
+.gal-item .src-badge:hover{background:#DCE8FF;}
+.gal-item .cap .src-badge{display:block;width:max-content;margin:6px auto 0;}
+.gal-item.imgerr{min-height:140px;justify-content:center;}
+.gal-item.imgerr::before{content:"图片无法加载（需联网，或本地文件缺失）";font-size:12px;color:var(--ink2);text-align:center;padding:30px 10px;}
 .gal-item .cap{
   text-align:center;font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.5;
 }
@@ -155,6 +164,7 @@ button{font-family:inherit;}
   box-shadow:0 24px 64px rgba(0,0,0,.35);
 }
 .lb-stage svg{display:block;width:100%;height:100%;}
+.lb-stage img{display:block;max-width:100%;max-height:100%;object-fit:contain;}
 .lb-cap{
   color:#EAF2FF;font-size:14px;line-height:1.6;text-align:center;max-width:82vw;
 }
@@ -930,12 +940,25 @@ function renderOverview() {
 function renderBody(text) {
   return text.replace(/【([^】]+)】/g, '<span class="term">$1</span>');
 }
+function imgMedia(img, i, j) {
+  if (img.svg) return img.svg;
+  const alt = String(img.caption || `图 ${i+1}-${j+1}`).replace(/"/g, "&quot;");
+  return `<img src="${img.src}" alt="${alt}" loading="lazy" onerror="this.parentNode.classList.add('imgerr');this.remove()">`;
+}
+function imgBadge(img) {
+  const label = [img.source, img.license].filter(Boolean).join(" · ");
+  if (!label) return "";
+  return img.url
+    ? `<a class="src-badge" href="${img.url}" target="_blank" rel="noopener noreferrer" title="查看图片出处与许可">来源：${label}</a>`
+    : `<span class="src-badge">来源：${label}</span>`;
+}
 function renderPointImages(p, i) {
-  const imgs = Array.isArray(p["图片"]) ? p["图片"].filter(x => x && x.svg) : [];
+  const imgs = Array.isArray(p["图片"]) ? p["图片"].filter(x => x && (x.svg || x.src)) : [];
   if (imgs.length) {
     return `<div class="gallery${imgs.length === 1 ? " single" : ""}">${imgs.map((img, j) => `
       <figure class="gal-item" tabindex="0" role="button" aria-label="点击放大查看图片" title="点击放大查看">
-        ${img.svg}<figcaption class="cap">${img.caption || `图 ${i+1}-${j+1}`}</figcaption>
+        ${imgMedia(img, i, j)}
+        <figcaption class="cap">${img.caption || `图 ${i+1}-${j+1}`}${imgBadge(img)}</figcaption>
       </figure>`).join("")}</div>`;
   }
   if (p["图形SVG"]) return `<div class="figure">${p["图形SVG"]}<div class="cap">图 ${i+1}</div></div>`;
@@ -1039,9 +1062,11 @@ function dynGo(target) {
   let lastFocus = null;
   function openLightbox(item) {
     const svg = item.querySelector("svg");
-    if (!svg) return;
+    const img = item.querySelector("img");
+    if (!svg && !img) return;
     lastFocus = item;
-    stage.innerHTML = svg.outerHTML;
+    stage.innerHTML = svg ? svg.outerHTML
+      : `<img src="${img.getAttribute("src")}" alt="${img.getAttribute("alt") || ""}">`;
     const capEl = item.querySelector(".cap");
     cap.textContent = capEl ? capEl.textContent : "";
     cap.style.display = cap.textContent ? "" : "none";

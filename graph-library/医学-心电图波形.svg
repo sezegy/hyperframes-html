@@ -1,0 +1,22 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="900" height="520" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="微软雅黑" font-size="24" font-weight="bold" fill="#1A2740">心电图的三个基本波（示意，非临床图形）</text>
+<g stroke="#EAF0FA" stroke-width="1">
+  <line x1="80" y1="90" x2="80" y2="430"/><line x1="120" y1="90" x2="120" y2="430"/><line x1="160" y1="90" x2="160" y2="430"/><line x1="200" y1="90" x2="200" y2="430"/><line x1="240" y1="90" x2="240" y2="430"/><line x1="280" y1="90" x2="280" y2="430"/><line x1="320" y1="90" x2="320" y2="430"/><line x1="360" y1="90" x2="360" y2="430"/><line x1="400" y1="90" x2="400" y2="430"/><line x1="440" y1="90" x2="440" y2="430"/><line x1="480" y1="90" x2="480" y2="430"/><line x1="520" y1="90" x2="520" y2="430"/><line x1="560" y1="90" x2="560" y2="430"/><line x1="600" y1="90" x2="600" y2="430"/><line x1="640" y1="90" x2="640" y2="430"/><line x1="680" y1="90" x2="680" y2="430"/><line x1="720" y1="90" x2="720" y2="430"/><line x1="760" y1="90" x2="760" y2="430"/><line x1="800" y1="90" x2="800" y2="430"/><line x1="840" y1="90" x2="840" y2="430"/>
+  <line x1="80" y1="90" x2="860" y2="90"/><line x1="80" y1="124" x2="860" y2="124"/><line x1="80" y1="158" x2="860" y2="158"/><line x1="80" y1="192" x2="860" y2="192"/><line x1="80" y1="226" x2="860" y2="226"/><line x1="80" y1="260" x2="860" y2="260"/><line x1="80" y1="294" x2="860" y2="294"/><line x1="80" y1="328" x2="860" y2="328"/><line x1="80" y1="362" x2="860" y2="362"/><line x1="80" y1="396" x2="860" y2="396"/><line x1="80" y1="430" x2="860" y2="430"/>
+</g>
+<g font-family="微软雅黑" font-size="18" fill="#1A2740" stroke="#5B8DD9" stroke-width="2">
+  <line x1="80" y1="330" x2="860" y2="330"/>
+  <path d="M90 330 L140 330 C155 330 160 300 175 300 C190 300 195 330 210 330 L250 330
+           L262 352 L275 170 L288 352 L300 330 L360 330
+           C400 330 420 268 460 268 C500 268 520 330 560 330 L860 330"
+        fill="none" stroke="#E5A22E" stroke-width="3" stroke-linejoin="round"/>
+  <text x="175" y="282" text-anchor="middle" stroke="none" fill="#5B8DD9">P</text>
+  <text x="275" y="150" text-anchor="middle" stroke="none" fill="#5B8DD9">QRS</text>
+  <text x="460" y="250" text-anchor="middle" stroke="none" fill="#5B8DD9">T</text>
+  <line x1="560" y1="380" x2="760" y2="380" stroke="#8FA8DC" stroke-dasharray="5 5"/>
+  <text x="660" y="404" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">等电位线</text>
+</g>
+<text x="450" y="466" text-anchor="middle" font-size="13" fill="#8FA8DC" font-family="微软雅黑">P：心房除极　QRS：心室除极（振幅最高）　T：心室复极</text>
+<text x="450" y="494" text-anchor="middle" font-size="12" fill="#E5A22E" font-family="微软雅黑">本图为原理示意，不能用于诊断</text>
+</svg>

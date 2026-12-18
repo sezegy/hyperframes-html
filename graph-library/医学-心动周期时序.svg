@@ -1,0 +1,20 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="900" height="520" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="微软雅黑" font-size="24" font-weight="bold" fill="#1A2740">心动周期与心电图（时序示意）</text>
+<g font-family="微软雅黑" font-size="18" fill="#1A2740" stroke="#5B8DD9" stroke-width="2">
+  <line x1="70" y1="410" x2="840" y2="410"/>
+  <line x1="70" y1="120" x2="70" y2="410"/>
+  <text x="40" y="270" font-size="14" stroke="none" fill="#3E5C8A" transform="rotate(-90 40 270)">压力</text>
+  <text x="450" y="452" text-anchor="middle" font-size="14" stroke="none" fill="#3E5C8A">时间</text>
+  <path d="M100 360 L180 360 L200 200 L240 380 L300 380 L320 210 L380 380 L430 380"
+        fill="none" stroke="#E5A22E" stroke-width="3"/>
+  <rect x="320" y="140" width="110" height="240" fill="#B5CCF3" opacity=".25"/>
+  <text x="375" y="132" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">收缩期</text>
+  <rect x="430" y="140" width="180" height="240" fill="#EAF2FF" opacity=".55"/>
+  <text x="520" y="132" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">舒张期</text>
+  <text x="205" y="180" font-size="13" stroke="none" fill="#3E5C8A">R</text>
+  <text x="330" y="180" font-size="13" stroke="none" fill="#3E5C8A">T</text>
+  <text x="120" y="340" font-size="13" stroke="none" fill="#3E5C8A">P</text>
+</g>
+<text x="450" y="490" text-anchor="middle" font-size="13" fill="#8FA8DC" font-family="微软雅黑">P＝心房除极　QRS＝心室除极　T＝心室复极</text>
+</svg>

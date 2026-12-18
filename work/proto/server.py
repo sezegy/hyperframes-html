@@ -34,6 +34,7 @@ MODEL = os.environ.get("AI_MODEL", "auto/deepseek-v4.1-flash-1214-free")
 COURSES = {
     "os":    {"file": ROOT / "work/教材/course.json", "data": PROTO / "data", "out": "教学站.html"},
     "ocean": {"file": ROOT / "work/海洋/course.json", "data": ROOT / "work/海洋/data", "out": "海洋教学站.html"},
+    "med":   {"file": ROOT / "work/医学/course.json", "data": ROOT / "work/医学/data", "out": "医学教学站.html"},
 }
 _active_course = os.environ.get("COURSE_ID", "os")
 
@@ -137,6 +138,7 @@ def generate_chapter(ch_id):
     # 配图：先按 AI 给的图「主题」查图库；未匹配则用关键词规则兜底
     sys.path.insert(0, str(ROOT))
     from graph_lib import get_graph
+    from image_router import route as route_image
 
     for kp in data["知识点"]:
         title = kp.get("标题") or ""
@@ -174,6 +176,10 @@ def generate_chapter(ch_id):
                 svg, _src = get_graph(fallback, use_codex=False)
                 if svg:
                     result.append({"svg": svg, "caption": title})
+
+        # 真图检索（T2）：本地已收录的、带许可的真实图片（解剖 / 显微 / 实景）
+        for item in route_image(text, limit=1 if result else 2):
+            result.append(item)
 
         kp["图片"] = result
 
@@ -242,6 +248,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(404, {"error": "章未生成"})
         # 静态文件
         rel = path.lstrip("/") or "index.html"
+        # 真图目录挂在项目根：/images/xxx.png（教材原图 / 检索图都放这里）
+        if rel.startswith("images/"):
+            f = (ROOT / rel).resolve()
+            if not str(f).startswith(str(ROOT / "images")) or not f.exists():
+                return self._send(404, "text/plain; charset=utf-8", "Not Found".encode())
+            ctype = "image/png"
+            if f.suffix in (".jpg", ".jpeg"): ctype = "image/jpeg"
+            if f.suffix == ".svg": ctype = "image/svg+xml"
+            if f.suffix == ".webp": ctype = "image/webp"
+            return self._send(200, ctype, f.read_bytes())
         f = (PROTO / rel).resolve()
         if not str(f).startswith(str(PROTO)) or not f.exists():
             return self._send(404, "text/plain; charset=utf-8", "Not Found".encode())

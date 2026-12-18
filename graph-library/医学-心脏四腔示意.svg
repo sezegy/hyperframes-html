@@ -1,0 +1,33 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="900" height="620" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="微软雅黑" font-size="24" font-weight="bold" fill="#1A2740">心脏四腔与血流方向（示意图，非解剖精确）</text>
+<g font-family="微软雅黑" font-size="18" fill="#1A2740" stroke="#5B8DD9" stroke-width="2">
+  <rect x="60" y="110" width="330" height="150" rx="18" fill="#EAF2FF"/>
+  <text x="225" y="160" text-anchor="middle" stroke="none">右心房</text>
+  <text x="225" y="196" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">接收全身回流的缺氧血</text>
+  <rect x="60" y="290" width="330" height="170" rx="18" fill="#DCE8FF"/>
+  <text x="225" y="345" text-anchor="middle" stroke="none">右心室</text>
+  <text x="225" y="381" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">泵血 → 肺动脉 → 肺</text>
+  <rect x="470" y="110" width="330" height="150" rx="18" fill="#FFF4E0"/>
+  <text x="635" y="160" text-anchor="middle" stroke="none">左心房</text>
+  <text x="635" y="196" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">接收肺静脉回流的富氧血</text>
+  <rect x="470" y="290" width="330" height="170" rx="18" fill="#B5CCF3"/>
+  <text x="635" y="345" text-anchor="middle" stroke="none">左心室</text>
+  <text x="635" y="381" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">泵血 → 主动脉 → 全身</text>
+  <line x1="390" y1="185" x2="470" y2="185" stroke="#8FA8DC" stroke-dasharray="6 6"/>
+  <text x="430" y="172" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">房间隔</text>
+  <line x1="390" y1="375" x2="470" y2="375" stroke="#8FA8DC" stroke-dasharray="6 6"/>
+  <text x="430" y="362" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">室间隔</text>
+  <path d="M225 260 V290" stroke="#5B8DD9" marker-end="url(#a)"/>
+  <path d="M635 260 V290" stroke="#5B8DD9" marker-end="url(#a)"/>
+  <path d="M110 290 V260" stroke="#E5A22E" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M560 290 V260" stroke="#E5A22E" stroke-width="3" marker-end="url(#b)"/>
+</g>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B8DD9"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E5A22E"/></marker>
+</defs>
+<text x="450" y="522" text-anchor="middle" font-size="14" fill="#3E5C8A" font-family="微软雅黑">蓝色箭头＝静脉血路径　橙色箭头＝动脉血路径</text>
+<text x="450" y="556" text-anchor="middle" font-size="13" fill="#E5A22E" font-family="微软雅黑">注意：本图为教学示意，不代表真实解剖比例</text>
+<text x="450" y="590" text-anchor="middle" font-size="12" fill="#8FA8DC" font-family="微软雅黑">真实解剖图见同知识点检索图（Wikimedia Commons, CC BY）</text>
+</svg>

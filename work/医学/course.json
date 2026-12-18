@@ -1,0 +1,223 @@
+{
+  "课程标题": "心血管系统",
+  "主题色": "#B5CCF3",
+  "课程简介": "从心脏结构、双循环到心动周期与心电，建立心血管系统的知识框架。",
+  "章节": [
+    {
+      "id": "ch1",
+      "标题": "心脏结构与血液循环",
+      "简介": "四腔结构、双循环路径与瓣膜功能。",
+      "学习目标": [
+        "说出心脏四腔与血流方向",
+        "区分体循环与肺循环",
+        "理解瓣膜保证单向血流"
+      ],
+      "重点": [
+        "四腔结构",
+        "双循环",
+        "瓣膜"
+      ],
+      "前置": [],
+      "后续": [
+        "ch2"
+      ],
+      "知识点": [
+        {
+          "标题": "心脏的四个腔与血流方向",
+          "讲解": "心脏可分为左右心房与左右心室：静脉血经右心泵入肺，富氧血经左心【主动脉】泵向全身。",
+          "图片": [
+            {
+              "type": "svg",
+              "svg": "<svg viewBox=\"0 0 900 620\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"620\" fill=\"#FFFFFF\"/>\n<text x=\"40\" y=\"46\" font-family=\"微软雅黑\" font-size=\"24\" font-weight=\"bold\" fill=\"#1A2740\">心脏四腔与血流方向（示意图，非解剖精确）</text>\n<g font-family=\"微软雅黑\" font-size=\"18\" fill=\"#1A2740\" stroke=\"#5B8DD9\" stroke-width=\"2\">\n  <rect x=\"60\" y=\"110\" width=\"330\" height=\"150\" rx=\"18\" fill=\"#EAF2FF\"/>\n  <text x=\"225\" y=\"160\" text-anchor=\"middle\" stroke=\"none\">右心房</text>\n  <text x=\"225\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3E5C8A\" stroke=\"none\">接收全身回流的缺氧血</text>\n  <rect x=\"60\" y=\"290\" width=\"330\" height=\"170\" rx=\"18\" fill=\"#DCE8FF\"/>\n  <text x=\"225\" y=\"345\" text-anchor=\"middle\" stroke=\"none\">右心室</text>\n  <text x=\"225\" y=\"381\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3E5C8A\" stroke=\"none\">泵血 → 肺动脉 → 肺</text>\n  <rect x=\"470\" y=\"110\" width=\"330\" height=\"150\" rx=\"18\" fill=\"#FFF4E0\"/>\n  <text x=\"635\" y=\"160\" text-anchor=\"middle\" stroke=\"none\">左心房</text>\n  <text x=\"635\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3E5C8A\" stroke=\"none\">接收肺静脉回流的富氧血</text>\n  <rect x=\"470\" y=\"290\" width=\"330\" height=\"170\" rx=\"18\" fill=\"#B5CCF3\"/>\n  <text x=\"635\" y=\"345\" text-anchor=\"middle\" stroke=\"none\">左心室</text>\n  <text x=\"635\" y=\"381\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3E5C8A\" stroke=\"none\">泵血 → 主动脉 → 全身</text>\n  <line x1=\"390\" y1=\"185\" x2=\"470\" y2=\"185\" stroke=\"#8FA8DC\" stroke-dasharray=\"6 6\"/>\n  <text x=\"430\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">房间隔</text>\n  <line x1=\"390\" y1=\"375\" x2=\"470\" y2=\"375\" stroke=\"#8FA8DC\" stroke-dasharray=\"6 6\"/>\n  <text x=\"430\" y=\"362\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">室间隔</text>\n  <path d=\"M225 260 V290\" stroke=\"#5B8DD9\" marker-end=\"url(#a)\"/>\n  <path d=\"M635 260 V290\" stroke=\"#5B8DD9\" marker-end=\"url(#a)\"/>\n  <path d=\"M110 290 V260\" stroke=\"#E5A22E\" stroke-width=\"3\" marker-end=\"url(#b)\"/>\n  <path d=\"M560 290 V260\" stroke=\"#E5A22E\" stroke-width=\"3\" marker-end=\"url(#b)\"/>\n</g>\n<defs>\n  <marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#5B8DD9\"/></marker>\n  <marker id=\"b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#E5A22E\"/></marker>\n</defs>\n<text x=\"450\" y=\"522\" text-anchor=\"middle\" font-size=\"14\" fill=\"#3E5C8A\" font-family=\"微软雅黑\">蓝色箭头＝静脉血路径　橙色箭头＝动脉血路径</text>\n<text x=\"450\" y=\"556\" text-anchor=\"middle\" font-size=\"13\" fill=\"#E5A22E\" font-family=\"微软雅黑\">注意：本图为教学示意，不代表真实解剖比例</text>\n<text x=\"450\" y=\"590\" text-anchor=\"middle\" font-size=\"12\" fill=\"#8FA8DC\" font-family=\"微软雅黑\">真实解剖图见同知识点检索图（Wikimedia Commons, CC BY）</text>\n</svg>",
+              "caption": "心脏的四个腔与血流方向（代码示意图）"
+            },
+            {
+              "type": "image",
+              "src": "images/anatomy/Blausen_0451_Heart_Anterior_0f127a.png",
+              "caption": "心脏前面观（解剖示意插画）",
+              "source": "Wikimedia Commons",
+              "license": "CC BY 3.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Blausen_0451_Heart_Anterior.png"
+            }
+          ],
+          "问答": [
+            {
+              "问": "哪一侧心脏把血泵向全身？",
+              "答": "左心室，经主动脉泵向全身（体循环起点）。"
+            },
+            {
+              "问": "右心室泵血去哪里？",
+              "答": "经肺动脉泵向肺，进行气体交换。"
+            },
+            {
+              "问": "心房与心室之间靠什么分隔？",
+              "答": "房间隔与室间隔，保证左右心血液不混合。"
+            }
+          ]
+        },
+        {
+          "标题": "体循环与肺循环",
+          "讲解": "肺循环：右心→肺→左心；体循环：左心→全身→右心。两条循环首尾相连构成【双循环】。",
+          "图片": [
+            {
+              "type": "svg",
+              "svg": "<svg viewBox=\"0 0 900 640\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"640\" fill=\"#FFFFFF\"/>\n<text x=\"40\" y=\"46\" font-family=\"微软雅黑\" font-size=\"24\" font-weight=\"bold\" fill=\"#1A2740\">体循环与肺循环（流程示意）</text>\n<defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#5B8DD9\"/></marker></defs>\n<g font-family=\"微软雅黑\" font-size=\"18\" fill=\"#1A2740\" stroke=\"#5B8DD9\" stroke-width=\"2\">\n  <rect x=\"330\" y=\"90\" width=\"240\" height=\"90\" rx=\"14\" fill=\"#FFF4E0\"/><text x=\"450\" y=\"145\" text-anchor=\"middle\" stroke=\"none\">肺（气体交换）</text>\n  <rect x=\"330\" y=\"470\" width=\"240\" height=\"90\" rx=\"14\" fill=\"#DCE8FF\"/><text x=\"450\" y=\"525\" text-anchor=\"middle\" stroke=\"none\">全身组织（耗氧）</text>\n  <rect x=\"80\" y=\"270\" width=\"200\" height=\"110\" rx=\"14\" fill=\"#B5CCF3\"/><text x=\"180\" y=\"315\" text-anchor=\"middle\" stroke=\"none\">右心</text><text x=\"180\" y=\"347\" text-anchor=\"middle\" font-size=\"13\" fill=\"#3E5C8A\" stroke=\"none\">泵向肺</text>\n  <rect x=\"620\" y=\"270\" width=\"200\" height=\"110\" rx=\"14\" fill=\"#EAF2FF\"/><text x=\"720\" y=\"315\" text-anchor=\"middle\" stroke=\"none\">左心</text><text x=\"720\" y=\"347\" text-anchor=\"middle\" font-size=\"13\" fill=\"#3E5C8A\" stroke=\"none\">泵向全身</text>\n  <path d=\"M330 135 C200 150 120 210 150 265\" fill=\"none\" marker-end=\"url(#ar)\"/>\n  <text x=\"150\" y=\"200\" font-size=\"14\" stroke=\"none\" fill=\"#3E5C8A\">肺静脉（富氧）</text>\n  <path d=\"M280 340 C380 300 520 300 620 340\" fill=\"none\" marker-end=\"url(#ar)\"/>\n  <text x=\"450\" y=\"322\" text-anchor=\"middle\" font-size=\"14\" stroke=\"none\" fill=\"#3E5C8A\">主动脉 → 全身</text>\n  <path d=\"M620 355 C700 420 600 465 570 470\" fill=\"none\" marker-end=\"url(#ar)\"/>\n  <text x=\"690\" y=\"430\" font-size=\"14\" stroke=\"none\" fill=\"#3E5C8A\">腔静脉（缺氧）</text>\n  <path d=\"M280 300 C220 250 250 190 330 160\" fill=\"none\" marker-end=\"url(#ar)\"/>\n  <text x=\"210\" y=\"255\" font-size=\"14\" stroke=\"none\" fill=\"#3E5C8A\">肺动脉</text>\n  <path d=\"M330 500 C250 460 200 420 175 385\" fill=\"none\" marker-end=\"url(#ar)\"/>\n</g>\n<text x=\"450\" y=\"608\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8FA8DC\" font-family=\"微软雅黑\">右心 → 肺 → 左心 = 肺循环；左心 → 全身 → 右心 = 体循环</text>\n</svg>",
+              "caption": "体循环与肺循环（代码示意图）"
+            },
+            {
+              "type": "image",
+              "src": "images/anatomy/Human_Heart_and_Circulatory_System_1618c5.png",
+              "caption": "心脏与人体血液循环系统全图",
+              "source": "Wikimedia Commons",
+              "license": "CC BY-SA 3.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Human_Heart_and_Circulatory_System.png"
+            }
+          ],
+          "问答": [
+            {
+              "问": "体循环的起点和终点在哪？",
+              "答": "起于左心室，经主动脉到全身，经腔静脉回右心房。"
+            },
+            {
+              "问": "肺循环的功能是什么？",
+              "答": "把缺氧血送到肺换气，变成富氧血送回左心。"
+            },
+            {
+              "问": "为什么组织毛细血管处氧气减少？",
+              "答": "氧气被组织细胞摄取用于有氧呼吸。"
+            }
+          ]
+        },
+        {
+          "标题": "瓣膜与血流单向性",
+          "讲解": "房室瓣、半月瓣像单向门，只允许血液单向前进，防止【反流】。",
+          "图片": [
+            {
+              "type": "svg",
+              "svg": "<svg viewBox=\"0 0 900 560\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"560\" fill=\"#FFFFFF\"/>\n<text x=\"40\" y=\"46\" font-family=\"微软雅黑\" font-size=\"24\" font-weight=\"bold\" fill=\"#1A2740\">瓣膜＝单向门（示意）</text>\n<defs><marker id=\"fv\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#5B8DD9\"/></marker></defs>\n<g font-family=\"微软雅黑\" font-size=\"18\" fill=\"#1A2740\" stroke=\"#5B8DD9\" stroke-width=\"2\">\n  <rect x=\"80\" y=\"90\" width=\"300\" height=\"120\" rx=\"14\" fill=\"#EAF2FF\"/><text x=\"230\" y=\"158\" text-anchor=\"middle\" stroke=\"none\">心房</text>\n  <rect x=\"80\" y=\"330\" width=\"300\" height=\"140\" rx=\"14\" fill=\"#DCE8FF\"/><text x=\"230\" y=\"408\" text-anchor=\"middle\" stroke=\"none\">心室</text>\n  <path d=\"M150 290 L230 240 L310 290\" fill=\"none\" stroke=\"#E5A22E\" stroke-width=\"3\"/>\n  <text x=\"230\" y=\"315\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">房室瓣（关闭时挡住回流）</text>\n  <path d=\"M230 250 V215\" stroke=\"#5B8DD9\" stroke-width=\"3\" marker-end=\"url(#fv)\"/>\n  <rect x=\"500\" y=\"90\" width=\"300\" height=\"120\" rx=\"14\" fill=\"#FFF4E0\"/><text x=\"650\" y=\"158\" text-anchor=\"middle\" stroke=\"none\">心室</text>\n  <rect x=\"500\" y=\"360\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#B5CCF3\"/><text x=\"650\" y=\"424\" text-anchor=\"middle\" stroke=\"none\">动脉</text>\n  <path d=\"M570 240 L650 210 L730 240\" fill=\"none\" stroke=\"#E5A22E\" stroke-width=\"3\"/>\n  <text x=\"650\" y=\"290\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">半月瓣（射血后关闭）</text>\n  <path d=\"M650 275 V330\" stroke=\"#5B8DD9\" stroke-width=\"3\" marker-end=\"url(#fv)\"/>\n</g>\n<text x=\"450\" y=\"520\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8FA8DC\" font-family=\"微软雅黑\">瓣膜只让血液朝一个方向走；关闭时的振动形成心音</text>\n</svg>",
+              "caption": "瓣膜与血流单向性（代码示意图）"
+            }
+          ],
+          "问答": [
+            {
+              "问": "房室瓣的作用？",
+              "答": "防止心室收缩时血液倒流回心房。"
+            },
+            {
+              "问": "半月瓣位于哪里？",
+              "答": "主动脉和肺动脉起始处，防止血液回流心室。"
+            },
+            {
+              "问": "瓣膜关闭产生什么声音？",
+              "答": "心音，是听诊判断瓣膜功能的重要依据。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "标题": "心动周期与心电",
+      "简介": "心动周期、心电图波形与心脏传导系统。",
+      "学习目标": [
+        "描述心动周期各阶段",
+        "识别 P/QRS/T 波",
+        "说明传导系统与心率调节"
+      ],
+      "重点": [
+        "心动周期",
+        "心电图",
+        "传导系统"
+      ],
+      "前置": [
+        "ch1"
+      ],
+      "后续": [],
+      "知识点": [
+        {
+          "标题": "心动周期：收缩与舒张",
+          "讲解": "一个心动周期＝心房收缩 + 心室收缩 + 全心舒张；收缩期泵血，舒张期充盈。",
+          "图片": [
+            {
+              "type": "svg",
+              "svg": "<svg viewBox=\"0 0 900 520\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"520\" fill=\"#FFFFFF\"/>\n<text x=\"40\" y=\"46\" font-family=\"微软雅黑\" font-size=\"24\" font-weight=\"bold\" fill=\"#1A2740\">心动周期与心电图（时序示意）</text>\n<g font-family=\"微软雅黑\" font-size=\"18\" fill=\"#1A2740\" stroke=\"#5B8DD9\" stroke-width=\"2\">\n  <line x1=\"70\" y1=\"410\" x2=\"840\" y2=\"410\"/>\n  <line x1=\"70\" y1=\"120\" x2=\"70\" y2=\"410\"/>\n  <text x=\"40\" y=\"270\" font-size=\"14\" stroke=\"none\" fill=\"#3E5C8A\" transform=\"rotate(-90 40 270)\">压力</text>\n  <text x=\"450\" y=\"452\" text-anchor=\"middle\" font-size=\"14\" stroke=\"none\" fill=\"#3E5C8A\">时间</text>\n  <path d=\"M100 360 L180 360 L200 200 L240 380 L300 380 L320 210 L380 380 L430 380\"\n        fill=\"none\" stroke=\"#E5A22E\" stroke-width=\"3\"/>\n  <rect x=\"320\" y=\"140\" width=\"110\" height=\"240\" fill=\"#B5CCF3\" opacity=\".25\"/>\n  <text x=\"375\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">收缩期</text>\n  <rect x=\"430\" y=\"140\" width=\"180\" height=\"240\" fill=\"#EAF2FF\" opacity=\".55\"/>\n  <text x=\"520\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">舒张期</text>\n  <text x=\"205\" y=\"180\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">R</text>\n  <text x=\"330\" y=\"180\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">T</text>\n  <text x=\"120\" y=\"340\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">P</text>\n</g>\n<text x=\"450\" y=\"490\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8FA8DC\" font-family=\"微软雅黑\">P＝心房除极　QRS＝心室除极　T＝心室复极</text>\n</svg>",
+              "caption": "心动周期：收缩与舒张（代码示意图）"
+            }
+          ],
+          "问答": [
+            {
+              "问": "一个心动周期包含哪几个阶段？",
+              "答": "心房收缩、心室收缩、全心舒张。"
+            },
+            {
+              "问": "心输出量由什么决定？",
+              "答": "每搏输出量 × 心率。"
+            },
+            {
+              "问": "舒张期过短会怎样？",
+              "答": "心室充盈不足，每搏输出量下降。"
+            }
+          ]
+        },
+        {
+          "标题": "心电图的三个基本波",
+          "讲解": "P 波＝心房除极，QRS 波群＝心室除极，T 波＝心室复极；节律由【窦房结】主导。",
+          "图片": [
+            {
+              "type": "svg",
+              "svg": "<svg viewBox=\"0 0 900 520\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"520\" fill=\"#FFFFFF\"/>\n<text x=\"40\" y=\"46\" font-family=\"微软雅黑\" font-size=\"24\" font-weight=\"bold\" fill=\"#1A2740\">心电图的三个基本波（示意，非临床图形）</text>\n<g stroke=\"#EAF0FA\" stroke-width=\"1\">\n  <line x1=\"80\" y1=\"90\" x2=\"80\" y2=\"430\"/><line x1=\"120\" y1=\"90\" x2=\"120\" y2=\"430\"/><line x1=\"160\" y1=\"90\" x2=\"160\" y2=\"430\"/><line x1=\"200\" y1=\"90\" x2=\"200\" y2=\"430\"/><line x1=\"240\" y1=\"90\" x2=\"240\" y2=\"430\"/><line x1=\"280\" y1=\"90\" x2=\"280\" y2=\"430\"/><line x1=\"320\" y1=\"90\" x2=\"320\" y2=\"430\"/><line x1=\"360\" y1=\"90\" x2=\"360\" y2=\"430\"/><line x1=\"400\" y1=\"90\" x2=\"400\" y2=\"430\"/><line x1=\"440\" y1=\"90\" x2=\"440\" y2=\"430\"/><line x1=\"480\" y1=\"90\" x2=\"480\" y2=\"430\"/><line x1=\"520\" y1=\"90\" x2=\"520\" y2=\"430\"/><line x1=\"560\" y1=\"90\" x2=\"560\" y2=\"430\"/><line x1=\"600\" y1=\"90\" x2=\"600\" y2=\"430\"/><line x1=\"640\" y1=\"90\" x2=\"640\" y2=\"430\"/><line x1=\"680\" y1=\"90\" x2=\"680\" y2=\"430\"/><line x1=\"720\" y1=\"90\" x2=\"720\" y2=\"430\"/><line x1=\"760\" y1=\"90\" x2=\"760\" y2=\"430\"/><line x1=\"800\" y1=\"90\" x2=\"800\" y2=\"430\"/><line x1=\"840\" y1=\"90\" x2=\"840\" y2=\"430\"/>\n  <line x1=\"80\" y1=\"90\" x2=\"860\" y2=\"90\"/><line x1=\"80\" y1=\"124\" x2=\"860\" y2=\"124\"/><line x1=\"80\" y1=\"158\" x2=\"860\" y2=\"158\"/><line x1=\"80\" y1=\"192\" x2=\"860\" y2=\"192\"/><line x1=\"80\" y1=\"226\" x2=\"860\" y2=\"226\"/><line x1=\"80\" y1=\"260\" x2=\"860\" y2=\"260\"/><line x1=\"80\" y1=\"294\" x2=\"860\" y2=\"294\"/><line x1=\"80\" y1=\"328\" x2=\"860\" y2=\"328\"/><line x1=\"80\" y1=\"362\" x2=\"860\" y2=\"362\"/><line x1=\"80\" y1=\"396\" x2=\"860\" y2=\"396\"/><line x1=\"80\" y1=\"430\" x2=\"860\" y2=\"430\"/>\n</g>\n<g font-family=\"微软雅黑\" font-size=\"18\" fill=\"#1A2740\" stroke=\"#5B8DD9\" stroke-width=\"2\">\n  <line x1=\"80\" y1=\"330\" x2=\"860\" y2=\"330\"/>\n  <path d=\"M90 330 L140 330 C155 330 160 300 175 300 C190 300 195 330 210 330 L250 330\n           L262 352 L275 170 L288 352 L300 330 L360 330\n           C400 330 420 268 460 268 C500 268 520 330 560 330 L860 330\"\n        fill=\"none\" stroke=\"#E5A22E\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n  <text x=\"175\" y=\"282\" text-anchor=\"middle\" stroke=\"none\" fill=\"#5B8DD9\">P</text>\n  <text x=\"275\" y=\"150\" text-anchor=\"middle\" stroke=\"none\" fill=\"#5B8DD9\">QRS</text>\n  <text x=\"460\" y=\"250\" text-anchor=\"middle\" stroke=\"none\" fill=\"#5B8DD9\">T</text>\n  <line x1=\"560\" y1=\"380\" x2=\"760\" y2=\"380\" stroke=\"#8FA8DC\" stroke-dasharray=\"5 5\"/>\n  <text x=\"660\" y=\"404\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">等电位线</text>\n</g>\n<text x=\"450\" y=\"466\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8FA8DC\" font-family=\"微软雅黑\">P：心房除极　QRS：心室除极（振幅最高）　T：心室复极</text>\n<text x=\"450\" y=\"494\" text-anchor=\"middle\" font-size=\"12\" fill=\"#E5A22E\" font-family=\"微软雅黑\">本图为原理示意，不能用于诊断</text>\n</svg>",
+              "caption": "心电图的三个基本波（代码示意图）"
+            }
+          ],
+          "问答": [
+            {
+              "问": "P 波代表什么？",
+              "答": "心房除极（心房激动）。"
+            },
+            {
+              "问": "QRS 波群代表什么？",
+              "答": "心室除极，是最明显的波群。"
+            },
+            {
+              "问": "心脏的天然起搏点在哪？",
+              "答": "窦房结，位于右心房。"
+            }
+          ]
+        },
+        {
+          "标题": "传导系统与心率调节",
+          "讲解": "窦房结→房室结→希氏束→左右束支→浦肯野纤维；交感加快心率，迷走神经减慢。",
+          "图片": [
+            {
+              "type": "svg",
+              "svg": "<svg viewBox=\"0 0 900 560\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"560\" fill=\"#FFFFFF\"/>\n<text x=\"40\" y=\"46\" font-family=\"微软雅黑\" font-size=\"24\" font-weight=\"bold\" fill=\"#1A2740\">心脏传导系统（示意）</text>\n<defs><marker id=\"cv\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#5B8DD9\"/></marker></defs>\n<g font-family=\"微软雅黑\" font-size=\"18\" fill=\"#1A2740\" stroke=\"#5B8DD9\" stroke-width=\"2\">\n  <ellipse cx=\"450\" cy=\"300\" rx=\"300\" ry=\"200\" fill=\"#F7FAFF\"/>\n  <circle cx=\"470\" cy=\"170\" r=\"34\" fill=\"#FFF4E0\"/><text x=\"470\" y=\"176\" text-anchor=\"middle\" font-size=\"14\" stroke=\"none\">窦房结</text>\n  <circle cx=\"470\" cy=\"255\" r=\"30\" fill=\"#DCE8FF\"/><text x=\"470\" y=\"261\" text-anchor=\"middle\" font-size=\"14\" stroke=\"none\">房室结</text>\n  <path d=\"M470 204 V225\" stroke=\"#5B8DD9\" stroke-width=\"3\" marker-end=\"url(#cv)\"/>\n  <line x1=\"470\" y1=\"285\" x2=\"470\" y2=\"360\" stroke=\"#5B8DD9\" stroke-width=\"4\"/>\n  <path d=\"M470 360 C400 390 360 440 350 480\" fill=\"none\" stroke=\"#5B8DD9\" stroke-width=\"3\" marker-end=\"url(#cv)\"/>\n  <path d=\"M470 360 C540 390 580 440 590 480\" fill=\"none\" stroke=\"#5B8DD9\" stroke-width=\"3\" marker-end=\"url(#cv)\"/>\n  <text x=\"560\" y=\"352\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">希氏束</text>\n  <text x=\"300\" y=\"470\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">左束支</text>\n  <text x=\"600\" y=\"470\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">右束支</text>\n  <text x=\"450\" y=\"512\" text-anchor=\"middle\" font-size=\"13\" stroke=\"none\" fill=\"#E5A22E\">浦肯野纤维：让心室肌几乎同步收缩</text>\n  <text x=\"120\" y=\"120\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">起搏顺序：</text>\n  <text x=\"120\" y=\"150\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">窦房结 → 房室结</text>\n  <text x=\"120\" y=\"178\" font-size=\"13\" stroke=\"none\" fill=\"#3E5C8A\">→ 希氏束 → 束支 → 浦肯野</text>\n</g>\n</svg>",
+              "caption": "传导系统与心率调节（代码示意图）"
+            },
+            {
+              "type": "image",
+              "src": "images/anatomy/Blausen_0451_Heart_Anterior_0f127a.png",
+              "caption": "心脏前面观（解剖示意插画）",
+              "source": "Wikimedia Commons",
+              "license": "CC BY 3.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Blausen_0451_Heart_Anterior.png"
+            }
+          ],
+          "问答": [
+            {
+              "问": "房室结的作用？",
+              "答": "延迟传导，让心房先收缩、心室后收缩。"
+            },
+            {
+              "问": "交感神经对心率的影响？",
+              "答": "加快心率、增强收缩力。"
+            },
+            {
+              "问": "浦肯野纤维分布在哪？",
+              "答": "心室壁内，使心室肌几乎同步收缩。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

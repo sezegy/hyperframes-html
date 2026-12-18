@@ -1,0 +1,33 @@
+{
+  "images/anatomy/Blausen_0451_Heart_Anterior_0f127a.png": {
+    "title": "File:Blausen 0451 Heart Anterior.png",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "artist": "Blausen Medical Communications, Inc.",
+    "url": "https://commons.wikimedia.org/wiki/File:Blausen_0451_Heart_Anterior.png",
+    "caption": "心脏前面观（解剖示意插画）",
+    "aliases": [
+      "心脏",
+      "心室",
+      "心房",
+      "心血管"
+    ]
+  },
+  "images/anatomy/Human_Heart_and_Circulatory_System_1618c5.png": {
+    "title": "File:Human Heart and Circulatory System.png",
+    "source": "Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "artist": "Bryan Brandenburg",
+    "url": "https://commons.wikimedia.org/wiki/File:Human_Heart_and_Circulatory_System.png",
+    "caption": "心脏与人体血液循环系统全图",
+    "aliases": [
+      "心血管循环",
+      "血液循环",
+      "体循环",
+      "肺循环",
+      "动脉",
+      "静脉",
+      "心脏"
+    ]
+  }
+}

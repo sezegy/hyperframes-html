@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" font-family="微软雅黑">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.8 1.2 L9 5 L0.8 8.8 Z" fill="#5B8DD9"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.8 1.2 L9 5 L0.8 8.8 Z" fill="#E5A22E"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="700" fill="#FFFFFF"/>
+
+  <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#1A2740">CPU 的内部结构</text>
+  <text x="450" y="76" text-anchor="middle" font-size="15" fill="#1A2740">运算器 + 控制单元 + 四周引脚</text>
+
+  <g fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2">
+    <rect class="node" x="293" y="128" width="14" height="32" rx="4"/>
+    <rect class="node" x="353" y="128" width="14" height="32" rx="4"/>
+    <rect class="node" x="413" y="128" width="14" height="32" rx="4"/>
+    <rect class="node" x="473" y="128" width="14" height="32" rx="4"/>
+    <rect class="node" x="533" y="128" width="14" height="32" rx="4"/>
+    <rect class="node" x="593" y="128" width="14" height="32" rx="4"/>
+    <rect class="node" x="293" y="544" width="14" height="32" rx="4"/>
+    <rect class="node" x="353" y="544" width="14" height="32" rx="4"/>
+    <rect class="node" x="413" y="544" width="14" height="32" rx="4"/>
+    <rect class="node" x="473" y="544" width="14" height="32" rx="4"/>
+    <rect class="node" x="533" y="544" width="14" height="32" rx="4"/>
+    <rect class="node" x="593" y="544" width="14" height="32" rx="4"/>
+    <rect class="node" x="226" y="200" width="32" height="14" rx="4"/>
+    <rect class="node" x="226" y="258" width="32" height="14" rx="4"/>
+    <rect class="node" x="226" y="316" width="32" height="14" rx="4"/>
+    <rect class="node" x="226" y="374" width="32" height="14" rx="4"/>
+    <rect class="node" x="226" y="432" width="32" height="14" rx="4"/>
+    <rect class="node" x="226" y="490" width="32" height="14" rx="4"/>
+    <rect class="node" x="642" y="200" width="32" height="14" rx="4"/>
+    <rect class="node" x="642" y="258" width="32" height="14" rx="4"/>
+    <rect class="node" x="642" y="316" width="32" height="14" rx="4"/>
+    <rect class="node" x="642" y="374" width="32" height="14" rx="4"/>
+    <rect class="node" x="642" y="432" width="32" height="14" rx="4"/>
+    <rect class="node" x="642" y="490" width="32" height="14" rx="4"/>
+  </g>
+
+  <rect class="draw" x="250" y="152" width="400" height="400" rx="22" fill="#EAF2FF" stroke="#5B8DD9" stroke-width="3"/>
+  <rect class="draw" x="280" y="182" width="340" height="340" rx="10" fill="#FFFFFF" stroke="#8FA8DC" stroke-width="1.8"/>
+  <text x="450" y="174" text-anchor="middle" font-size="12" fill="#1A2740">CPU 芯片</text>
+
+  <rect class="draw" x="296" y="206" width="136" height="300" rx="12" fill="#EAF2FF" stroke="#5B8DD9" stroke-width="2.5"/>
+  <path class="draw" d="M310 206 H418 Q432 206 432 218 V246 H296 V218 Q296 206 310 206 Z" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.5"/>
+  <text x="364" y="233" text-anchor="middle" font-size="19" font-weight="700" fill="#1A2740">运算器</text>
+
+  <rect class="node" x="310" y="254" width="108" height="80" rx="10" fill="#FFF4E0" stroke="#E5A22E" stroke-width="2.5"/>
+  <text x="364" y="289" text-anchor="middle" font-size="24" font-weight="700" fill="#1A2740">ALU</text>
+  <text x="364" y="313" text-anchor="middle" font-size="13" fill="#1A2740">算术逻辑单元</text>
+
+  <rect class="node" x="310" y="364" width="108" height="54" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="364" y="397" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2740">寄存器组</text>
+
+  <rect class="node" x="310" y="446" width="108" height="48" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="364" y="467" text-anchor="middle" font-size="14" fill="#1A2740">状态寄存器</text>
+  <text x="364" y="484" text-anchor="middle" font-size="11" fill="#1A2740">PSW</text>
+
+  <rect class="draw" x="468" y="206" width="136" height="300" rx="12" fill="#EAF2FF" stroke="#5B8DD9" stroke-width="2.5"/>
+  <path class="draw" d="M482 206 H590 Q604 206 604 218 V246 H468 V218 Q468 206 482 206 Z" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.5"/>
+  <text x="536" y="233" text-anchor="middle" font-size="19" font-weight="700" fill="#1A2740">控制单元</text>
+
+  <rect class="node" x="482" y="254" width="108" height="40" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="536" y="279" text-anchor="middle" font-size="13.5" fill="#1A2740">程序计数器 PC</text>
+
+  <rect class="node" x="482" y="312" width="108" height="40" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="536" y="337" text-anchor="middle" font-size="13.5" fill="#1A2740">指令寄存器 IR</text>
+
+  <rect class="node" x="482" y="370" width="108" height="40" rx="10" fill="#FFF4E0" stroke="#E5A22E" stroke-width="2"/>
+  <text x="536" y="395" text-anchor="middle" font-size="13.5" fill="#1A2740">指令译码器 ID</text>
+
+  <rect class="node" x="482" y="428" width="108" height="66" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="536" y="466" text-anchor="middle" font-size="14.5" fill="#1A2740">时序控制电路</text>
+
+  <g class="draw" fill="none" stroke="#5B8DD9" stroke-width="2.2">
+    <line x1="346" y1="362" x2="346" y2="338" marker-end="url(#arrow-blue)"/>
+    <line x1="382" y1="336" x2="382" y2="360" marker-end="url(#arrow-blue)"/>
+    <line x1="364" y1="420" x2="364" y2="444" marker-end="url(#arrow-blue)"/>
+    <line x1="536" y1="296" x2="536" y2="310" marker-end="url(#arrow-blue)"/>
+    <line x1="536" y1="354" x2="536" y2="368" marker-end="url(#arrow-blue)"/>
+    <line x1="536" y1="412" x2="536" y2="426" marker-end="url(#arrow-blue)"/>
+    <line x1="434" y1="470" x2="464" y2="470" marker-end="url(#arrow-blue)"/>
+  </g>
+  <line class="draw" x1="466" y1="296" x2="425" y2="296" fill="none" stroke="#E5A22E" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <text x="450" y="286" text-anchor="middle" font-size="10.5" fill="#1A2740">控制信号</text>
+  <text x="450" y="488" text-anchor="middle" font-size="10.5" fill="#1A2740">状态反馈</text>
+
+  <text x="688" y="346" font-size="13" fill="#1A2740">引脚</text>
+  <text x="688" y="366" font-size="13" fill="#1A2740">与主板连接</text>
+
+  <text x="450" y="606" text-anchor="middle" font-size="14.5" fill="#1A2740">运算器完成算术与逻辑运算，控制单元取指令、译码并发出控制信号。</text>
+
+  <rect x="262" y="630" width="18" height="13" rx="3" fill="#FFF4E0" stroke="#E5A22E" stroke-width="1.8"/>
+  <text x="288" y="642" font-size="12.5" fill="#1A2740">核心运算/译码部件</text>
+  <rect x="404" y="630" width="18" height="13" rx="3" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="1.8"/>
+  <text x="430" y="642" font-size="12.5" fill="#1A2740">处理器内部功能单元</text>
+  <rect x="558" y="630" width="18" height="13" rx="3" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="1.8"/>
+  <text x="584" y="642" font-size="12.5" fill="#1A2740">外部引脚</text>
+</svg>

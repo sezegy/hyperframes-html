@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# 临时/调试文件（下划线开头）
+_*
+*.tmp
+
+# 构建产物与缓存
+outputs/教学站.html
+work/proto/data/
+node_modules/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 大文件 / 第三方包（不进仓库）
+work/m1/package/
+work/m1/hyperframes-0.10.46.tgz
+.codex-attachments/
+outputs/M1_学习站.html

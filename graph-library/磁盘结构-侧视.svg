@@ -1,0 +1,47 @@
+<svg viewBox="0 0 900 720" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <!-- 主轴：竖直贯穿盘片中心 -->
+  <g class="draw" stroke="#1A2740" stroke-width="8" stroke-linecap="round">
+    <line x1="450" y1="80" x2="450" y2="600"/>
+  </g>
+
+  <!-- 多层盘片：以主轴为中心左右对称 -->
+  <g class="platter" style="transform-origin:450px 340px">
+    <rect x="250" y="180" width="400" height="20" rx="6" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+    <rect x="250" y="250" width="400" height="20" rx="6" fill="#DCE8FF" stroke="#8FA8DC" stroke-width="2"/>
+    <rect x="250" y="320" width="400" height="20" rx="6" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+    <rect x="250" y="390" width="400" height="20" rx="6" fill="#DCE8FF" stroke="#8FA8DC" stroke-width="2"/>
+  </g>
+
+  <!-- 盘片标注 -->
+  <g font-family="微软雅黑" font-size="20" fill="#3E5C8A" font-weight="700">
+    <text x="680" y="194">盘片 1</text>
+    <text x="680" y="264">盘片 2</text>
+    <text x="680" y="334">盘片 3</text>
+    <text x="680" y="404">盘片 4</text>
+  </g>
+
+  <!-- 磁头臂：从左侧伸入盘片间隙，读写头上下夹住盘片 2 -->
+  <g class="head2">
+    <path class="draw" d="M140 590 L140 225 L390 225" stroke="#E5A22E" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="140" cy="590" r="13" fill="#E5A22E"/>
+    <!-- 读写头支架 -->
+    <rect x="382" y="203" width="16" height="44" fill="#E5A22E" opacity="0.55"/>
+    <!-- 上读写头（贴盘片 1 下表面） -->
+    <rect x="382" y="202" width="16" height="8" fill="#E5A22E"/>
+    <!-- 下读写头（贴盘片 2 上表面） -->
+    <rect x="382" y="240" width="16" height="8" fill="#E5A22E"/>
+    <text x="160" y="560" font-size="23" font-weight="700" fill="#E5A22E" font-family="微软雅黑">磁头臂（悬臂，可径向移动）</text>
+  </g>
+
+  <!-- 读写头标注（引线指向读写头） -->
+  <g font-family="微软雅黑" font-size="19" fill="#C9821A" font-weight="700">
+    <line x1="500" y1="132" x2="392" y2="210" stroke="#C9821A" stroke-width="2"/>
+    <text x="510" y="126">读写头（每个盘片上下各一个）</text>
+  </g>
+
+  <!-- 底座 / 电机 -->
+  <rect x="150" y="590" width="560" height="30" rx="8" fill="#8FA8DC" opacity="0.4"/>
+  <text x="430" y="645" text-anchor="middle" font-size="20" fill="#5A6B8C" font-family="微软雅黑">底座 / 电机（驱动主轴旋转）</text>
+
+  <text x="450" y="692" text-anchor="middle" font-size="30" font-weight="800" fill="#1A2740" font-family="微软雅黑">磁盘结构 · 侧视剖面（盘片叠放 + 磁头臂读写）</text>
+</svg>

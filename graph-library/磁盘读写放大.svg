@@ -1,0 +1,60 @@
+<svg viewBox="0 0 900 720" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <!-- 俯视磁盘：仅保留局部，突出扇区 -->
+  <g class="disk" style="transform-origin:250px 250px">
+    <circle cx="250" cy="250" r="220" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="3"/>
+    <circle cx="250" cy="250" r="130" fill="none" stroke="#8FA8DC" stroke-width="2" stroke-dasharray="6 8"/>
+
+    <!-- 放射扇区线（放大镜下局部扇区） -->
+    <g stroke="#B5CCF3" stroke-width="2">
+      <line x1="250" y1="250" x2="455" y2="124"/>
+      <line x1="250" y1="250" x2="412" y2="30"/>
+      <line x1="250" y1="250" x2="314" y2="50"/>
+      <line x1="250" y1="250" x2="220" y2="102"/>
+    </g>
+
+    <!-- 目标扇区高亮 -->
+    <path d="M250 250 L455 124 A220 220 0 0 0 412 30 Z" fill="#B5CCF3" opacity="0.4"/>
+  </g>
+
+  <!-- 放大镜圆圈：圈住目标扇区 -->
+  <g class="zoom">
+    <circle cx="420" cy="140" r="120" fill="#FFFFFF" opacity="0.18" stroke="#5B8DD9" stroke-width="4"/>
+    <line x1="508" y1="228" x2="600" y2="330" stroke="#5B8DD9" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="615" cy="350" r="14" fill="#5B8DD9"/>
+  </g>
+
+  <!-- 放大后的扇区细节（右侧大图） -->
+  <g class="detail" transform="translate(560 40)">
+    <rect x="0" y="0" width="290" height="340" rx="12" fill="#FFFFFF" stroke="#8FA8DC" stroke-width="3"/>
+
+    <!-- 扇区弧段：磁道横条 -->
+    <rect x="20" y="40" width="250" height="30" rx="6" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2"/>
+    <rect x="20" y="120" width="250" height="30" rx="6" fill="#EAF2FF" stroke="#5B8DD9" stroke-width="2"/>
+    <rect x="20" y="200" width="250" height="30" rx="6" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2"/>
+
+    <!-- 扇区边界 -->
+    <line x1="20" y1="40" x2="270" y2="40" stroke="#B5CCF3" stroke-width="2"/>
+    <line x1="20" y1="70" x2="270" y2="70" stroke="#B5CCF3" stroke-width="2"/>
+    <line x1="20" y1="230" x2="270" y2="230" stroke="#B5CCF3" stroke-width="2"/>
+
+    <!-- 读写头（落在中间磁道） -->
+    <rect x="120" y="132" width="36" height="8" rx="3" fill="#E5A22E"/>
+    <text x="165" y="150" font-size="18" font-weight="700" fill="#C9821A" font-family="微软雅黑" text-anchor="middle">读写头</text>
+
+    <!-- 扇区编号 -->
+    <text x="30" y="62" font-size="18" font-weight="700" fill="#3E5C8A" font-family="微软雅黑">扇区 0</text>
+    <text x="30" y="142" font-size="18" font-weight="700" fill="#3E5C8A" font-family="微软雅黑">扇区 1</text>
+    <text x="30" y="222" font-size="18" font-weight="700" fill="#3E5C8A" font-family="微软雅黑">扇区 2</text>
+  </g>
+
+  <!-- 标注 -->
+  <g font-family="微软雅黑" font-size="21" fill="#3E5C8A" font-weight="700">
+    <text x="150" y="580">盘面按角度切成扇区</text>
+    <line x1="270" y1="572" x2="360" y2="200" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="580" y="450">放大：每个扇区是一条</text>
+    <text x="580" y="482">磁道上的弧段，读写头</text>
+    <text x="580" y="514">对准某扇区读写数据</text>
+  </g>
+
+  <text x="450" y="700" text-anchor="middle" font-size="30" font-weight="800" fill="#1A2740" font-family="微软雅黑">磁盘读写放大 · 扇区编址（磁头读写扇区）</text>
+</svg>

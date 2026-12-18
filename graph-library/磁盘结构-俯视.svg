@@ -1,0 +1,68 @@
+<svg viewBox="0 0 900 770" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <radialGradient id="diskGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#DCE8FF"/>
+    </radialGradient>
+  </defs>
+
+  <g class="disk" style="transform-origin:450px 360px">
+    <circle cx="450" cy="360" r="230" fill="url(#diskGrad)" stroke="#8FA8DC" stroke-width="3"/>
+
+    <!-- 12 个扇区（12 条半径线，间隔 30°） -->
+    <g stroke="#B5CCF3" stroke-width="2">
+      <line x1="450" y1="360" x2="680" y2="360"/>
+      <line x1="450" y1="360" x2="649" y2="475"/>
+      <line x1="450" y1="360" x2="565" y2="559"/>
+      <line x1="450" y1="360" x2="450" y2="590"/>
+      <line x1="450" y1="360" x2="335" y2="559"/>
+      <line x1="450" y1="360" x2="251" y2="475"/>
+      <line x1="450" y1="360" x2="220" y2="360"/>
+      <line x1="450" y1="360" x2="251" y2="245"/>
+      <line x1="450" y1="360" x2="335" y2="161"/>
+      <line x1="450" y1="360" x2="450" y2="130"/>
+      <line x1="450" y1="360" x2="565" y2="161"/>
+      <line x1="450" y1="360" x2="649" y2="245"/>
+    </g>
+
+    <!-- 8 条同心磁道 -->
+    <g fill="none" stroke="#5B8DD9" stroke-width="2.5">
+      <circle cx="450" cy="360" r="30"/>
+      <circle cx="450" cy="360" r="58"/>
+      <circle cx="450" cy="360" r="86"/>
+      <circle cx="450" cy="360" r="114"/>
+      <circle cx="450" cy="360" r="142"/>
+      <circle cx="450" cy="360" r="170"/>
+      <circle cx="450" cy="360" r="198"/>
+      <circle cx="450" cy="360" r="226"/>
+    </g>
+
+    <!-- 第 1 扇区高亮（0°-30°，跨全部磁道） -->
+    <path d="M450 360 L680 360 A230 230 0 0 1 649 475 Z" fill="#B5CCF3" opacity="0.35"/>
+
+    <!-- 主轴 -->
+    <circle cx="450" cy="360" r="24" fill="#FFFFFF" stroke="#1A2740" stroke-width="3"/>
+    <circle cx="450" cy="360" r="8" fill="#1A2740"/>
+  </g>
+
+  <!-- 磁头臂：支点在盘外，读写头落在 r=142 的磁道上 -->
+  <g class="head">
+    <circle cx="740" cy="640" r="14" fill="#E5A22E"/>
+    <path class="draw" d="M740 640 L560 452" stroke="#E5A22E" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <circle cx="560" cy="452" r="11" fill="#E5A22E" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="640" y="716" font-size="22" font-weight="700" fill="#E5A22E" font-family="微软雅黑">磁头臂（支点在盘外）</text>
+  </g>
+
+  <!-- 标注 -->
+  <g font-family="微软雅黑" font-size="22" fill="#3E5C8A">
+    <text x="700" y="170" font-weight="800">磁道</text>
+    <line x1="700" y1="180" x2="560" y2="196" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="720" y="500" font-weight="800">扇区</text>
+    <line x1="715" y1="492" x2="623" y2="423" stroke="#B5CCF3" stroke-width="2"/>
+    <text x="120" y="600" font-weight="800">主轴</text>
+    <line x1="190" y1="592" x2="438" y2="372" stroke="#1A2740" stroke-width="2"/>
+  </g>
+
+  <text x="450" y="755" text-anchor="middle" font-size="30" font-weight="800" fill="#1A2740" font-family="微软雅黑">磁盘结构 · 俯视图（同心磁道 + 放射扇区 + 磁头臂）</text>
+</svg>

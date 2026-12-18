@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" font-family="微软雅黑">
+  <defs>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.8 1.2 L9 5 L0.8 8.8 Z" fill="#E5A22E"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="700" fill="#FFFFFF"/>
+
+  <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#1A2740">文件的三种分配方式</text>
+  <text x="450" y="76" text-anchor="middle" font-size="15" fill="#1A2740">把文件的逻辑数据存放到磁盘物理块的不同策略</text>
+
+  <rect class="draw" x="40" y="100" width="260" height="40" rx="8" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="170" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#1A2740">① 连续分配</text>
+  <rect class="draw" x="320" y="100" width="260" height="40" rx="8" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="450" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#1A2740">② 链接分配</text>
+  <rect class="draw" x="600" y="100" width="260" height="40" rx="8" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="730" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#1A2740">③ 索引分配</text>
+
+  <text x="170" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1A2740">文件 A</text>
+  <text x="170" y="196" text-anchor="middle" font-size="13" fill="#1A2740">起始块 2，长度 4</text>
+  <g fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2">
+    <rect class="draw" x="60" y="214" width="48" height="40" rx="5"/>
+    <rect class="draw" x="116" y="214" width="48" height="40" rx="5"/>
+    <rect class="draw" x="172" y="214" width="48" height="40" rx="5"/>
+    <rect class="draw" x="228" y="214" width="48" height="40" rx="5"/>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#1A2740">
+    <text x="84" y="239">块2</text>
+    <text x="140" y="239">块3</text>
+    <text x="196" y="239">块4</text>
+    <text x="252" y="239">块5</text>
+  </g>
+  <text x="170" y="284" text-anchor="middle" font-size="13" fill="#1A2740">块号连续，支持随机访问</text>
+  <text x="170" y="306" text-anchor="middle" font-size="13" fill="#1A2740">但易产生外部碎片</text>
+
+  <text x="450" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1A2740">文件 B</text>
+  <text x="450" y="196" text-anchor="middle" font-size="13" fill="#1A2740">块分散，靠指针串联</text>
+  <g fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2">
+    <rect class="draw" x="330" y="214" width="48" height="40" rx="5"/>
+    <rect class="draw" x="470" y="214" width="48" height="40" rx="5"/>
+    <rect class="draw" x="400" y="280" width="48" height="40" rx="5"/>
+    <rect class="draw" x="540" y="280" width="48" height="40" rx="5"/>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#1A2740">
+    <text x="354" y="239">块4</text>
+    <text x="494" y="239">块9</text>
+    <text x="424" y="305">块1</text>
+    <text x="564" y="305">块7</text>
+  </g>
+  <g fill="none" stroke="#E5A22E" stroke-width="2.4">
+    <path class="draw" d="M380 254 C420 236 430 262 466 252" marker-end="url(#arrow-orange)"/>
+    <path class="draw" d="M494 258 C500 286 470 288 452 292" marker-end="url(#arrow-orange)"/>
+    <path class="draw" d="M450 320 C490 336 520 320 536 306" marker-end="url(#arrow-orange)"/>
+  </g>
+  <text x="450" y="366" text-anchor="middle" font-size="13" fill="#1A2740">无外部碎片，扩展容易</text>
+  <text x="450" y="388" text-anchor="middle" font-size="13" fill="#1A2740">但只宜顺序访问</text>
+
+  <text x="730" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#1A2740">文件 C</text>
+  <text x="730" y="196" text-anchor="middle" font-size="13" fill="#1A2740">索引块集中记录所有块号</text>
+  <rect class="draw" x="620" y="214" width="60" height="44" rx="5" fill="#FFF4E0" stroke="#E5A22E" stroke-width="2"/>
+  <text x="650" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="#1A2740">索引块</text>
+  <g fill="#EAF2FF" stroke="#5B8DD9" stroke-width="2">
+    <rect class="draw" x="760" y="204" width="48" height="36" rx="5"/>
+    <rect class="draw" x="760" y="252" width="48" height="36" rx="5"/>
+    <rect class="draw" x="760" y="300" width="48" height="36" rx="5"/>
+  </g>
+  <g font-size="12.5" text-anchor="middle" fill="#1A2740">
+    <text x="784" y="227">块8</text>
+    <text x="784" y="275">块3</text>
+    <text x="784" y="323">块6</text>
+  </g>
+  <g fill="none" stroke="#5B8DD9" stroke-width="2.2">
+    <path class="draw" d="M682 226 C716 218 730 216 754 220" marker-end="url(#arrow-orange)"/>
+    <path class="draw" d="M682 240 C716 258 730 266 754 268" marker-end="url(#arrow-orange)"/>
+    <path class="draw" d="M682 254 C718 296 730 314 754 316" marker-end="url(#arrow-orange)"/>
+  </g>
+  <text x="730" y="366" text-anchor="middle" font-size="13" fill="#1A2740">既支持随机访问</text>
+  <text x="730" y="388" text-anchor="middle" font-size="13" fill="#1A2740">又无外部碎片</text>
+
+  <text x="450" y="470" text-anchor="middle" font-size="14.5" fill="#1A2740">三种方式在顺序访问、随机访问与碎片控制上各有取舍。</text>
+
+  <rect class="draw" x="300" y="510" width="60" height="22" rx="5" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="1.8"/>
+  <text x="330" y="525" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2740">数据块</text>
+  <text x="374" y="525" font-size="12.5" fill="#1A2740">存放文件内容</text>
+  <rect class="draw" x="480" y="510" width="60" height="22" rx="5" fill="#FFF4E0" stroke="#E5A22E" stroke-width="1.8"/>
+  <text x="510" y="525" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2740">指针</text>
+  <text x="554" y="525" font-size="12.5" fill="#1A2740">记录下一块或块号映射</text>
+</svg>

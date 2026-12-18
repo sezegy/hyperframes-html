@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" font-family="微软雅黑">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0.8 1.2 L9 5 L0.8 8.8 Z" fill="#5B8DD9"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="700" fill="#FFFFFF"/>
+
+  <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#1A2740">树形目录结构</text>
+  <text x="450" y="76" text-anchor="middle" font-size="15" fill="#1A2740">从根目录 / 出发，逐级向下组织子目录和文件</text>
+
+  <rect class="node" x="400" y="100" width="100" height="48" rx="24" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2.5"/>
+  <text x="450" y="132" text-anchor="middle" font-size="24" font-weight="700" fill="#1A2740">/</text>
+
+  <path class="draw" d="M450 148 V170" fill="none" stroke="#5B8DD9" stroke-width="2.4"/>
+  <path class="draw" d="M210 170 H810" fill="none" stroke="#8FA8DC" stroke-width="2"/>
+  <path class="draw" d="M210 170 V200" fill="none" stroke="#5B8DD9" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <path class="draw" d="M570 170 V200" fill="none" stroke="#5B8DD9" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+  <path class="draw" d="M810 170 V200" fill="none" stroke="#5B8DD9" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
+
+  <rect class="node" x="160" y="204" width="100" height="44" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="210" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#1A2740">home</text>
+  <rect class="node" x="520" y="204" width="100" height="44" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="570" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#1A2740">usr</text>
+  <rect class="node" x="760" y="204" width="100" height="44" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="810" y="231" text-anchor="middle" font-size="17" font-weight="700" fill="#1A2740">etc</text>
+
+  <path class="draw" d="M210 248 V270" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+  <path class="draw" d="M90 270 H330" fill="none" stroke="#8FA8DC" stroke-width="1.8"/>
+  <path class="draw" d="M90 270 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+  <path class="draw" d="M210 270 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+  <path class="draw" d="M330 270 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+
+  <path class="draw" d="M570 248 V270" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+  <path class="draw" d="M450 270 H690" fill="none" stroke="#8FA8DC" stroke-width="1.8"/>
+  <path class="draw" d="M450 270 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+  <path class="draw" d="M570 270 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+  <path class="draw" d="M690 270 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+
+  <path class="draw" d="M810 248 V310" fill="none" stroke="#5B8DD9" stroke-width="2.2"/>
+
+  <rect class="node" x="40" y="314" width="100" height="44" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="90" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2740">alice</text>
+  <rect class="node" x="160" y="314" width="100" height="44" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="210" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2740">bob</text>
+  <rect class="node" x="280" y="314" width="100" height="44" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="330" y="341" text-anchor="middle" font-size="15" font-weight="700" fill="#1A2740">data.txt</text>
+
+  <rect class="node" x="400" y="314" width="100" height="44" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="450" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#1A2740">bin</text>
+  <rect class="node" x="520" y="314" width="100" height="44" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="570" y="341" text-anchor="middle" font-size="15" font-weight="700" fill="#1A2740">ls</text>
+  <rect class="node" x="640" y="314" width="100" height="44" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="690" y="341" text-anchor="middle" font-size="15" font-weight="700" fill="#1A2740">cp</text>
+
+  <rect class="node" x="760" y="314" width="100" height="44" rx="10" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2.2"/>
+  <text x="810" y="341" text-anchor="middle" font-size="15" font-weight="700" fill="#1A2740">passwd</text>
+
+  <text x="450" y="410" text-anchor="middle" font-size="14.5" fill="#1A2740">目录可继续向下扩展子目录；文件是叶子节点，存储实际数据。</text>
+
+  <rect class="draw" x="330" y="560" width="100" height="26" rx="6" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="380" y="578" text-anchor="middle" font-size="13" font-weight="700" fill="#1A2740">目录</text>
+  <text x="444" y="578" font-size="13" fill="#1A2740">可含子目录与文件</text>
+
+  <rect class="draw" x="330" y="600" width="100" height="26" rx="6" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+  <text x="380" y="618" text-anchor="middle" font-size="13" font-weight="700" fill="#1A2740">文件</text>
+  <text x="444" y="618" font-size="13" fill="#1A2740">叶子节点，存实际数据</text>
+</svg>

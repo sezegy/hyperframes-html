@@ -1,0 +1,69 @@
+<svg viewBox="0 0 900 720" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <radialGradient id="seekDiskGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#DCE8FF"/>
+    </radialGradient>
+  </defs>
+
+  <g class="disk" style="transform-origin:430px 360px">
+    <circle cx="430" cy="360" r="230" fill="url(#seekDiskGrad)" stroke="#8FA8DC" stroke-width="3"/>
+
+    <!-- 8 条同心磁道 -->
+    <g fill="none" stroke="#5B8DD9" stroke-width="2">
+      <circle cx="430" cy="360" r="38"/>
+      <circle cx="430" cy="360" r="66"/>
+      <circle cx="430" cy="360" r="94"/>
+      <circle cx="430" cy="360" r="122"/>
+      <circle cx="430" cy="360" r="150"/>
+      <circle cx="430" cy="360" r="178"/>
+      <circle cx="430" cy="360" r="206"/>
+      <circle cx="430" cy="360" r="226"/>
+    </g>
+
+    <!-- 当前磁道（内侧）高亮 -->
+    <circle cx="430" cy="360" r="94" fill="none" stroke="#E5A22E" stroke-width="5" opacity="0.75"/>
+    <!-- 目标磁道（外侧）高亮 -->
+    <circle cx="430" cy="360" r="178" fill="none" stroke="#E5A22E" stroke-width="5" opacity="0.9"/>
+
+    <!-- 主轴 -->
+    <circle cx="430" cy="360" r="24" fill="#FFFFFF" stroke="#1A2740" stroke-width="3"/>
+    <circle cx="430" cy="360" r="8" fill="#1A2740"/>
+  </g>
+
+  <!-- 磁头臂：支点在盘外，读写头从当前磁道径向移到目标磁道 -->
+  <g class="head">
+    <circle cx="740" cy="640" r="14" fill="#E5A22E"/>
+    <path class="draw" d="M740 640 L520 466" stroke="#E5A22E" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <circle cx="520" cy="466" r="11" fill="#E5A22E" stroke="#FFFFFF" stroke-width="3"/>
+
+    <!-- 径向寻道方向箭头（当前磁道 -> 目标磁道） -->
+    <line x1="470" y1="406" x2="538" y2="478" stroke="#1A2740" stroke-width="3" marker-end="url(#seekArrow)"/>
+  </g>
+
+  <!-- 寻道方向箭头标记 -->
+  <defs>
+    <marker id="seekArrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#1A2740"/>
+    </marker>
+  </defs>
+
+  <!-- 标注 -->
+  <g font-family="微软雅黑" font-size="21" fill="#3E5C8A" font-weight="700">
+    <text x="620" y="180">目标磁道</text>
+    <line x1="622" y1="192" x2="548" y2="240" stroke="#E5A22E" stroke-width="2"/>
+    <text x="110" y="470">当前磁道</text>
+    <line x1="250" y1="462" x2="358" y2="406" stroke="#E5A22E" stroke-width="2"/>
+    <text x="520" y="590">读写头</text>
+    <line x1="520" y1="582" x2="520" y2="480" stroke="#E5A22E" stroke-width="2"/>
+  </g>
+
+  <g font-family="微软雅黑" font-size="20" fill="#5A6B8C" font-weight="700">
+    <text x="150" y="180">磁头臂绕支点摆动，</text>
+    <text x="150" y="212">读写头沿盘面径向移动：</text>
+    <text x="150" y="244">从当前磁道 → 目标磁道</text>
+  </g>
+
+  <text x="450" y="700" text-anchor="middle" font-size="30" font-weight="800" fill="#1A2740" font-family="微软雅黑">磁盘寻道 · 磁头臂从当前磁道径向移到目标磁道</text>
+</svg>

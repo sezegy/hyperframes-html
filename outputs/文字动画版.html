@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>操作系统 · 满分课 · 文字+动画版</title>
+<style>
+:root{
+  --bg:#0A0E1A; --panel:#101728; --panel2:#0C1220; --line:#1C2740;
+  --ink:#F2F5FA; --acc:#38D6C4; --amber:#F5B942; --mut:#7C86A3;
+  --violet:#A78BFA; --red:#FF6B6B; --green:#5EE69A;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+.scene{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(1200px 620px at 16% 0%,rgba(56,214,196,.12),transparent 62%),
+  radial-gradient(900px 560px at 100% 100%,rgba(167,139,250,.10),transparent 60%),
+  linear-gradient(180deg,#0C1220 0%,#0A0E1A 58%,#090C17 100%);
+  animation:kb 24s linear both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.035)}}
+
+/* ===== animation engine (kept from hyperframe) ===== */
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.72)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes scanDown{from{transform:translateY(-20px)}to{transform:translateY(1090px)}}
+@keyframes glowFloat{0%{transform:translate(-60px,-40px) scale(.9)}100%{transform:translate(60px,40px) scale(1.15)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes drawbar{from{width:0}to{width:var(--w)}}
+
+.rise{animation:rise .75s var(--ease-out) both}
+.fromL{animation:fromL .8s var(--ease-out) both}
+.pop{animation:pop .65s var(--ease-out) both}
+.fade{animation:fadeIn .8s linear both}
+.growx{transform-origin:left center;animation:growX .9s var(--ease-out) both}
+
+/* atmosphere */
+.gridbg{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:linear-gradient(rgba(124,134,163,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(124,134,163,.09) 1px,transparent 1px);
+  background-size:96px 96px;
+  -webkit-mask-image:radial-gradient(1250px 780px at 50% 48%,#000 25%,transparent 80%);mask-image:radial-gradient(1250px 780px at 50% 48%,#000 25%,transparent 80%)}
+.glow{position:absolute;z-index:0;pointer-events:none;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(56,214,196,.14),transparent 70%);animation:glowFloat 8s var(--ease-io) infinite alternate both}
+.glow.b{left:auto;right:-120px;top:420px;background:radial-gradient(closest-side,rgba(167,139,250,.13),transparent 70%);animation-delay:-3s}
+.vig{position:absolute;inset:0;z-index:26;pointer-events:none;background:radial-gradient(1500px 950px at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.scan{position:absolute;left:0;top:0;width:100%;height:2px;z-index:24;pointer-events:none;opacity:.5;
+  background:linear-gradient(90deg,transparent,rgba(56,214,196,.6),rgba(255,255,255,.85),rgba(56,214,196,.6),transparent);
+  box-shadow:0 0 26px rgba(56,214,196,.5);animation:scanDown 6s linear infinite both}
+.bigwm{position:absolute;z-index:0;pointer-events:none;font-family:Consolas,"Microsoft YaHei",monospace;font-weight:900;
+  color:transparent;-webkit-text-stroke:2px rgba(56,214,196,.16);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+
+/* transitions */
+.tr-in,.tr-out{position:absolute;inset:0;z-index:40;pointer-events:none;background:#070A12;overflow:hidden}
+.tr-in{animation:trIn .6s var(--ease-io) both}
+.tr-out{animation:trOut .6s var(--ease-io) both}
+.tr-in::after,.tr-out::after{content:"";position:absolute;top:0;bottom:0;width:6px;
+  background:linear-gradient(180deg,transparent,var(--acc),#fff,var(--acc),transparent);box-shadow:0 0 46px 8px rgba(56,214,196,.65)}
+.tr-in::after{left:0;animation:sweepR .6s var(--ease-io) both}
+.tr-out::after{left:0;animation:sweepR .6s var(--ease-io) both}
+@keyframes trIn{from{opacity:1}to{opacity:0}}
+@keyframes trOut{from{opacity:0}to{opacity:1}}
+@keyframes sweepR{from{left:-2%}to{left:102%}}
+
+/* HUD */
+.hud{position:absolute;left:0;right:0;top:0;height:98px;z-index:30;pointer-events:none}
+.hud-inner{position:absolute;left:60px;right:60px;top:34px;display:flex;align-items:center;justify-content:space-between}
+.hud-brand{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:5px;color:#8E9AB8;font-weight:700}
+.hud-dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(56,214,196,.16);animation:pulse 1.6s var(--ease-io) infinite both}
+.hud-right{display:flex;align-items:center;gap:22px}
+.hud-sec{font-size:19px;letter-spacing:3px;color:#8E9AB8;font-weight:700}
+.hud-num{font-family:Consolas,monospace;font-size:20px;color:var(--mut);letter-spacing:1px}
+.hud-num b{color:var(--acc)}
+.hud-prog{position:absolute;left:60px;right:60px;top:90px;height:3px;background:rgba(124,134,163,.18);border-radius:3px;overflow:hidden}
+.hud-bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(56,214,196,.35),var(--acc));border-radius:3px;box-shadow:0 0 14px rgba(56,214,196,.6)}
+
+/* ===== TEXT-ONLY layout (replaces SVG diagrams) ===== */
+.sec-head{position:absolute;left:110px;top:124px;z-index:10}
+.kicker{display:flex;align-items:center;margin-bottom:14px}
+.kicker .no{font-family:Consolas,monospace;font-size:25px;color:#0A0E1A;font-weight:900;background:var(--acc);border-radius:8px;padding:4px 12px;letter-spacing:1px;margin-right:14px;box-shadow:0 0 20px rgba(56,214,196,.35)}
+.kicker .lbl{font-size:24px;font-weight:800;letter-spacing:3px;color:#8E9AB8}
+.title{font-size:54px;font-weight:900;line-height:1.2}
+.title .key{color:var(--acc)}
+.title .warn{color:var(--amber)}
+.sub{font-size:26px;color:#BFC9DF;font-weight:600;margin-top:14px;line-height:1.5}
+.sub .key{color:var(--acc)}
+.sub .warn{color:var(--amber)}
+
+/* text cards */
+.tgrid{position:absolute;left:110px;top:420px;right:110px;display:grid;gap:22px}
+.tgrid.c2{grid-template-columns:1fr 1fr}
+.tgrid.c3{grid-template-columns:1fr 1fr 1fr}
+.tcard{position:relative;border-radius:20px;padding:26px 30px;overflow:hidden;background:linear-gradient(180deg,#18223C,#101728);border:1px solid #26334F;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.tcard .gl{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--acc),transparent);transform-origin:top;animation:growY .9s var(--ease-out) both}
+.tcard.amber{border-color:rgba(245,185,66,.35)}
+.tcard.amber .gl{background:linear-gradient(180deg,var(--amber),transparent)}
+.tcard.violet{border-color:rgba(167,139,250,.35)}
+.tcard.violet .gl{background:linear-gradient(180deg,var(--violet),transparent)}
+.tcard .n{font-family:Consolas,monospace;font-size:20px;font-weight:900;color:var(--acc);letter-spacing:2px}
+.tcard.amber .n{color:var(--amber)}
+.tcard.violet .n{color:var(--violet)}
+.tcard .h{font-size:32px;font-weight:900;margin-top:6px}
+.tcard .d{font-size:22px;color:#BFC9DF;font-weight:600;margin-top:6px;line-height:1.45}
+.tcard .m{font-size:18px;color:var(--mut);margin-top:6px}
+.tcard .kw{display:inline-block;margin-top:10px;font-family:Consolas,monospace;font-size:20px;font-weight:800;color:var(--acc);background:rgba(56,214,196,.12);border:1px solid rgba(56,214,196,.4);border-radius:8px;padding:3px 10px}
+.tcard.amber .kw{color:var(--amber);background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.4)}
+.tcard.violet .kw{color:var(--violet);background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.4)}
+
+/* list rows */
+.rows{position:absolute;left:110px;top:420px;right:110px;display:flex;flex-direction:column;gap:18px}
+.row{position:relative;display:flex;align-items:center;gap:22px;border-radius:16px;padding:20px 28px;background:linear-gradient(180deg,#18223C,#101728);border:1px solid #26334F;overflow:hidden}
+.row .rn{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-family:Consolas,monospace;font-size:26px;font-weight:900;color:#061312;background:linear-gradient(135deg,#8FF3E7,#2CC4B4)}
+.row.amber .rn{background:linear-gradient(135deg,#FFD37A,#E5A22E)}
+.row.violet .rn{background:linear-gradient(135deg,#C9B4FF,#8C6BF0);color:#0D0620}
+.row .rh{font-size:30px;font-weight:900;min-width:220px}
+.row .rd{font-size:23px;color:#C4CDE2;font-weight:600}
+.row .rk{margin-left:auto;font-family:Consolas,monospace;font-size:21px;font-weight:800;color:var(--acc);background:rgba(56,214,196,.12);border:1px solid rgba(56,214,196,.4);border-radius:8px;padding:4px 12px;white-space:nowrap}
+.row.amber .rk{color:var(--amber);background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.4)}
+.row.violet .rk{color:var(--violet);background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.4)}
+
+/* formula cards */
+.fxgrid{position:absolute;left:110px;top:400px;right:110px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:20px}
+.fcard{position:relative;border-radius:18px;padding:22px 30px;background:linear-gradient(180deg,#18223C,#101728);border:1px solid #26334F;overflow:hidden}
+.fcard .fno{font-family:Consolas,monospace;font-size:20px;font-weight:900;color:var(--acc);letter-spacing:2px}
+.fcard.amber .fno{color:var(--amber)}
+.fcard .fname{font-size:26px;font-weight:900;margin-top:10px}
+.fcard .fexp{font-family:Consolas,monospace;font-size:40px;font-weight:900;color:#fff;margin-top:8px;white-space:nowrap}
+.fcard .fexp .o{color:var(--acc)}
+.fcard .fexp .a{color:var(--amber)}
+.fcard .fexp small{font-family:"Microsoft YaHei",sans-serif;font-size:22px;color:var(--mut);font-weight:700;margin:0 8px}
+.fcard .fd{font-size:20px;color:var(--mut);margin-top:6px}
+.fcard .line{position:absolute;left:0;bottom:0;height:4px;width:100%;background:linear-gradient(90deg,var(--acc),var(--amber));transform-origin:left center;animation:growX .9s var(--ease-out) both}
+
+/* hero */
+.hero-title{position:absolute;left:110px;top:360px;font-size:86px;font-weight:900;line-height:1.15}
+.hero-title .acc{color:var(--acc)}
+.hero-title .ch{display:inline-block;animation:rise .8s var(--ease-out) both}
+.hero-title .ch.acc{animation-name:pop}
+.hero-sub{position:absolute;left:112px;top:640px;display:flex;align-items:center;gap:16px;font-size:28px;color:#BFC9DF;font-weight:600}
+.hero-sub .bar{width:5px;height:30px;background:var(--acc);border-radius:3px}
+.hero-chips{position:absolute;left:110px;top:740px;display:flex;gap:20px}
+.chip{display:flex;align-items:center;gap:12px;border-radius:14px;padding:16px 24px;background:rgba(56,214,196,.08);border:1px solid rgba(56,214,196,.4);font-size:24px;font-weight:800}
+.chip i{font-style:normal;font-family:Consolas,monospace;color:#061312;background:var(--acc);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-weight:900}
+.chip small{font-weight:600;color:var(--mut);font-size:20px}
+.chip.amber{background:rgba(245,185,66,.08);border-color:rgba(245,185,66,.4)}
+.chip.amber i{background:var(--amber)}
+.chip.violet{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.4)}
+.chip.violet i{background:var(--violet)}
+.hero-foot{position:absolute;left:110px;top:920px;display:flex;gap:14px;font-size:22px;color:var(--mut);font-weight:700;letter-spacing:2px}
+.hero-foot b{color:var(--acc)}
+
+/* bars */
+.bars{position:absolute;left:110px;top:750px;right:110px;display:flex;flex-direction:column;gap:20px}
+.barrow{display:flex;align-items:center;gap:24px}
+.barrow .lbl{flex:none;width:170px;font-size:26px;font-weight:900}
+.barrow .lbl span{display:block;font-size:18px;color:var(--mut);font-weight:600;margin-top:2px}
+.barrow .track{flex:1;height:26px;border-radius:13px;background:rgba(124,134,163,.14);overflow:hidden}
+.barrow .fill{height:100%;border-radius:13px;background:linear-gradient(90deg,#38D6C4,#5EE69A);box-shadow:0 0 18px rgba(56,214,196,.5);--w:82%;animation:drawbar 1.4s var(--ease-io) both}
+.barrow.amber .fill{background:linear-gradient(90deg,#F5B942,#FFD37A);box-shadow:0 0 18px rgba(245,185,66,.5);--w:52%}
+.barrow.violet .fill{background:linear-gradient(90deg,#A78BFA,#C9B4FF);box-shadow:0 0 18px rgba(167,139,250,.5);--w:68%}
+
+/* callout */
+.callout{position:absolute;left:110px;right:110px;bottom:120px}
+.callout-inner{display:inline-block;border-radius:16px;padding:20px 34px;font-size:30px;font-weight:900;color:#FFDF9A;background:linear-gradient(180deg,rgba(48,37,10,.92),rgba(24,18,6,.92));border:1px solid rgba(245,185,66,.5);box-shadow:0 0 40px rgba(245,185,66,.2)}
+.callout-inner .star{color:var(--amber);margin-right:12px}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const idx = Math.max(0, Math.min(16, parseInt(qs.get('s') || '0', 10)));
+  const DUR = parseFloat(qs.get('d') || '15');
+  const at = (t) => ` style="animation-delay:${t.toFixed(2)}s"`;
+
+  const SECTIONS = ['开场', '第 1 章 · 概述', '第 1 章 · 概述', '第 2 章 · 进程', '第 2 章 · 进程',
+    '第 2 章 · 进程', '第 3 章 · 调度', '第 3 章 · 死锁', '第 4 章 · 存储', '第 4 章 · 存储',
+    '第 4 章 · 存储', '第 5 章 · 设备', '第 5 章 · 设备', '第 6 章 · 文件', '计算大题',
+    '计算满分', '收尾'];
+
+  function hud(i) {
+    const pct = ((i + 1) / 17 * 100).toFixed(1);
+    return `<div class="hud">
+      <div class="hud-inner">
+        <div class="hud-brand"><span class="hud-dot"></span>操作系统 · 满分课</div>
+        <div class="hud-right"><span class="hud-sec">${SECTIONS[i]}</span><span class="hud-num"><b>${String(i + 1).padStart(2, '0')}</b> / 17</span></div>
+      </div>
+      <div class="hud-prog"><div class="hud-bar" style="width:${pct}%"></div></div>
+    </div>`;
+  }
+
+  function shell(i, inner, wm, wmStyle) {
+    return `<div class="scene">
+      <div class="gridbg"></div>
+      <div class="glow"></div>
+      <div class="glow b"></div>
+      ${wm ? `<div class="bigwm" style="${wmStyle}">${wm}</div>` : ''}
+      ${inner}
+      <div class="scan"></div>
+      <div class="vig"></div>
+      ${hud(i)}
+      <div class="tr-in"></div>
+      <div class="tr-out" style="animation-delay:${(DUR - 0.6).toFixed(2)}s"></div>
+    </div>`;
+  }
+
+  function head(no, label, title, sub, t0) {
+    return `<div class="sec-head">
+      <div class="kicker fromL${at(t0)}"><span class="no">${no}</span><span class="lbl">${label}</span></div>
+      <div class="title rise${at(t0 + 0.12)}">${title}</div>
+      ${sub ? `<div class="sub rise${at(t0 + 0.26)}">${sub}</div>` : ''}
+    </div>`;
+  }
+
+  function cards(list, cols, t0, step) {
+    const c = cols === 3 ? 'c3' : 'c2';
+    const html = list.map((x, i) => `<div class="tcard card ${x[3] || ''} rise${at(t0 + i * step)}">
+        <div class="gl growy${at(t0 + i * step + 0.1)}"></div>
+        ${x[0] ? `<div class="n">${x[0]}</div>` : ''}
+        <div class="h">${x[1]}</div>
+        <div class="d">${x[2]}</div>
+        ${x[4] ? `<span class="kw">${x[4]}</span>` : ''}
+      </div>`).join('');
+    return `<div class="tgrid ${c}">${html}</div>`;
+  }
+
+  function rows(list, t0, step) {
+    const html = list.map((x, i) => `<div class="row ${x[3] || ''} rise${at(t0 + i * step)}">
+        <div class="rn">${x[0]}</div>
+        <div class="rh">${x[1]}</div>
+        <div class="rd">${x[2]}</div>
+        ${x[4] ? `<div class="rk">${x[4]}</div>` : ''}
+      </div>`).join('');
+    return `<div class="rows">${html}</div>`;
+  }
+
+  // ================= 01 hero =================
+  function scene01() {
+    const t = `用户与硬件之间的`;
+    const chars = [...t].map((c, i) => `<span class="ch" style="animation-delay:${(0.35 + i * 0.06).toFixed(2)}s">${c}</span>`).join('');
+    const acc = [...'总管家'].map((c, i) => `<span class="ch acc" style="animation-delay:${(1.25 + i * 0.1).toFixed(2)}s">${c}</span>`).join('');
+    const inner = `
+      <div class="hero-title">${chars}<br>${acc}</div>
+      <div class="hero-sub fade" style="animation-delay:1.7s"><span class="bar"></span>命令 · 系统调用 · 图形窗口</div>
+      <div class="hero-chips">
+        <div class="chip rise" style="animation-delay:2.2s"><i>1</i>上接用户 <small>三种使用方式</small></div>
+        <div class="chip amber rise" style="animation-delay:2.45s"><i>2</i>下管硬件 <small>CPU / 内存 / 设备</small></div>
+        <div class="chip violet rise" style="animation-delay:2.7s"><i>3</i>中间是 <b style="color:#DDD2FF">总管家</b> <small>资源管理者</small></div>
+      </div>
+      <div class="hero-foot fade" style="animation-delay:3.2s"><span>文字动画版</span>·<b>17 镜头</b>·<span>墨蓝电路</span></div>`;
+    return shell(0, inner, 'OS', 'right:-30px;bottom:120px;font-size:420px');
+  }
+
+  // ================= 02 timeline =================
+  function scene02() {
+    const list = [
+      ['1', '无操作系统', '人工操作，用户独占机器'],
+      ['2', '单道批处理', '一次一道，效率低'],
+      ['3', '多道批处理', '操作系统成熟的标志，并发开始', '', 'amber', '★ 成熟标志'],
+      ['4', '分时系统', '交互及时'],
+      ['5', '实时系统', '及时可靠']
+    ];
+    const inner = head('02', '发展脉络', '从无到有，五个阶段一条线', '按时间顺序记住：<span class="key">多道批处理 = 操作系统成熟的标志</span>', 0) +
+      rows(list, 0.45, 0.5) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:3.2s"><span class="star">★</span>多道批处理系统 — 操作系统成熟的标志</div></div>`;
+    return shell(1, inner, '2', 'right:40px;bottom:70px;font-size:360px');
+  }
+
+  // ================= 03 features =================
+  function scene03() {
+    const list = [
+      ['并发', '宏观同时 · 微观轮流', '最重要的特征', 'c', '最重要'],
+      ['共享', '多个进程共用资源', '互斥 / 同时', 'c'],
+      ['虚拟', '把一实变成多', '逻辑对应物', 'a', ''],
+      ['异步', '按各自速度推进', '不可预知', 'c']
+    ];
+    const inner = head('03', '基本特征', '四个基本特征，<span class="key">并发</span>最重要', '<span class="warn">并发 ≠ 并行</span> · 宏观同时，微观轮流', 0) +
+      cards(list, 2, 0.35, 0.16) +
+      `<div class="bars">
+        <div class="barrow rise" style="animation-delay:.5s"><div class="lbl"><b style="color:#BFF7F0">并发</b><span>宏观同时 · 微观轮流</span></div><div class="track"><div class="fill" style="animation-delay:1.0s"></div></div></div>
+        <div class="barrow amber rise" style="animation-delay:.7s"><div class="lbl"><b style="color:#FFE2A3">并行</b><span>同一时刻真的同时</span></div><div class="track"><div class="fill" style="animation-delay:1.2s"></div></div></div>
+        <div class="barrow violet rise" style="animation-delay:.9s"><div class="lbl"><b style="color:#DDD2FF">共享</b><span>资源复用</span></div><div class="track"><div class="fill" style="animation-delay:1.4s"></div></div></div>
+      </div>`;
+    return shell(2, inner, '4', 'right:-20px;bottom:60px;font-size:380px');
+  }
+
+  // ================= 04 process states =================
+  function scene04() {
+    const list = [
+      ['就绪', '只差 CPU，等待调度', '可运行态'],
+      ['运行', '正占用 CPU', '单核只有一个'],
+      ['阻塞', '等待事件完成', '也叫等待态']
+    ];
+    const inner = head('04', '进程三状态', '就绪 · 运行 · 阻塞', '两个<span class="warn">不可能</span>的转换；PCB 是进程存在的唯一标志', 0) +
+      `<div class="tgrid c3" style="top:430px">${list.map((x, i) => `<div class="tcard card rise" style="animation-delay:${(0.4 + i * 0.16).toFixed(2)}s"><div class="gl growy" style="animation-delay:${(0.5 + i * 0.16).toFixed(2)}s"></div><div class="h">${x[0]}</div><div class="d">${x[1]}</div><div class="m">${x[2]}</div></div>`).join('')}</div>
+      <div class="rows" style="top:760px">
+        <div class="row amber rise" style="animation-delay:2.0s"><div class="rn">✕</div><div class="rh">就绪 → 阻塞</div><div class="rd">不可能 · 没占 CPU，谈不上去等事件</div><div class="rk">错误</div></div>
+        <div class="row amber rise" style="animation-delay:2.2s"><div class="rn">✕</div><div class="rh">阻塞 → 运行</div><div class="rd">不可能 · 事件到了也只能先回就绪</div><div class="rk">错误</div></div>
+      </div>`;
+    return shell(3, inner, '3', 'right:20px;bottom:90px;font-size:380px');
+  }
+
+  // ================= 05 PV =================
+  function scene05() {
+    const list = [
+      ['P', 'P 操作：S 减 1', '若 S &lt; 0，进程阻塞', '', 'P(S)'],
+      ['V', 'V 操作：S 加 1', '若 S ≤ 0，唤醒等待进程', '', 'V(S)'],
+      ['互斥', '初值 S = 1', '进入临界区前 P，离开后 V', 'amber', 'mutex']
+    ];
+    const inner = head('05', '信号量 PV', 'P 减 V 加，<span class="key">S 值说话</span>', 'S = 初值 − P 次数 + V 次数', 0) +
+      cards(list, 3, 0.4, 0.18) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.4s">S = 初值 − P 次数 + V 次数</div></div>`;
+    return shell(4, inner, 'S', 'right:30px;bottom:80px;font-size:380px');
+  }
+
+  // ================= 06 producer-consumer =================
+  function scene06() {
+    const list = [
+      ['empty', '空缓冲位数', '生产者 P，消费者 V', '', '同步'],
+      ['full', '满缓冲位数', '消费者 P，生产者 V', '', '同步'],
+      ['mutex', '互斥访问缓冲区', '初值 = 1', 'amber', '互斥']
+    ];
+    const inner = head('06', '生产者 · 消费者', '缓冲区、信号量，一次看明白', 'empty / full 管同步，mutex 管互斥', 0) +
+      cards(list, 3, 0.4, 0.18) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.4s">顺序铁律：先 P 同步信号量，再 P 互斥信号量</div></div>`;
+    return shell(5, inner, '∞', 'right:30px;bottom:90px;font-size:380px');
+  }
+
+  // ================= 07 scheduling =================
+  function scene07() {
+    const list = [
+      ['FCFS', '先来先服务', '对长作业有利，短作业等待久'],
+      ['SJF', '短作业优先', '平均等待最短，长作业可能饿死', '', 'violet'],
+      ['RR', '时间片轮转', '响应及时，时间片要合适'],
+      ['响应比', '(等待+服务)/服务', '兼顾长短作业']
+    ];
+    const inner = head('07', '调度算法', '每种算法，各有偏向', '先来先服务 / 短作业优先 / 轮转 / 响应比', 0) +
+      cards(list, 2, 0.4, 0.16);
+    return shell(6, inner, '7', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 08 deadlock =================
+  function scene08() {
+    const list = [
+      ['01', '互斥', '资源一次只能被一个进程占用', '', ''],
+      ['02', '请求与保持', '占着已有资源，又去申请新资源', '', ''],
+      ['03', '不可剥夺', '资源只能由持有进程主动释放', 'amber', ''],
+      ['04', '环路等待', '进程与资源形成首尾相接的等待环', 'violet', '']
+    ];
+    const inner = head('08', '死锁', '四个必要条件，<span class="warn">缺一不可</span>', '有环不一定死锁；<span class="warn">单实例资源 + 有环 = 必死锁</span>', 0) +
+      cards(list, 2, 0.4, 0.16) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.6s">四个都满足也只是“可能”死锁；缺一个必不死锁</div></div>`;
+    return shell(7, inner, '×', 'right:30px;bottom:90px;font-size:380px');
+  }
+
+  // ================= 09 relocation =================
+  function scene09() {
+    const list = [
+      ['动态重定位', '运行时才换算物理地址', '程序可浮动，不必固定装入', '', '重定位寄存器'],
+      ['静态重定位', '装入时一次性完成', '程序装入后不能移动', '', ''],
+      ['最佳适应', '空闲区按尺寸递增', '找到最小的满足区', 'amber', '90K 命中']
+    ];
+    const inner = head('09', '重定位 · 分区', '地址怎么变，空闲区怎么挑', '物理地址 = 逻辑地址 + 基址寄存器', 0) +
+      cards(list, 3, 0.4, 0.18) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.4s">物理地址 = 逻辑地址 + 基址寄存器</div></div>`;
+    return shell(8, inner, '9', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 10 paging vs segmentation =================
+  function scene10() {
+    const list = [
+      ['页式', '物理单位', '长度固定 · 一维地址', '', '固定等长'],
+      ['段式', '逻辑单位', '长度可变 · 二维地址', 'violet', '按逻辑划分'],
+      ['对比', '页是物理，段是逻辑', '页表 vs 段表', 'amber', '考点']
+    ];
+    const inner = head('10', '页式 vs 段式', '页是物理单位，段是逻辑单位', '页固定一维；段可变二维', 0) +
+      cards(list, 3, 0.4, 0.18);
+    return shell(9, inner, '10', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 11 virtual memory =================
+  function scene11() {
+    const list = [
+      ['OPT', '最优置换', '淘汰最远将来才用的页', '', '理论最优'],
+      ['FIFO', '先进先出', '可能出现 Belady 异常', 'amber', 'Belady'],
+      ['LRU', '最近最久未用', '近似 OPT，实用', 'violet', '常用']
+    ];
+    const inner = head('11', '虚拟存储器', '页面置换：OPT / FIFO / LRU', '缺页率 = 缺页次数 / 访问总次数', 0) +
+      cards(list, 3, 0.4, 0.18) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.4s">FIFO 可能出现 Belady 异常：页框越多，缺页反而更多</div></div>`;
+    return shell(10, inner, '11', 'right:30px;bottom:90px;font-size:380px');
+  }
+
+  // ================= 12 device =================
+  function scene12() {
+    const list = [
+      ['通道', '独立于 CPU 的 I/O 部件', '与 CPU 并行工作', '', '并行'],
+      ['SPOOLing', '独占设备变共享', '请求队列 + 假脱机', 'amber', '虚拟设备'],
+      ['设备分配', '先请求先分配', '考虑安全性', 'violet', '']
+    ];
+    const inner = head('12', '设备管理', '通道并行，SPOOLing 独占变共享', 'SPOOLing 把独占设备模拟成共享设备', 0) +
+      cards(list, 3, 0.4, 0.18);
+    return shell(11, inner, '12', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 13 disk scheduling =================
+  function scene13() {
+    const list = [
+      ['FCFS', '先来先服务', '简单公平，寻道可能远'],
+      ['SSTF', '最短寻道优先', '寻道短，可能饿死边缘磁道'],
+      ['SCAN', '电梯算法', '来回扫描，公平', '', 'violet'],
+      ['CSCAN', '单向扫描', '只朝一个方向', 'amber', '']
+    ];
+    const inner = head('13', '磁盘调度', '算总寻道距离：磁头走过的磁道数', '总寻道 = Σ |相邻磁道差|', 0) +
+      cards(list, 2, 0.4, 0.16);
+    return shell(12, inner, '13', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 14 files =================
+  function scene14() {
+    const list = [
+      ['按名存取', '用户只认文件名', '系统负责找地址', '', '核心'],
+      ['流式文件', 'UNIX 只有字节流', '无记录结构', 'amber', ''],
+      ['多级目录', '树形结构', '解决不同目录重名', 'violet', 'report.txt']
+    ];
+    const inner = head('14', '文件管理', '按名存取，多级目录解决重名', '文件是一段有名字的字节流', 0) +
+      cards(list, 3, 0.4, 0.18);
+    return shell(13, inner, '14', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 15 banker =================
+  function scene15() {
+    const list = [
+      ['01', '算 NEED', 'NEED = MAX − ALLOC'],
+      ['02', '找可用', 'NEED ≤ Available 才可满足', '', 'violet'],
+      ['03', '试分配', '假想分配并回收', 'amber', ''],
+      ['04', '找序列', '逐步推进，得安全序列', '', ''],
+      ['05', '结论', '有序列 → 安全，否则不安全']
+    ];
+    const inner = head('15', '银行家算法', '五步找安全序列', '有安全序列 = 系统安全', 0) +
+      rows(list, 0.4, 0.28) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.2s">安全序列存在 ⇔ 系统处于安全状态</div></div>`;
+    return shell(14, inner, '15', 'right:40px;bottom:90px;font-size:360px');
+  }
+
+  // ================= 16 formulas =================
+  function scene16() {
+    const fs = [
+      ['01', '信号量 PV', 'S <span class="o">=</span> 初值 <span class="o">−</span> P <span class="o">+</span> V', 'PV 次数统计'],
+      ['02', '周转时间', 'T <span class="o">=</span> 完成 <span class="o">−</span> 提交', '带权周转 = 周转 / 服务'],
+      ['03', '磁盘调度', 'Σ |Δ磁道|', '所有相邻磁道差绝对值求和'],
+      ['04', '地址变换', '物理 <span class="o">=</span> 块号 <span class="a">×</span> 块长 <span class="o">+</span> 页内地址', '页号 → 块号，再加页内偏移'],
+      ['05', '响应比', 'R <span class="o">=</span> (等待 <span class="o">+</span> 服务) <span class="a">/</span> 服务', '兼顾长短作业'],
+      ['06', '缺页率', '缺页率 <span class="o">=</span> 缺页次数 <span class="a">/</span> 访问总次数', '置换算法决定缺页次数']
+    ];
+    const grid = fs.map((f, i) => `<div class="fcard card rise ${i >= 3 ? 'amber' : ''}" style="animation-delay:${(0.35 + i * 0.13).toFixed(2)}s">
+        <div class="fno">${f[0]} · 公式</div>
+        <div class="fname">${f[1]}</div>
+        <div class="fexp">${f[2]}</div>
+        <div class="fd">${f[3]}</div>
+        <div class="line" style="animation-delay:${(0.9 + i * 0.13).toFixed(2)}s"></div>
+      </div>`).join('');
+    const inner = head('16', '计算题公式卡', '六类公式，<span class="key">一张屏背完</span>', '考场上先写公式，再代数字，过程分拿满', 0) +
+      `<div class="fxgrid">${grid}</div>`;
+    return shell(15, inner, '=', 'right:20px;bottom:100px;font-size:360px');
+  }
+
+  // ================= 17 ending =================
+  function scene17() {
+    const list = [
+      ['01', '计算题必须写过程', '公式 → 代入 → 结果，过程对才算会', '', ''],
+      ['02', '概念题三点作答', '名称 + 定义 + 例子，一条都别漏', 'amber', ''],
+      ['03', '以闭卷能做出为准', '看懂 ≠ 会做，合上书独立写一遍', 'violet', '']
+    ];
+    const inner = head('17', '收尾 · 三条铁律', '稳住节奏，<span class="key">先易后难</span>', '你不是不会，只是还没写够三遍', 0) +
+      rows(list, 0.4, 0.4) +
+      `<div class="callout"><div class="callout-inner pop" style="animation-delay:2.2s">稳住节奏 · 先易后难 —— 祝你满分</div></div>`;
+    return shell(16, inner, '✓', 'right:30px;bottom:60px;font-size:380px');
+  }
+
+  const RENDER = [scene01, scene02, scene03, scene04, scene05, scene06, scene07, scene08, scene09,
+    scene10, scene11, scene12, scene13, scene14, scene15, scene16, scene17];
+
+  document.getElementById('stage').innerHTML = RENDER[idx]();
+  const seekT = parseFloat(qs.get('t') || '0');
+  if (seekT > 0) {
+    requestAnimationFrame(() => {
+      for (const a of document.getAnimations()) { a.pause(); a.currentTime = seekT * 1000; }
+    });
+  }
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

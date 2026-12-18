@@ -1,0 +1,43 @@
+<svg viewBox="0 0 1600 720" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+          <defs>
+            <marker id="arr1" markerWidth="12" markerHeight="12" refX="9" refY="4.5" orient="auto">
+              <path d="M0,0 L10,4.5 L0,9 Z" fill="#5B8DD9"/>
+            </marker>
+            <marker id="arr2" markerWidth="12" markerHeight="12" refX="9" refY="4.5" orient="auto">
+              <path d="M0,0 L10,4.5 L0,9 Z" fill="#E5A22E"/>
+            </marker>
+          </defs>
+          <!-- 三个状态圆 -->
+          <g class="node" style="transform-origin:320px 300px">
+            <circle cx="320" cy="300" r="130" fill="#EAF2FF" stroke="#B5CCF3" stroke-width="5"/>
+            <circle cx="320" cy="300" r="150" fill="none" stroke="#B5CCF3" stroke-width="2" stroke-dasharray="6 12" opacity=".5"/>
+            <text x="320" y="296" text-anchor="middle" font-size="56" font-weight="800" fill="#1A2740">就绪</text>
+            <text x="320" y="346" text-anchor="middle" font-size="24" fill="#5A6B8C">只差 CPU</text>
+          </g>
+          <g class="node" style="transform-origin:800px 300px">
+            <circle cx="800" cy="300" r="130" fill="#FFF4E0" stroke="#E5A22E" stroke-width="5"/>
+            <text x="800" y="296" text-anchor="middle" font-size="56" font-weight="800" fill="#1A2740">运行</text>
+            <text x="800" y="346" text-anchor="middle" font-size="24" fill="#5A6B8C">正占 CPU</text>
+          </g>
+          <g class="node" style="transform-origin:1280px 300px">
+            <circle cx="1280" cy="300" r="130" fill="#F0E6FF" stroke="#A78BFA" stroke-width="5"/>
+            <text x="1280" y="296" text-anchor="middle" font-size="56" font-weight="800" fill="#1A2740">阻塞</text>
+            <text x="1280" y="346" text-anchor="middle" font-size="24" fill="#5A6B8C">等待事件</text>
+          </g>
+          <!-- 箭头（描线动画） -->
+          <g fill="none" stroke-linecap="round">
+            <path id="p1" class="draw" d="M455 270 L660 270" stroke="#5B8DD9" stroke-width="6" marker-end="url(#arr1)"/>
+            <path class="draw" d="M660 340 L465 340" stroke="#5B8DD9" stroke-width="6" marker-end="url(#arr1)" opacity=".75"/>
+            <path class="draw" d="M935 270 L1140 270" stroke="#5B8DD9" stroke-width="6" marker-end="url(#arr1)"/>
+            <path class="draw amber" d="M1280 435 C1280 620 320 620 320 445" stroke="#E5A22E" stroke-width="6" marker-end="url(#arr2)"/>
+          </g>
+          <!-- 转换标注 -->
+          <g font-size="30" font-weight="700" text-anchor="middle" fill="#3E5C8A">
+            <text x="560" y="246">① 调度</text>
+            <text x="560" y="376">② 时间片到</text>
+            <text x="1040" y="246">③ 等待事件</text>
+            <text x="800" y="580">④ 事件发生</text>
+          </g>
+          <!-- 光点沿路径流动 -->
+          <circle class="token" cx="455" cy="270" r="14" fill="#5B8DD9" filter="drop-shadow(0 0 10px #5B8DD9)"/>
+        </svg>

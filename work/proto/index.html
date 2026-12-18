@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>学习站原型 · 章节按需生成</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23B5CCF3'/><text x='50' y='68' font-size='52' text-anchor='middle'>📘</text></svg>">
+<style>
+:root{
+  --bg:#F4F8FF; --panel:#FFFFFF; --line:#D8E4F5;
+  --ink:#1A2740; --ink2:#5A6B8C; --acc:#5B8DD9; --soft:#B5CCF3;
+  --soft2:#EAF2FF; --amber:#E5A22E; --ok:#2E8B57;
+  --side:260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--ink);font-family:"微软雅黑","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;}
+
+/* 侧边栏 */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--side);
+  background:var(--panel);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:40;transition:transform .25s ease;
+}
+.side-head{padding:18px 18px 12px;border-bottom:1px solid var(--line);}
+.side-head .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;}
+.side-head .logo .mark{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;color:#fff;font-size:16px;}
+.side-head small{color:var(--ink2);font-size:12px;}
+.side-tools{display:flex;gap:8px;padding:12px 14px 6px;}
+.side-tools button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 0;font-size:12px;color:var(--ink2);cursor:pointer;}
+.side-tools button:hover{border-color:var(--acc);color:var(--acc);}
+.nav{flex:1;overflow:auto;padding:8px 10px 16px;}
+.nav .group{color:var(--ink2);font-size:11px;letter-spacing:1px;padding:12px 8px 6px;}
+.nav-item{
+  display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:9px;
+  color:var(--ink);font-size:14px;cursor:pointer;border:1px solid transparent;
+}
+.nav-item:hover{background:var(--soft2);}
+.nav-item.active{background:var(--soft2);border-color:var(--soft);font-weight:700;}
+.nav-item .idx{width:22px;height:22px;border-radius:50%;background:var(--soft2);border:1px solid var(--soft);display:grid;place-items:center;font-size:11px;color:var(--acc);flex:0 0 auto;}
+.nav-item.active .idx{background:var(--soft);color:#fff;}
+.nav-item .badge{margin-left:auto;font-size:10px;padding:2px 6px;border-radius:20px;background:#F0F4FA;color:var(--ink2);}
+.nav-item .badge.done{background:#E7F9EC;color:var(--ok);}
+.nav-item .badge.loading{background:#FFF4E0;color:var(--amber);}
+.side-foot{padding:12px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2);}
+.side-foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;}
+
+/* 主区 */
+.main{margin-left:var(--side);min-height:100%;display:flex;flex-direction:column;transition:margin .25s ease;}
+.topbar{
+  position:sticky;top:0;z-index:30;height:56px;display:flex;align-items:center;gap:12px;
+  padding:0 18px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .crumb{font-size:14px;color:var(--ink2);}
+.topbar .crumb b{color:var(--ink);}
+.icon-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;}
+.topbar .spacer{flex:1;}
+.topbar .chip{font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:20px;padding:4px 10px;background:#fff;}
+
+.content{flex:1;padding:28px 28px 120px;max-width:1080px;width:100%;margin:0 auto;}
+
+/* 概览 */
+.hero{padding:22px 4px 8px;}
+.hero h1{font-size:30px;font-weight:900;letter-spacing:1px;}
+.hero p{color:var(--ink2);margin-top:8px;font-size:14px;line-height:1.7;}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.hero .meta span{font-size:12px;color:var(--acc);background:var(--soft2);border:1px solid var(--soft);padding:4px 10px;border-radius:20px;}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;gap:8px;transition:.2s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(91,141,217,.12);border-color:var(--soft);}
+.card .no{font-size:12px;color:var(--acc);font-weight:800;letter-spacing:1px;}
+.card h3{font-size:17px;}
+.card p{font-size:13px;color:var(--ink2);line-height:1.6;flex:1;}
+.card .state{font-size:11px;padding:3px 8px;border-radius:20px;align-self:flex-start;background:#F0F4FA;color:var(--ink2);}
+.card .state.done{background:#E7F9EC;color:var(--ok);}
+.card .state.loading{background:#FFF4E0;color:var(--amber);}
+.card .go{margin-top:6px;border:none;background:var(--soft2);border:1px solid var(--soft);color:var(--ink);padding:9px 12px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700;}
+.card .go:hover{background:var(--soft);}
+.card-goals{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+.card-goals .key{font-size:11px;color:var(--acc);background:var(--soft2);border:1px solid var(--soft);border-radius:20px;padding:2px 8px;}
+.card-dep{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--ink2);margin-top:2px;}
+.card-dep .pre::before{content:"◂ ";}
+.card-dep .nxt::before{content:"▸ ";}
+
+/* 知识关联图 */
+.knowledge{
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:18px 18px 14px;margin-top:22px;
+}
+.knowledge .k-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.knowledge .k-title .n{width:22px;height:22px;border-radius:50%;background:var(--soft);color:#fff;display:grid;place-items:center;font-size:12px;}
+.knowledge .k-sub{font-size:12px;color:var(--ink2);margin-bottom:12px;line-height:1.6;}
+.kgraph{width:100%;overflow-x:auto;}
+.kgraph svg{min-width:520px;width:100%;height:auto;display:block;}
+.gnode{fill:#fff;stroke:#B5CCF3;stroke-width:2;}
+.gnode.pending{stroke-dasharray:5 4;}
+.gnode text{font-family:"微软雅黑";font-weight:800;fill:#1A2740;}
+.gedge{stroke:#8FA8DC;stroke-width:2;fill:none;marker-end:url(#arrow);}
+.gedge path{stroke:#8FA8DC;stroke-width:2;fill:none;}
+.dep-tag{font-size:10px;fill:#5A6B8C;}
+
+/* 教学页 */
+.chapter-head{margin-bottom:18px;}
+.chapter-head .kicker{color:var(--acc);font-size:12px;font-weight:800;letter-spacing:2px;}
+.chapter-head h2{font-size:26px;margin-top:6px;}
+.kp{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px;}
+.kp h3{font-size:18px;display:flex;align-items:center;gap:8px;}
+.kp h3 .n{width:24px;height:24px;border-radius:50%;background:var(--soft);color:#fff;display:grid;place-items:center;font-size:12px;}
+.kp .body{font-size:14px;line-height:1.9;color:#2C3A55;margin-top:10px;}
+.kp .body .term{border-bottom:1px dashed var(--acc);color:var(--acc);cursor:pointer;padding:0 1px;}
+.figure{margin:14px 0 6px;background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:10px;}
+.figure svg{width:100%;height:auto;display:block;}
+.figure .cap{text-align:center;font-size:12px;color:var(--ink2);margin-top:6px;}
+/* 多图画廊 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:16px 0 12px;}
+.gallery.single{grid-template-columns:1fr;}
+.gal-item{
+  background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:10px;
+  cursor:zoom-in;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  display:flex;flex-direction:column;outline:none;
+}
+.gal-item:hover,.gal-item:focus-visible{
+  border-color:var(--soft);transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(181,204,243,.5);
+}
+.gal-item svg{width:100%;height:auto;display:block;border-radius:6px;background:#fff;}
+.gal-item .cap{
+  text-align:center;font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.5;
+}
+.kp .body.gallery-text{
+  margin-top:8px;padding:10px 14px;background:#FAFCFF;
+  border-left:3px solid var(--soft);border-radius:0 10px 10px 0;
+  font-size:13.5px;line-height:1.85;color:var(--ink2);
+}
+/* 图片灯箱 */
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  padding:24px;background:rgba(15,25,40,.82);backdrop-filter:blur(4px);
+}
+.lightbox.open{display:flex;animation:lbfade .18s ease;}
+@keyframes lbfade{from{opacity:0;}to{opacity:1;}}
+.lb-inner{
+  width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:lbin .2s ease;
+}
+@keyframes lbin{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
+.lb-stage{
+  width:100%;height:min(74vh,760px);background:#fff;border:1px solid var(--soft);
+  border-radius:14px;padding:14px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 24px 64px rgba(0,0,0,.35);
+}
+.lb-stage svg{display:block;width:100%;height:100%;}
+.lb-cap{
+  color:#EAF2FF;font-size:14px;line-height:1.6;text-align:center;max-width:82vw;
+}
+.lb-close{
+  position:fixed;top:18px;right:20px;z-index:101;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--soft);background:rgba(255,255,255,.95);color:var(--ink);
+  font-size:18px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.lb-close:hover{background:var(--soft);}
+.qa{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
+.qa .t{font-size:12px;color:var(--acc);font-weight:800;letter-spacing:1px;margin-bottom:8px;}
+.qa details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#FBFDFF;}
+.qa summary{cursor:pointer;font-size:13px;font-weight:700;}
+.qa .ans{font-size:13px;color:var(--ink2);line-height:1.7;margin-top:8px;}
+
+/* 加载态 */
+.skeleton{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;}
+.sk-line{height:14px;border-radius:8px;background:linear-gradient(90deg,#EDF2FA 25%,#F7FAFF 37%,#EDF2FA 63%);background-size:400% 100%;animation:sk 1.2s infinite;margin-bottom:10px;}
+@keyframes sk{0%{background-position:100% 0;}100%{background-position:0 0;}}
+.load-box{background:var(--panel);border:1px dashed var(--soft);border-radius:16px;padding:38px 22px;text-align:center;}
+.load-box h3{font-size:18px;}
+.load-box p{color:var(--ink2);font-size:13px;margin:8px 0 18px;line-height:1.7;}
+.load-box button{border:none;background:var(--acc);color:#fff;padding:12px 26px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;}
+.load-box button:disabled{opacity:.6;cursor:wait;}
+
+/* 底部提问栏 */
+.askbar{
+  position:fixed;left:var(--side);right:0;bottom:0;z-index:35;
+  padding:10px 20px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(244,248,255,0),rgba(244,248,255,.96) 30%);
+  transition:left .25s ease;
+}
+.askbar .inner{
+  max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;
+  box-shadow:0 8px 24px rgba(26,39,64,.06);
+}
+.askbar input{flex:1;border:none;outline:none;font-size:14px;padding:8px 6px;background:transparent;color:var(--ink);}
+.askbar button{border:none;background:var(--acc);color:#fff;width:38px;height:38px;border-radius:10px;font-size:16px;cursor:pointer;}
+.askbar .hint{max-width:900px;margin:6px auto 0;text-align:center;font-size:11px;color:var(--ink2);}
+
+/* 划词浮窗 */
+#selPopup{
+  position:fixed;z-index:60;display:none;background:#1A2740;color:#fff;border-radius:10px;
+  padding:7px 8px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);white-space:nowrap;
+}
+#selPopup .sel-topic{max-width:180px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;color:#B5CCF3;}
+#selPopup button{border:none;background:var(--soft);color:#1A2740;border-radius:7px;padding:5px 9px;margin-left:4px;cursor:pointer;font-weight:700;}
+
+/* AI 回答面板 */
+.sheet-mask{position:fixed;inset:0;background:rgba(15,25,40,.35);z-index:70;display:none;}
+.sheet{
+  position:fixed;z-index:71;right:20px;bottom:84px;width:400px;max-width:calc(100vw - 24px);
+  height:min(68vh,620px);max-height:calc(100vh - 100px);overflow:hidden;background:#F6F9FF;
+  border:1px solid #B5CCF3;border-radius:16px;box-shadow:0 18px 44px rgba(26,39,64,.18);display:none;
+  flex-direction:column;
+}
+.sheet .chat-head{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:13px 15px;background:#fff;border-bottom:1px solid #E3ECFB;border-radius:16px 16px 0 0;
+}
+.sheet .chat-head b{font-size:14px;color:#1A2740;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sheet .chat-head button{
+  flex:0 0 auto;border:none;background:#EDF2FA;color:#1A2740;width:28px;height:28px;border-radius:50%;
+  font-size:15px;line-height:1;cursor:pointer;
+}
+.sheet .chat-head button:hover{background:#DCE8FF;}
+.sheet .chat-topic{
+  flex:0 0 auto;font-size:12px;color:#5A6B8C;background:#EDF3FF;border:1px solid #D6E4FA;
+  border-radius:9px;margin:10px 14px 0;padding:7px 10px;
+}
+.sheet .chat-topic b{color:#1A2740;}
+.sheet .chat-msgs{
+  flex:1 1 auto;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;
+  scrollbar-width:thin;scrollbar-color:#B5CCF3 transparent;
+}
+.sheet .chat-msgs::-webkit-scrollbar{width:6px;}
+.sheet .chat-msgs::-webkit-scrollbar-thumb{background:#B5CCF3;border-radius:6px;}
+.sheet .bubble{
+  max-width:82%;padding:9px 12px;border-radius:13px;font-size:13px;line-height:1.7;
+  word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.sheet .bubble.user{align-self:flex-end;background:var(--acc);color:#1A2740;border-bottom-right-radius:4px;}
+.sheet .bubble.ai{align-self:flex-start;background:#fff;color:#1A2740;border:1px solid #E3ECFB;border-bottom-left-radius:4px;}
+.sheet .bubble.ai b{color:var(--acc);}
+.sheet .bubble.err{background:#FDECEC;border:1px solid #F5C6C6;color:#B23B3B;}
+.sheet .bubble.typing{color:#8FA8DC;font-style:italic;}
+.sheet .chat-input{
+  flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:10px 12px;
+  background:#fff;border-top:1px solid #E3ECFB;border-radius:0 0 16px 16px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+}
+.sheet .chat-input input{
+  flex:1;min-width:0;border:1px solid #D6E4FA;outline:none;font-size:14px;padding:9px 11px;
+  background:#F6F9FF;color:#1A2740;border-radius:11px;
+}
+.sheet .chat-input input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(181,204,243,.25);}
+.sheet .chat-input button{
+  flex:0 0 auto;border:none;background:var(--acc);color:#1A2740;min-width:40px;height:40px;
+  border-radius:11px;font-size:15px;cursor:pointer;font-weight:700;
+}
+.sheet .chat-input button:disabled{opacity:.55;cursor:not-allowed;}
+
+/* 遮罩 */
+.backdrop{position:fixed;inset:0;background:rgba(15,25,40,.32);z-index:39;display:none;}
+.sidebar.open ~ .backdrop{display:block;}
+
+/* 手机端 */
+@media (max-width:900px){
+  .sidebar{transform:translateX(-100%);width:82vw;max-width:320px;box-shadow:0 0 40px rgba(0,0,0,.18);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .askbar{left:0;padding-left:12px;padding-right:12px;}
+  .icon-btn{display:inline-block;}
+  .content{padding:18px 14px 130px;}
+  .hero h1{font-size:24px;}
+  .cards{grid-template-columns:1fr;}
+  .chapter-head h2{font-size:22px;}
+  .kp{padding:16px;}
+  .sheet{right:8px;left:8px;bottom:76px;width:auto;height:72vh;max-height:calc(100vh - 90px);}
+  .sheet .bubble{max-width:88%;}
+  .lightbox{padding:12px;}
+  .lb-stage{height:min(70vh,600px);padding:8px;}
+  .gallery{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-head">
+    <div class="logo"><span class="mark">📘</span> 操作系统</div>
+    <small>按需生成 · 学习站</small>
+  </div>
+  <div class="side-tools">
+    <button id="collapseBtn">收起侧栏</button>
+    <button id="overviewBtn">回到概览</button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-foot"><span class="dot"></span>本地教材已连接 · AI 按需生成</div>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn">☰</button>
+    <div class="crumb" id="crumb">概览</div>
+    <div class="spacer"></div>
+    <div class="chip">手机已适配</div>
+  </header>
+
+  <main class="content" id="content"></main>
+
+  <div class="askbar">
+    <div class="inner">
+      <input id="askInput" placeholder="问点什么…（会结合当前章节回答）" />
+      <button id="askBtn">↑</button>
+    </div>
+    <div class="hint">选中正文里的词，可直接划词提问</div>
+  </div>
+</div>
+
+<div id="selPopup"><span>划中</span><span class="sel-topic" id="selTopic"></span><button id="selAsk">问 AI</button></div>
+
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="sheet">
+  <div class="chat-head"><b>AI 问答</b><button id="sheetClose" aria-label="关闭">✕</button></div>
+  <div class="chat-topic" id="chatTopic"></div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-input">
+    <input id="chatInput" type="text" placeholder="关于这个话题，想问什么？" />
+    <button id="chatSend">发送</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="图片放大查看">
+  <button class="lb-close" id="lbClose" aria-label="关闭大图">✕</button>
+  <div class="lb-inner">
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+// ====== 章节数据（原型用本地假数据模拟 AI 生成） ======
+const DISC_SVG = `
+<svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="dg" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#FFF"/><stop offset="70%" stop-color="#EAF2FF"/><stop offset="100%" stop-color="#DCE8FF"/>
+  </radialGradient></defs>
+  <circle cx="420" cy="320" r="200" fill="url(#dg)" stroke="#8FA8DC" stroke-width="3"/>
+  <g stroke="#B5CCF3" stroke-width="2">
+    <line x1="420" y1="320" x2="620" y2="320"/><line x1="420" y1="320" x2="593" y2="420"/>
+    <line x1="420" y1="320" x2="520" y2="493"/><line x1="420" y1="320" x2="420" y2="520"/>
+    <line x1="420" y1="320" x2="320" y2="493"/><line x1="420" y1="320" x2="247" y2="420"/>
+    <line x1="420" y1="320" x2="220" y2="320"/><line x1="420" y1="320" x2="247" y2="220"/>
+    <line x1="420" y1="320" x2="320" y2="147"/><line x1="420" y1="320" x2="420" y2="120"/>
+    <line x1="420" y1="320" x2="520" y2="147"/><line x1="420" y1="320" x2="593" y2="220"/>
+  </g>
+  <g fill="none" stroke="#5B8DD9" stroke-width="2.4">
+    <circle cx="420" cy="320" r="28"/><circle cx="420" cy="320" r="54"/>
+    <circle cx="420" cy="320" r="80"/><circle cx="420" cy="320" r="106"/>
+    <circle cx="420" cy="320" r="132"/><circle cx="420" cy="320" r="158"/>
+    <circle cx="420" cy="320" r="184"/>
+  </g>
+  <path d="M420 320 L620 320 A200 200 0 0 1 593 420 Z" fill="#B5CCF3" opacity=".35"/>
+  <circle cx="420" cy="320" r="20" fill="#fff" stroke="#1A2740" stroke-width="3"/>
+  <circle cx="420" cy="320" r="6" fill="#1A2740"/>
+  <circle cx="700" cy="560" r="12" fill="#E5A22E"/>
+  <line x1="700" y1="560" x2="540" y2="400" stroke="#E5A22E" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="540" cy="400" r="10" fill="#E5A22E" stroke="#fff" stroke-width="3"/>
+  <g font-family="微软雅黑" font-size="20" fill="#3E5C8A">
+    <text x="650" y="170" font-weight="700">磁道</text>
+    <text x="650" y="470" font-weight="700">扇区</text>
+    <text x="120" y="560" font-weight="700">主轴</text>
+    <line x1="190" y1="552" x2="405" y2="340" stroke="#1A2740" stroke-width="2"/>
+  </g>
+  <text x="600" y="600" font-size="18" font-weight="700" fill="#E5A22E" font-family="微软雅黑">磁头臂</text>
+</svg>`;
+
+const SM_SVG = `
+<svg viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#5B8DD9"/></marker></defs>
+  <circle cx="220" cy="240" r="100" fill="#EAF2FF" stroke="#B5CCF3" stroke-width="4"/>
+  <circle cx="600" cy="240" r="100" fill="#FFF4E0" stroke="#E5A22E" stroke-width="4"/>
+  <circle cx="980" cy="240" r="100" fill="#F0E6FF" stroke="#A78BFA" stroke-width="4"/>
+  <g font-family="微软雅黑" font-size="34" font-weight="800" fill="#1A2740" text-anchor="middle">
+    <text x="220" y="232">就绪</text><text x="600" y="232">运行</text><text x="980" y="232">阻塞</text>
+  </g>
+  <g font-family="微软雅黑" font-size="15" fill="#5A6B8C" text-anchor="middle">
+    <text x="220" y="262">只差 CPU</text><text x="600" y="262">正占 CPU</text><text x="980" y="262">等待事件</text>
+  </g>
+  <g stroke="#5B8DD9" stroke-width="5" fill="none" marker-end="url(#ar)">
+    <path d="M325 220 L480 220"/><path d="M480 262 L330 262"/>
+    <path d="M705 220 L860 220"/>
+  </g>
+  <path d="M980 340 C980 470 220 470 220 345" stroke="#E5A22E" stroke-width="5" fill="none" marker-end="url(#ar)"/>
+  <g font-family="微软雅黑" font-size="18" font-weight="700" fill="#3E5C8A" text-anchor="middle">
+    <text x="405" y="205">调度</text><text x="405" y="290">时间片到</text>
+    <text x="782" y="205">等待事件</text><text x="600" y="465">事件发生</text>
+  </g>
+</svg>`;
+
+const chapters = [
+  {
+    id: 1, title: "进程与状态", desc: "进程三状态、状态转换条件、进程控制块 PCB。",
+    generated: true, points: 2,
+    goals: ["理解进程三种基本状态", "掌握状态转换的合法路径", "认识 PCB 的作用"],
+    keys: ["三状态模型", "状态转换", "PCB 字段"],
+    pre: [], next: [2]
+  },
+  {
+    id: 2, title: "磁盘存储", desc: "盘片、磁道、扇区与磁头臂的物理结构。",
+    generated: false, points: 1,
+    goals: ["理解磁盘的物理组成", "区分磁道与扇区", "认识磁头臂的作用"],
+    keys: ["同心磁道", "放射扇区", "磁头臂读写"],
+    pre: [1], next: [3]
+  },
+  {
+    id: 3, title: "文件系统", desc: "目录结构、文件分配方式与空闲空间管理。",
+    generated: false, points: 1,
+    goals: ["理解文件系统的层次", "掌握逻辑块到物理块的映射"],
+    keys: ["分层结构", "文件组织方式"],
+    pre: [2], next: []
+  }
+];
+
+// 生成后的教学内容（原型：模板模拟 AI 输出）
+const chapterContent = {
+  1: `
+    <div class="kp">
+      <h3><span class="n">1</span>进程的三种基本状态</h3>
+      <div class="body">
+        进程在生命周期中有三种基本状态：<span class="term" data-def="就绪态：已获得除 CPU 外的全部资源，等待调度">就绪</span>、
+        <span class="term" data-def="运行态：正占用 CPU 执行">运行</span>、
+        <span class="term" data-def="阻塞态：等待某个事件完成（如 I/O）">阻塞</span>。
+        其中「就绪 → 阻塞」「阻塞 → 运行」都是不可能的直接转换。
+      </div>
+      <div class="figure">${SM_SVG}<div class="cap">图 1-1 进程三状态转换</div></div>
+      <div class="qa">
+        <div class="t">3 个关键问题</div>
+        <details><summary>Q1：进程能从就绪直接进入阻塞吗？</summary><div class="ans">不能。就绪态尚未占用 CPU，谈不上等待某个事件，必须先运行后再因事件阻塞。</div></details>
+        <details><summary>Q2：阻塞的进程事件发生后会直接运行吗？</summary><div class="ans">不会。事件发生后先回到就绪队列，等待调度器再次选中。</div></details>
+        <details><summary>Q3：时间片用完属于哪种转换？</summary><div class="ans">运行 → 就绪，进程仍然具备运行条件，只是让出 CPU。</div></details>
+      </div>
+    </div>
+    <div class="kp">
+      <h3><span class="n">2</span>进程控制块 PCB</h3>
+      <div class="body">
+        进程存在的唯一标志是 <span class="term" data-def="PCB：存放进程标识、状态、程序计数器、资源清单等信息的结构">进程控制块 PCB</span>。
+        操作系统通过 PCB 感知和管理进程；进程被撤销时，PCB 也随之释放。
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="30" width="620" height="180" rx="14" fill="#EAF2FF" stroke="#B5CCF3" stroke-width="3"/>
+          <text x="350" y="62" text-anchor="middle" font-family="微软雅黑" font-size="18" font-weight="800" fill="#1A2740">进程控制块 PCB</text>
+          <g font-family="微软雅黑" font-size="14" fill="#3E5C8A">
+            <rect x="70" y="85" width="170" height="44" rx="8" fill="#fff" stroke="#B5CCF3"/><text x="155" y="112" text-anchor="middle">进程标识 PID</text>
+            <rect x="265" y="85" width="170" height="44" rx="8" fill="#fff" stroke="#B5CCF3"/><text x="350" y="112" text-anchor="middle">状态 / 优先级</text>
+            <rect x="460" y="85" width="170" height="44" rx="8" fill="#fff" stroke="#B5CCF3"/><text x="545" y="112" text-anchor="middle">程序计数器</text>
+            <rect x="70" y="145" width="170" height="44" rx="8" fill="#fff" stroke="#B5CCF3"/><text x="155" y="172" text-anchor="middle">寄存器现场</text>
+            <rect x="265" y="145" width="170" height="44" rx="8" fill="#fff" stroke="#B5CCF3"/><text x="350" y="172" text-anchor="middle">资源清单</text>
+            <rect x="460" y="145" width="170" height="44" rx="8" fill="#fff" stroke="#B5CCF3"/><text x="545" y="172" text-anchor="middle">父子进程指针</text>
+          </g>
+        </svg>
+        <div class="cap">图 1-2 PCB 的主要字段</div>
+      </div>
+      <div class="qa">
+        <div class="t">3 个关键问题</div>
+        <details><summary>Q1：进程存在的唯一标志是什么？</summary><div class="ans">进程控制块 PCB。</div></details>
+        <details><summary>Q2：PCB 里为什么要保存寄存器现场？</summary><div class="ans">进程切换后要能从中断处继续执行，必须保存程序计数器和寄存器内容。</div></details>
+        <details><summary>Q3：进程结束时 PCB 会怎样？</summary><div class="ans">随进程撤销被回收释放。</div></details>
+      </div>
+    </div>`,
+  2: `
+    <div class="kp">
+      <h3><span class="n">1</span>磁盘的物理结构</h3>
+      <div class="body">
+        磁盘由盘片叠放组成，盘片表面划分出<span class="term" data-def="磁道：盘面上同心圆形的存储轨道">磁道</span>，
+        每条磁道再按角度切成<span class="term" data-def="扇区：磁道上一段固定大小的存储单元">扇区</span>。
+        <span class="term" data-def="磁头臂：带动读写头在盘面上径向移动的悬臂">磁头臂</span>负责定位到目标磁道读写数据。
+      </div>
+      <div class="figure">${DISC_SVG}<div class="cap">图 2-1 磁盘俯视结构（同心磁道 + 放射扇区）</div></div>
+      <div class="qa">
+        <div class="t">3 个关键问题</div>
+        <details><summary>Q1：磁道是什么形状？</summary><div class="ans">同心圆，所有磁道都以主轴为圆心。</div></details>
+        <details><summary>Q2：扇区是怎么划分的？</summary><div class="ans">把每条磁道按角度切成若干段，每段就是一个扇区。</div></details>
+        <details><summary>Q3：磁头臂的作用是什么？</summary><div class="ans">带动读写头径向移动到目标磁道，再进行读写。</div></details>
+      </div>
+    </div>`,
+  3: `
+    <div class="kp">
+      <h3><span class="n">1</span>文件系统的层次</h3>
+      <div class="body">
+        文件系统位于操作系统与磁盘之间，负责把磁盘块组织成<span class="term" data-def="文件：命名的、有逻辑结构的数据集合">文件</span>与目录。
+        典型分层：用户接口 → 目录管理 → 文件组织 → 磁盘分配 → 设备驱动。
+      </div>
+      <div class="figure">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="微软雅黑" font-size="15" font-weight="700" fill="#1A2740">
+            <rect x="150" y="20" width="400" height="40" rx="8" fill="#DCE8FF" stroke="#8FA8DC"/><text x="350" y="45" text-anchor="middle">用户接口（open / read / write）</text>
+            <rect x="150" y="70" width="400" height="40" rx="8" fill="#EAF2FF" stroke="#8FA8DC"/><text x="350" y="95" text-anchor="middle">目录管理（路径解析）</text>
+            <rect x="150" y="120" width="400" height="40" rx="8" fill="#DCE8FF" stroke="#8FA8DC"/><text x="350" y="145" text-anchor="middle">文件组织（逻辑块 → 物理块）</text>
+            <rect x="150" y="170" width="400" height="40" rx="8" fill="#EAF2FF" stroke="#8FA8DC"/><text x="350" y="195" text-anchor="middle">磁盘分配（位图 / 索引）</text>
+            <rect x="150" y="220" width="400" height="30" rx="8" fill="#F0E6FF" stroke="#A78BFA"/><text x="350" y="240" text-anchor="middle">设备驱动</text>
+          </g>
+        </svg>
+        <div class="cap">图 3-1 文件系统的分层结构</div>
+      </div>
+      <div class="qa">
+        <div class="t">3 个关键问题</div>
+        <details><summary>Q1：文件系统的主要职责？</summary><div class="ans">把磁盘块组织成文件与目录，并提供按名存取。</div></details>
+        <details><summary>Q2：逻辑块到物理块的映射由谁完成？</summary><div class="ans">文件组织层，常见有连续、链接、索引三种方式。</div></details>
+        <details><summary>Q3：为什么要分层？</summary><div class="ans">隔离接口与实现，便于替换分配算法和适配不同设备。</div></details>
+      </div>
+    </div>`
+};
+
+const state = { current: "overview", loading: null };
+const $ = s => document.querySelector(s);
+const nav = $("#nav"), content = $("#content"), sidebar = $("#sidebar");
+
+function renderNav() {
+  nav.innerHTML = `
+    <div class="group">目录</div>
+    <div class="nav-item ${state.current==='overview'?'active':''}" data-nav="overview">
+      <span class="idx">◎</span><span>概览</span>
+    </div>
+    <div class="group">章节</div>
+    ${chapters.map(c => `
+      <div class="nav-item ${state.current==='ch'+c.id?'active':''}" data-nav="ch${c.id}">
+        <span class="idx">${c.id}</span><span>${c.title}</span>
+        <span class="badge ${c.generated?'done':(state.loading===c.id?'loading':'')}">
+          ${c.generated?'已生成':(state.loading===c.id?'生成中':'未生成')}
+        </span>
+      </div>`).join("")}
+  `;
+  nav.querySelectorAll("[data-nav]").forEach(el => {
+    el.onclick = () => { go(el.dataset.nav); closeSidebar(); };
+  });
+}
+
+function knowledgeGraph() {
+  // 横向排列章节节点，前置->后续 用箭头连接
+  const n = chapters.length;
+  const W = Math.max(520, n * 220 + 80);
+  const H = 220;
+  const cx = c => 90 + (c - 1) * 200;
+  const y = 100;
+  const edges = [];
+  chapters.forEach(c => (c.next || []).forEach(t => edges.push([c.id, t])));
+  const nodes = chapters.map(c => `
+    <g>
+      <rect class="gnode ${c.generated?'':'pending'}" x="${cx(c.id)-60}" y="${y-34}" width="120" height="68" rx="12"/>
+      <text x="${cx(c.id)}" y="${y-2}" text-anchor="middle" font-size="13">第 ${c.id} 章</text>
+      <text x="${cx(c.id)}" y="${y+20}" text-anchor="middle" font-size="14">${c.title}</text>
+    </g>`).join("");
+  const edgeSvg = edges.map(([f, t]) => {
+    const x1 = cx(f) + 60, x2 = cx(t) - 60;
+    const my = y + (f < t ? -30 : 30);
+    return `<path class="gedge" d="M${x1} ${y} C ${x1+40} ${my}, ${x2-40} ${my}, ${x2} ${y}"/>
+      <text class="dep-tag" x="${(x1+x2)/2}" y="${my-6}" text-anchor="middle">前置</text>`;
+  }).join("");
+  return `
+    <div class="knowledge">
+      <div class="k-title"><span class="n">◎</span>课程知识体系</div>
+      <div class="k-sub">章节之间有先后依赖：虚线框 = 尚未生成；箭头表示「前置 → 后续」的学习顺序。</div>
+      <div class="kgraph">
+        <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+              <path d="M0,0 L9,4 L0,8 Z" fill="#8FA8DC"/>
+            </marker>
+          </defs>
+          ${edgeSvg}
+          ${nodes}
+        </svg>
+      </div>
+    </div>`;
+}
+
+function renderOverview() {
+  $("#crumb").innerHTML = "<b>概览</b>";
+  const done = chapters.filter(c => c.generated).length;
+  content.innerHTML = `
+    <div class="hero">
+      <h1>操作系统 · 学习站</h1>
+      <p>教材已按知识体系分为 ${chapters.length} 章。先看下面的知识关联图，把握整门课的结构，再逐章学习；未生成的章节点「继续加载」后 AI 才会现场生成。</p>
+      <div class="meta"><span>共 ${chapters.length} 章</span><span>已生成 ${done} 章</span><span>每知识点 3 个关键问答</span></div>
+    </div>
+    ${knowledgeGraph()}
+    <div class="cards">
+      ${chapters.map(c => `
+        <div class="card">
+          <div class="no">第 ${c.id} 章</div>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <div class="card-goals">
+            ${(c.keys||[]).map(k => `<span class="key">${k}</span>`).join("")}
+          </div>
+          <div class="card-dep">
+            ${(c.pre||[]).length ? `<span class="pre">前置：${c.pre.map(p=>'第'+p+'章').join('、')}</span>` : `<span class="pre">起始章</span>`}
+            ${(c.next||[]).length ? `<span class="nxt">后续：${c.next.map(p=>'第'+p+'章').join('、')}</span>` : `<span class="nxt">结尾章</span>`}
+          </div>
+          <span class="state ${c.generated?'done':''}">${c.generated?'已生成':(state.loading===c.id?'生成中':'未生成')}</span>
+          <button class="go" data-open="${c.id}">${c.generated?'开始学习':'继续加载 →'}</button>
+        </div>`).join("")}
+    </div>`;
+  content.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go("ch"+b.dataset.open));
+}
+
+function renderChapter(id) {
+  const c = chapters.find(x => x.id === id);
+  $("#crumb").innerHTML = `概览 / <b>第 ${c.id} 章 ${c.title}</b>`;
+  if (!c.generated) {
+    content.innerHTML = `
+      <div class="chapter-head"><div class="kicker">第 ${c.id} 章</div><h2>${c.title}</h2></div>
+      <div class="load-box">
+        <h3>这一章还没有生成</h3>
+        <p>${c.desc}<br>点击下方按钮后，AI 会结合本地教材生成本章内容（配图 + 知识点 + 3 个关键问答）。</p>
+        <button id="loadBtn">继续加载</button>
+      </div>`;
+    $("#loadBtn").onclick = () => {
+      state.loading = c.id; renderNav();
+      content.innerHTML = `
+        <div class="chapter-head"><div class="kicker">第 ${c.id} 章</div><h2>${c.title}</h2></div>
+        <div class="skeleton">
+          <div class="sk-line" style="width:40%"></div>
+          <div class="sk-line"></div><div class="sk-line" style="width:86%"></div>
+          <div class="sk-line" style="width:70%"></div>
+          <p style="color:#5A6B8C;font-size:13px;margin-top:14px">AI 正在生成第 ${c.id} 章：先梳理知识点，再配图，最后生成 3 个关键问答…</p>
+        </div>`;
+      setTimeout(() => {
+        c.generated = true; state.loading = null;
+        renderNav(); renderChapter(c.id);
+      }, 1800);
+    };
+    return;
+  }
+  content.innerHTML = `
+    <div class="chapter-head">
+      <div class="kicker">第 ${c.id} 章 · ${c.points} 个知识点</div>
+      <h2>${c.title}</h2>
+    </div>
+    ${chapterContent[c.id] || ""}`;
+}
+
+function go(target) {
+  state.current = target;
+  renderNav();
+  if (target === "overview") renderOverview();
+  else renderChapter(parseInt(target.slice(2), 10));
+  window.scrollTo({ top: 0 });
+  const hash = target === "overview" ? "#overview" : "#ch" + target.slice(2);
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+// 侧栏开合
+function openSidebar(){ sidebar.classList.add("open"); }
+function closeSidebar(){ sidebar.classList.remove("open"); }
+$("#menuBtn").onclick = openSidebar;
+$("#backdrop").onclick = closeSidebar;
+$("#collapseBtn").onclick = () => {
+  if (window.innerWidth <= 900) closeSidebar();
+  else { sidebar.style.transform = "translateX(-100%)"; document.querySelector(".main").style.marginLeft = "0"; }
+};
+$("#overviewBtn").onclick = () => { go("overview"); closeSidebar(); };
+
+// 划词浮窗
+const popup = $("#selPopup");
+let selText = "";
+function showPopup(x, y, text) {
+  selText = text;
+  $("#selTopic").textContent = "「" + text + "」";
+  popup.style.display = "block";
+  const w = 150;
+  popup.style.left = Math.min(window.innerWidth - w, Math.max(8, x - 40)) + "px";
+  popup.style.top = Math.max(8, y - 46) + "px";
+}
+function hidePopup(){ popup.style.display = "none"; }
+document.addEventListener("mouseup", () => {
+  setTimeout(() => {
+    const sel = window.getSelection();
+    const text = sel ? sel.toString().trim() : "";
+    if (!text || text.length > 60) return hidePopup();
+    if (!sel.anchorNode || !content.contains(sel.anchorNode)) return hidePopup();
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    showPopup(rect.left + rect.width/2, rect.top, text);
+  }, 10);
+});
+document.addEventListener("touchend", () => {
+  setTimeout(() => {
+    const sel = window.getSelection();
+    const text = sel ? sel.toString().trim() : "";
+    if (!text || !sel.anchorNode || !content.contains(sel.anchorNode)) return;
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    showPopup(rect.left + rect.width/2, rect.top, text);
+  }, 60);
+});
+document.addEventListener("mousedown", e => { if (!popup.contains(e.target)) hidePopup(); });
+
+// AI 回答面板
+const sheet = $("#sheet"), sheetMask = $("#sheetMask");
+const chatInput = $("#chatInput"), chatSend = $("#chatSend"), chatMsgs = $("#chatMsgs");
+const chatTopicEl = $("#chatTopic");
+let chatTopic = "";
+let chatSending = false;
+
+function chatChapterId() {
+  if (dynState && dynState.current && dynState.current.startsWith("ch")) {
+    const c = findCh(parseInt(dynState.current.slice(2), 10));
+    return c ? c.chId : null;
+  }
+  return null;
+}
+
+function appendBubble(role, html) {
+  const el = document.createElement("div");
+  el.className = "bubble " + role;
+  el.innerHTML = html;
+  chatMsgs.appendChild(el);
+  chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  return el;
+}
+
+function openChat(topic) {
+  hidePopup();
+  chatTopic = topic || "";
+  chatTopicEl.innerHTML = chatTopic
+    ? `关于「<b>${escapeHtml(chatTopic)}</b>」的问题：`
+    : "当前章节问答";
+  chatTopicEl.style.display = chatTopic ? "" : "none";
+  chatMsgs.innerHTML = "";
+  sheet.style.display = "flex";
+  sheetMask.style.display = "block";
+  setTimeout(() => chatInput.focus(), 30);
+}
+
+function closeSheet(){ sheet.style.display = "none"; sheetMask.style.display = "none"; }
+$("#sheetClose").onclick = closeSheet;
+sheetMask.onclick = closeSheet;
+$("#selAsk").onclick = () => { if (selText) openChat(selText); };
+
+async function sendChat() {
+  const v = chatInput.value.trim();
+  if (!v || chatSending) return;
+  chatInput.value = "";
+  appendBubble("user", escapeHtml(v));
+  const typing = appendBubble("ai typing", "AI 正在思考…");
+  chatSending = true;
+  chatSend.disabled = true;
+  try {
+    const r = await api("/api/ask", { question: v, chapter: chatChapterId() });
+    typing.className = "bubble ai";
+    typing.innerHTML = escapeHtml(r.answer || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  } catch (e) {
+    typing.className = "bubble ai err";
+    typing.innerHTML = escapeHtml(e.message || "请求失败，请稍后重试");
+  } finally {
+    chatSending = false;
+    chatSend.disabled = false;
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    chatInput.focus();
+  }
+}
+
+chatSend.onclick = sendChat;
+chatInput.addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+// 底部提问
+$("#askBtn").onclick = sendAsk;
+$("#askInput").addEventListener("keydown", e => { if (e.key === "Enter") sendAsk(); });
+function sendAsk() {
+  const v = $("#askInput").value.trim();
+  if (!v) return;
+  $("#askInput").value = "";
+  openChat("");
+  chatInput.value = v;
+  sendChat();
+}
+
+// 初始化：动态加载课程数据（覆盖上方原型逻辑）
+bootstrap();
+
+// ================= 动态版（真实数据 + 真实 AI） =================
+let chaptersDyn = [];   // 来自 /api/course
+let chapterCache = {};  // chId -> 章节内容
+let dynState = { current: "overview", loading: null };
+
+async function api(path, body) {
+  if (window.STATIC_MODE) {
+    if (path === "/api/course") return window.STATIC_COURSE;
+    if (path.startsWith("/api/chapter/")) {
+      const d = window.STATIC_CHAPTERS[path.split("/").pop()];
+      if (d) return d;
+      throw new Error("该章未生成（静态版无法在线生成，请运行 server.py）");
+    }
+    if (path === "/api/generate")
+      throw new Error("静态版不支持在线生成：请运行 python work/proto/server.py 后访问 http://localhost:8000");
+    if (path === "/api/ask")
+      throw new Error("静态版不支持 AI 问答：请运行 python work/proto/server.py 后访问 http://localhost:8000");
+  }
+  const opt = body ? { method: "POST", headers: {"Content-Type":"application/json"},
+                       body: JSON.stringify(body) } : {};
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+async function bootstrap() {
+  try {
+    const course = await api("/api/course");
+    chaptersDyn = course.chapters.map((c, i) => ({
+      id: i + 1, chId: c.id, title: c.title, desc: c.desc,
+      goals: c.goals || [], keys: c.keys || [],
+      pre: (c.pre || []).map(idStr => parseInt(idStr.slice(2), 10)),
+      next: (c.next || []).map(idStr => parseInt(idStr.slice(2), 10)),
+      points: c.points, generated: c.generated
+    }));
+    $("#crumb").innerHTML = "<b>概览</b>";
+    const hash = location.hash;
+    dynGo(/^#ch\d+$/.test(hash) ? hash.slice(1) : "overview");
+  } catch (e) {
+    content.innerHTML = `
+      <div class="load-box">
+        <h3>无法加载课程数据</h3>
+        <p>请先启动本地服务：<br><code>python work/proto/server.py</code><br>然后访问 <code>http://localhost:8000</code></p>
+      </div>`;
+  }
+}
+
+function findCh(id) { return chaptersDyn.find(c => c.id === id); }
+function isOffline() { return chaptersDyn.length === 0; }
+
+// ---- 侧边栏（覆盖） ----
+function renderNav() {
+  if (isOffline()) return;
+  nav.innerHTML = `
+    <div class="group">目录</div>
+    <div class="nav-item ${dynState.current==='overview'?'active':''}" data-nav="overview">
+      <span class="idx">◎</span><span>概览</span>
+    </div>
+    <div class="group">章节</div>
+    ${chaptersDyn.map(c => `
+      <div class="nav-item ${dynState.current==='ch'+c.id?'active':''}" data-nav="ch${c.id}">
+        <span class="idx">${c.id}</span><span>${c.title}</span>
+        <span class="badge ${c.generated?'done':(dynState.loading===c.id?'loading':'')}">
+          ${c.generated?'已生成':(dynState.loading===c.id?'生成中':'未生成')}
+        </span>
+      </div>`).join("")}`;
+  nav.querySelectorAll("[data-nav]").forEach(el => {
+    el.onclick = () => { dynGo(el.dataset.nav); closeSidebar(); };
+  });
+}
+
+// ---- 知识关联图（覆盖） ----
+function knowledgeGraph() {
+  const n = chaptersDyn.length;
+  const W = Math.max(520, n * 220 + 80), H = 220;
+  const cx = i => 90 + i * 200;
+  const y = 100;
+  const edges = [];
+  chaptersDyn.forEach(c => (c.next || []).forEach(t => edges.push([c.id, t])));
+  const nodes = chaptersDyn.map(c => `
+    <g>
+      <rect class="gnode ${c.generated?'':'pending'}" x="${cx(c.id-1)-60}" y="${y-34}" width="120" height="68" rx="12"/>
+      <text x="${cx(c.id-1)}" y="${y-2}" text-anchor="middle" font-size="13">第 ${c.id} 章</text>
+      <text x="${cx(c.id-1)}" y="${y+20}" text-anchor="middle" font-size="14">${c.title}</text>
+    </g>`).join("");
+  const edgeSvg = edges.map(([f, t]) => {
+    const x1 = cx(f-1) + 60, x2 = cx(t-1) - 60;
+    const my = y + (f < t ? -30 : 30);
+    return `<path class="gedge" d="M${x1} ${y} C ${x1+40} ${my}, ${x2-40} ${my}, ${x2} ${y}"/>
+      <text class="dep-tag" x="${(x1+x2)/2}" y="${my-6}" text-anchor="middle">前置</text>`;
+  }).join("");
+  return `
+    <div class="knowledge">
+      <div class="k-title"><span class="n">◎</span>课程知识体系</div>
+      <div class="k-sub">章节之间有先后依赖：虚线框 = 尚未生成；箭头表示「前置 → 后续」的学习顺序。</div>
+      <div class="kgraph">
+        <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+            <path d="M0,0 L9,4 L0,8 Z" fill="#8FA8DC"/></marker></defs>
+          ${edgeSvg}${nodes}
+        </svg>
+      </div>
+    </div>`;
+}
+
+// ---- 概览（覆盖） ----
+function renderOverview() {
+  if (isOffline()) return;
+  $("#crumb").innerHTML = "<b>概览</b>";
+  const done = chaptersDyn.filter(c => c.generated).length;
+  content.innerHTML = `
+    <div class="hero">
+      <h1>操作系统 · 学习站</h1>
+      <p>教材已按知识体系分为 ${chaptersDyn.length} 章。先看下面的知识关联图，把握整门课的结构，再逐章学习；未生成的章节点「继续加载」后 AI 才会现场生成。</p>
+      <div class="meta"><span>共 ${chaptersDyn.length} 章</span><span>已生成 ${done} 章</span><span>每知识点 3 个关键问答</span></div>
+    </div>
+    ${knowledgeGraph()}
+    <div class="cards">
+      ${chaptersDyn.map(c => `
+        <div class="card">
+          <div class="no">第 ${c.id} 章</div>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <div class="card-goals">${(c.keys||[]).map(k => `<span class="key">${k}</span>`).join("")}</div>
+          <div class="card-dep">
+            ${(c.pre||[]).length ? `<span class="pre">前置：${c.pre.map(p=>'第'+p+'章').join('、')}</span>` : `<span class="pre">起始章</span>`}
+            ${(c.next||[]).length ? `<span class="nxt">后续：${c.next.map(p=>'第'+p+'章').join('、')}</span>` : `<span class="nxt">结尾章</span>`}
+          </div>
+          <span class="state ${c.generated?'done':''}">${c.generated?'已生成':(dynState.loading===c.id?'生成中':'未生成')}</span>
+          <button class="go" data-open="${c.id}">${c.generated?'开始学习':'继续加载 →'}</button>
+        </div>`).join("")}
+    </div>`;
+  content.querySelectorAll("[data-open]").forEach(b => b.onclick = () => dynGo("ch"+b.dataset.open));
+}
+
+// ---- 知识点讲解渲染（【术语】→ 划词词） ----
+function renderBody(text) {
+  return text.replace(/【([^】]+)】/g, '<span class="term">$1</span>');
+}
+function renderPointImages(p, i) {
+  const imgs = Array.isArray(p["图片"]) ? p["图片"].filter(x => x && x.svg) : [];
+  if (imgs.length) {
+    return `<div class="gallery${imgs.length === 1 ? " single" : ""}">${imgs.map((img, j) => `
+      <figure class="gal-item" tabindex="0" role="button" aria-label="点击放大查看图片" title="点击放大查看">
+        ${img.svg}<figcaption class="cap">${img.caption || `图 ${i+1}-${j+1}`}</figcaption>
+      </figure>`).join("")}</div>`;
+  }
+  if (p["图形SVG"]) return `<div class="figure">${p["图形SVG"]}<div class="cap">图 ${i+1}</div></div>`;
+  return "";
+}
+function renderPoints(data) {
+  return (data.知识点 || []).map((p, i) => {
+    const hasGallery = Array.isArray(p["图片"]) && p["图片"].some(x => x && x.svg);
+    return `
+    <div class="kp">
+      <h3><span class="n">${i+1}</span>${p["标题"]}</h3>
+      ${hasGallery
+        ? `${renderPointImages(p, i)}<div class="body gallery-text">${renderBody(p["讲解"] || "")}</div>`
+        : `<div class="body">${renderBody(p["讲解"] || "")}</div>${renderPointImages(p, i)}`}
+      <div class="qa">
+        <div class="t">3 个关键问题</div>
+        ${(p["问答"] || []).map((q, qi) => `
+          <details><summary>Q${qi+1}：${q["问"]}</summary><div class="ans">${q["答"]}</div></details>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ---- 章节页（覆盖，接真实 AI） ----
+function renderChapterDyn(id) {
+  const c = findCh(id);
+  if (!c) return;
+  $("#crumb").innerHTML = `概览 / <b>第 ${c.id} 章 ${c.title}</b>`;
+  if (!c.generated) {
+    content.innerHTML = `
+      <div class="chapter-head"><div class="kicker">第 ${c.id} 章</div><h2>${c.title}</h2></div>
+      <div class="load-box">
+        <h3>这一章还没有生成</h3>
+        <p>${c.desc}<br>点击下方按钮后，AI 会结合本地教材生成本章内容（配图 + 知识点 + 3 个关键问答）。</p>
+        <button id="loadBtn">继续加载</button>
+      </div>`;
+    $("#loadBtn").onclick = async () => {
+      dynState.loading = c.id; renderNav();
+      content.innerHTML = `
+        <div class="chapter-head"><div class="kicker">第 ${c.id} 章</div><h2>${c.title}</h2></div>
+        <div class="skeleton">
+          <div class="sk-line" style="width:40%"></div>
+          <div class="sk-line"></div><div class="sk-line" style="width:86%"></div>
+          <div class="sk-line" style="width:70%"></div>
+          <p style="color:#5A6B8C;font-size:13px;margin-top:14px">AI 正在生成第 ${c.id} 章：先梳理知识点，再配图，最后生成 3 个关键问答…（约 1~3 分钟）</p>
+        </div>`;
+      try {
+        const data = await api("/api/generate", { id: c.chId });
+        chapterCache[c.chId] = data;
+        c.generated = true; dynState.loading = null;
+        renderNav(); renderChapterDyn(id);
+      } catch (e) {
+        dynState.loading = null; renderNav();
+        content.innerHTML = `
+          <div class="chapter-head"><div class="kicker">第 ${c.id} 章</div><h2>${c.title}</h2></div>
+          <div class="load-box"><h3>生成失败</h3><p>${e.message}<br>稍后可再点「继续加载」重试。</p>
+          <button onclick="dynGo('ch${c.id}')">返回</button></div>`;
+      }
+    };
+    return;
+  }
+  const data = chapterCache[c.chId];
+  if (!data) {
+    // 已生成但未加载 -> 从缓存读
+    api("/api/chapter/" + c.chId).then(d => {
+      chapterCache[c.chId] = d;
+      renderChapterDyn(id);
+    }).catch(err => {
+      content.innerHTML = `<div class="load-box"><h3>缓存读取失败</h3><p>${err.message}</p></div>`;
+    });
+    content.innerHTML = `<div class="chapter-head"><div class="kicker">第 ${c.id} 章</div><h2>${c.title}</h2></div>
+      <div class="skeleton"><div class="sk-line" style="width:35%"></div><div class="sk-line"></div><div class="sk-line" style="width:75%"></div></div>`;
+    return;
+  }
+  content.innerHTML = `
+    <div class="chapter-head">
+      <div class="kicker">第 ${c.id} 章 · ${(data.知识点||[]).length} 个知识点</div>
+      <h2>${c.title}</h2>
+    </div>
+    ${renderPoints(data)}`;
+}
+
+// ---- 路由（覆盖） ----
+function dynGo(target) {
+  dynState.current = target;
+  renderNav();
+  if (target === "overview") renderOverview();
+  else renderChapterDyn(parseInt(target.slice(2), 10));
+  window.scrollTo({ top: 0 });
+  const hash = target === "overview" ? "#overview" : target;
+  if (location.hash !== hash) { try { history.replaceState(null, "", hash); } catch (e) {} }
+}
+
+// ---- 图片灯箱：点击画廊图片放大查看 ----
+(function initLightbox() {
+  const lb = document.getElementById("lightbox");
+  const stage = document.getElementById("lbStage");
+  const cap = document.getElementById("lbCap");
+  const closeBtn = document.getElementById("lbClose");
+  if (!lb || !stage || !cap || !closeBtn) return;
+  let lastFocus = null;
+  function openLightbox(item) {
+    const svg = item.querySelector("svg");
+    if (!svg) return;
+    lastFocus = item;
+    stage.innerHTML = svg.outerHTML;
+    const capEl = item.querySelector(".cap");
+    cap.textContent = capEl ? capEl.textContent : "";
+    cap.style.display = cap.textContent ? "" : "none";
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function closeLightbox() {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+  content.addEventListener("click", e => {
+    const item = e.target.closest(".gal-item");
+    if (item && content.contains(item)) openLightbox(item);
+  });
+  content.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const item = e.target.closest(".gal-item");
+    if (!item) return;
+    e.preventDefault();
+    openLightbox(item);
+  });
+  closeBtn.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+})();
+</script>
+</body>
+</html>

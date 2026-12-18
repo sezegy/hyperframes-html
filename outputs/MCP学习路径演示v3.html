@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 架构 · 完整学习路径演示 v3</title><style>
+:root{--acc:#B5CCF3;--soft:#DCE8FF;--soft2:#EAF2FF;--line:#D5E2F7;--ink:#1A2740;--ink2:#3E5C8A;--warn:#E5A22E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"微软雅黑",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#F4F8FF,#EAF2FF);line-height:1.75;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+.kick{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--ink2)}
+h1{font-size:24px;margin:6px 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 30px rgba(181,204,243,.25);margin-bottom:20px}
+.card h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 .step{background:var(--acc);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.lead-para{font-size:14.5px;color:var(--ink2);margin-bottom:14px}
+.lead-para b{color:var(--ink)}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stage svg{width:100%;height:auto;display:block}
+.anno{position:absolute;inset:0;pointer-events:none}
+.anno svg{width:100%;height:100%;overflow:visible}
+.hs{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--acc);border:2px solid #fff;box-shadow:0 0 0 2px var(--acc);cursor:pointer;pointer-events:auto;transition:transform .15s;transform:translate(-50%,-50%)}
+.hs:hover{transform:translate(-50%,-50%) scale(1.4);z-index:5}
+.hs .tip{position:absolute;opacity:0;width:250px;background:#1A2740;color:#EAF2FF;font-size:12px;line-height:1.6;padding:10px 12px;border-radius:10px;transition:.15s;pointer-events:none;z-index:9}
+.hs.tip-right .tip{left:20px;top:-14px}
+.hs.tip-left .tip{right:20px;top:-14px}
+.hs.tip-bottom .tip{top:22px;left:-117px}
+.hs:hover .tip{opacity:1}
+.hs .tip b{color:var(--acc);display:block;margin-bottom:3px}
+.flow{stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:7 7;animation:dash 1.2s linear infinite;opacity:.8}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.legend{display:flex;gap:16px;margin-top:14px;font-size:12px;color:var(--ink2);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:3px;border-radius:2px;display:inline-block}
+.read-order{background:#F4F8FF;border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:16px;font-size:13px;color:var(--ink2)}
+.read-order b{color:var(--ink)}
+.read-order ol{margin:6px 0 0 18px}
+.read-order li{margin:4px 0}
+.body p{margin:10px 0;color:var(--ink2);font-size:14px}
+.seg{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:11px 14px;border-radius:10px}
+.seg b{flex:none;font-size:12px;color:#fff;border-radius:6px;padding:2px 8px}
+.seg.what{background:#F4F8FF}.seg.what b{background:#5B8DD9}
+.seg.why{background:#FFF8EC}.seg.why b{background:var(--warn)}
+.seg.pit{background:#F6F1FF}.seg.pit b{background:#8E7CC3}
+.term{background:var(--soft);border-bottom:2px dotted var(--acc);cursor:pointer;position:relative;font-weight:600;color:var(--ink);padding:0 2px;border-radius:3px}
+.term:hover::after{content:attr(data-def);position:absolute;left:0;top:calc(100% + 6px);z-index:9;width:280px;background:#1A2740;color:#EAF2FF;font-size:12px;font-weight:400;padding:10px 12px;border-radius:10px}
+.qa details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#FBFDFF}
+.qa summary{cursor:pointer;font-size:13.5px;font-weight:700}
+.qa .ans{font-size:13px;color:var(--ink2);margin-top:8px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:8px}
+.tag.recite{background:var(--soft2);color:#5B8DD9}.tag.why{background:#FFF4E0;color:#C77E12}.tag.apply{background:#EAF7EF;color:#2E8B57}
+.src{font-size:11px;color:#8FA8DC;margin-top:14px}
+.warn-box{background:#FFF8EC;border:1px dashed var(--warn);border-radius:10px;padding:12px 16px;margin-top:14px;font-size:13px;color:var(--ink2)}
+.warn-box b{color:#C77E12}
+</style></head>
+<body><div class="wrap">
+<div class="kick">找图 + 批注 · 学习路径演示 v3</div>
+<h1>MCP 架构：从"看图"到"学懂"的完整路径</h1>
+
+<div class="card">
+<h2><span class="step">1</span>先说人话：这个图讲的是什么场景</h2>
+<div class="lead-para">
+你平时用的 AI 编程助手（如 Claude Desktop、Codex CLI）本体只是一个程序，它自己不会读你电脑里的文件、也连不上你的数据库。<b>MCP（Model Context Protocol）就是给这些 AI 程序插"扩展"的统一插座</b>——只要扩展按协议实现，AI 程序就能用它们干活。
+</div>
+<div class="lead-para">
+这张图描述的就是：<b>一个 AI 程序（Host）怎么通过若干个"连接器"（Client）去操作不同来源的数据（文件、数据库、外部 API）</b>。下面这张图里的每个方块，都是在回答"谁和谁连接、数据从哪来"。
+</div>
+</div>
+
+<div class="card">
+<h2><span class="step">2</span>看图：按 1→2→3 的顺序读</h2>
+<div class="stage">
+  
+<svg viewBox="0 0 880 560" xmlns="http://www.w3.org/2000/svg" font-family="微软雅黑">
+<rect width="880" height="560" fill="#FFFFFF"/>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8FA8DC"/></marker>
+</defs>
+<g stroke="#D5E2F7" fill="#F7FAFF" stroke-width="1.5">
+<rect x="60" y="80" width="250" height="130" rx="10"/>
+<rect x="60" y="255" width="250" height="210" rx="10"/>
+<rect x="620" y="255" width="180" height="210" rx="10"/>
+</g>
+<g font-size="13" fill="#8FA8DC" text-anchor="middle">
+<text x="185" y="100">应用宿主进程</text><text x="185" y="275">本机</text><text x="710" y="275">互联网</text>
+</g>
+<g stroke="#5B8DD9" stroke-width="2" fill="#EAF2FF">
+<rect x="85" y="120" width="90" height="46" rx="8"/>
+<rect x="215" y="120" width="80" height="46" rx="8"/>
+<rect x="215" y="300" width="80" height="50" rx="8"/>
+<rect x="660" y="300" width="90" height="50" rx="8"/>
+</g>
+<g stroke="#E5A22E" stroke-width="2" fill="#FFF4E0">
+<rect x="85" y="395" width="80" height="46" rx="8"/>
+<rect x="215" y="395" width="80" height="46" rx="8"/>
+<rect x="660" y="395" width="90" height="46" rx="8"/>
+</g>
+<g font-size="13" fill="#1A2740" text-anchor="middle">
+<text x="130" y="147">Host</text><text x="255" y="147">Client 1</text>
+<text x="255" y="321">Server 1</text><text x="705" y="321">Server 3</text>
+<text x="125" y="422">资源 A</text><text x="255" y="422">资源 B</text><text x="705" y="422">资源 C</text>
+</g>
+<g font-size="11" fill="#3E5C8A" text-anchor="middle">
+<text x="255" y="340">文件/Git</text><text x="705" y="340">外部API</text>
+</g>
+<g stroke="#8FA8DC" stroke-width="1.5" fill="none">
+<path d="M175 143 L215 143" marker-end="url(#arr)"/>
+<path d="M255 166 L255 300" marker-end="url(#arr)"/>
+<path d="M255 350 L255 395" marker-end="url(#arr)"/>
+<path d="M705 350 L705 395" marker-end="url(#arr)"/>
+</g>
+</svg>
+
+  <div class="anno"><svg viewBox="0 0 880 560">
+    <path class="flow" stroke="#5B8DD9" d="M 175 143 C 195 143 205 143 215 143"/>
+    <path class="flow" stroke="#E5A22E" d="M 255 166 C 255 210 255 260 255 300"/>
+    <path class="flow" stroke="#8E7CC3" d="M 240 345 C 210 365 185 385 168 398"/>
+  </svg></div>
+  <div class="hs tip-right" style="left:14.8%;top:26.2%"><span class="tip"><b>Host（宿主）</b>运行 AI 应用的容器：管 Client 生命周期、权限、安全策略，汇总上下文给模型</span></div>
+  <div class="hs tip-left" style="left:29%;top:26.2%"><span class="tip"><b>Client（连接器）</b>Host 内部的连接实例，每个 Client 只连一个 Server，负责消息路由</span></div>
+  <div class="hs tip-right" style="left:29%;top:55.7%"><span class="tip"><b>Server 1（本机·文件/Git）</b>本机 MCP 服务器：暴露文件读写、git 历史等能力</span></div>
+  <div class="hs tip-left" style="left:14.2%;top:71.8%"><span class="tip"><b>资源 A/B（本机数据）</b>Server 操作的数据源——文件内容、git 提交历史等</span></div>
+  <div class="hs tip-left" style="left:79.8%;top:55.7%"><span class="tip"><b>Server 3（远程·外部API）</b>运行在互联网上的 MCP 服务器，连外部服务</span></div>
+  <div class="hs tip-left" style="left:79.8%;top:71.8%"><span class="tip"><b>资源 C（远程数据）</b>云端数据，必须经 Server 3 访问</span></div>
+</div>
+<div class="legend">
+  <span><i style="background:#5B8DD9"></i>消息流：Host → Client（双向 JSON-RPC）</span>
+  <span><i style="background:#E5A22E"></i>权限边界：Client ↔ Server（严格一对一）</span>
+  <span><i style="background:#8E7CC3"></i>资源访问：Server ↔ Resource</span>
+</div>
+<div class="read-order">
+<b>建议读图顺序：</b>
+<ol>
+<li>先看<b>三个大框</b>（应用宿主进程 / 本机 / 互联网）——这是"数据在哪"的三个世界</li>
+<li>再看<b>蓝色方块</b>（Host / Client / Server）——这是"谁在干活"</li>
+<li>最后看<b>橙色方块</b>（资源 A/B/C）——这是"数据存在哪"</li>
+<li>注意三色虚线动画：蓝色是消息怎么走，橙色是权限边界，紫色是数据访问</li>
+</ol>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="step">3</span>逐个解释：刚才图里每块是什么</h2>
+<div class="body">
+<div class="seg what"><b>Host</b><p><span class="term" data-def="运行 AI 应用的程序，如 Claude Desktop、Codex CLI。它不是协议本身，而是承载协议的一端">Host（宿主）</span>是运行 AI 应用的容器，负责创建和管理多个 Client、控制权限、执行安全策略，并把上下文汇总给 AI 模型。</p></div>
+<div class="seg what"><b>Client</b><p><span class="term" data-def="Host 内部创建的连接实例，每个 Client 只连一个 Server，双向路由协议消息">Client（连接器）</span>不是"客户端程序"，而是 Host 内部的一个连接实例。每个 Client 与一个 Server 保持一对一连接，这是安全边界的基石。</p></div>
+<div class="seg what"><b>Server</b><p><span class="term" data-def="提供具体能力的独立进程或服务，暴露资源/工具/提示三种原语">Server（扩展）</span>是真正干活的模块——读文件、查数据库、调外部 API。可以是本机进程，也可以是远程服务。</p></div>
+<div class="seg what"><b>Resource</b><p><span class="term" data-def="Server 暴露的只读数据，由应用控制，如文件内容、git 历史">Resource（资源）</span>是 Server 背后的数据。Server 负责访问它，Client/Host 不直接碰数据。</p></div>
+<div class="seg why"><b>为什么这样设计</b><p>Host 统一管安全（不让 Server 乱来）；Server 只做一件事保持简单；Client 一对一保证"一个扩展出问题不影响别的"。这是解耦 + 安全的经典组合。</p></div>
+</div>
+</div>
+
+<div class="card">
+<h2><span class="step">4</span>易错点：初学者最容易搞混的 3 处</h2>
+<div class="warn-box">
+<b>① Client ≠ 客户端程序。</b>它是 Host 内部的连接实例，不是你电脑上另装的软件。
+</div>
+<div class="warn-box" style="margin-top:8px">
+<b>② Host 和 Client 不是一回事。</b>Host 是进程（如 Claude Desktop），Client 是它内部的一个连接对象，一个 Host 管多个 Client。
+</div>
+<div class="warn-box" style="margin-top:8px">
+<b>③ 三大原语的"控制方"容易记反。</b>Prompts 由<b>用户</b>触发（斜杠命令）、Resources 由<b>应用</b>管理（自动附加）、Tools 由<b>模型</b>调用（AI 决定用什么工具）。
+</div>
+</div>
+
+<div class="card qa">
+<h2><span class="step">5</span>检验：3 个关键问题</h2>
+<details><summary><span class="tag recite">复述</span>MCP 的三大原语分别由谁控制？</summary><div class="ans">Prompts 由用户控制、Resources 由应用控制、Tools 由模型控制。</div></details>
+<details><summary><span class="tag why">因果</span>为什么 Client 和 Server 必须一对一？</summary><div class="ans">为了隔离：每个 Server 的能力、权限、上下文被限制在自己的 Client 连接里，一个 Server 出错不污染其他连接。</div></details>
+<details><summary><span class="tag apply">易错</span>"Host 就是 Client"这句话对吗？</summary><div class="ans">不对。Host 是进程，Client 是它内部创建的连接实例，一个 Host 管多个 Client。</div></details>
+</div>
+
+<div class="src">底图依据：modelcontextprotocol 官方规范 2026-07-28 版（Apache-2.0）· 批注与讲解：本项目生成 · 本页验证「引言 → 读图 → 解释 → 易错 → 问答」的完整学习路径</div>
+</div></body></html>

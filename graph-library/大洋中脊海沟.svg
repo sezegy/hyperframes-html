@@ -1,0 +1,41 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">大洋中脊与海沟</text>
+
+  <!-- 海底地形剖面 -->
+  <g class="node">
+    <rect x="60" y="110" width="780" height="300" rx="10" fill="url(#deep)" stroke="#5B8DD9" stroke-width="2"/>
+    <!-- 海平面 -->
+    <line x1="60" y1="150" x2="840" y2="150" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- 海底轮廓 -->
+    <path d="M60 260 L180 280 L330 340 L450 300 L480 260 L520 300 L540 340 L700 300 L840 320 L840 410 L60 410 Z" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2" opacity="0.85"/>
+    <!-- 中脊（中央隆起） -->
+    <path d="M380 300 L450 250 L480 260 L450 300 Z" fill="#E5A22E" stroke="#E5A22E"/>
+    <text x="450" y="235" text-anchor="middle" font-size="19" font-weight="800" fill="#1A2740" font-family="微软雅黑">大洋中脊（张裂）</text>
+    <text x="450" y="255" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">海底扩张处</text>
+
+    <!-- 海沟（俯冲） -->
+    <path d="M700 300 L720 360 L740 300 Z" fill="#1A2740" stroke="#1A2740"/>
+    <text x="720" y="350" text-anchor="middle" font-size="19" font-weight="800" fill="#1A2740" font-family="微软雅黑">海沟</text>
+    <text x="720" y="372" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">板块俯冲</text>
+
+    <!-- 板块运动箭头 -->
+    <defs>
+      <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+        <path d="M0,0 L9,4 L0,8 Z" fill="#E5A22E"/>
+      </marker>
+    </defs>
+    <line x1="390" y1="300" x2="340" y2="300" stroke="#E5A22E" stroke-width="3" marker-end="url(#a3)"/>
+    <line x1="520" y1="300" x2="570" y2="300" stroke="#E5A22E" stroke-width="3" marker-end="url(#a3)"/>
+    <text x="455" y="320" text-anchor="middle" font-size="14" fill="#E5A22E" font-family="微软雅黑">← 张裂 →</text>
+  </g>
+
+  <text x="450" y="560" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">中脊处地壳张裂形成新海底，海沟处地壳俯冲消亡</text>
+  <text x="450" y="592" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">马里亚纳海沟：世界最深，约 11000 米</text>
+</svg>

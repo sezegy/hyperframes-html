@@ -1,0 +1,39 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5A22E"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+    <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE0A0"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海水温度分布规律</text>
+
+  <!-- 左：随纬度变化（表层） -->
+  <g class="node">
+    <text x="230" y="85" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">表层温度随纬度</text>
+    <rect x="60" y="100" width="340" height="60" rx="12" fill="url(#hot)" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="230" y="120" text-anchor="middle" font-size="18" fill="#1A2740" font-family="微软雅黑">低纬（赤道）</text>
+    <text x="230" y="145" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">暖 → 高纬（两极）冷</text>
+    <path d="M60 210 Q230 170 400 210" fill="none" stroke="#5B8DD9" stroke-width="3"/>
+    <circle cx="60" cy="210" r="6" fill="#E5A22E"/>
+    <circle cx="400" cy="210" r="6" fill="#5B8DD9"/>
+    <text x="230" y="245" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">赤道温度高，两极温度低</text>
+  </g>
+
+  <!-- 右：随深度变化 -->
+  <g class="node">
+    <text x="680" y="85" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">温度随深度</text>
+    <rect x="480" y="100" width="380" height="340" rx="12" fill="url(#depth)" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="660" y="130" text-anchor="middle" font-size="18" fill="#1A2740" font-family="微软雅黑">表层（暖）</text>
+    <text x="660" y="220" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">温跃层（骤降）</text>
+    <text x="660" y="400" text-anchor="middle" font-size="18" fill="#1A2740" font-family="微软雅黑">深层（冷而稳定）</text>
+    <line x1="480" y1="180" x2="860" y2="180" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="480" y1="260" x2="860" y2="260" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+
+  <text x="450" y="580" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">太阳热量难以到达深海，故深层水温低且稳定</text>
+</svg>

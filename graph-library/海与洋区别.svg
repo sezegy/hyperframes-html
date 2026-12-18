@@ -1,0 +1,41 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="osea2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#B5CCF3"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海与洋的区别</text>
+
+  <!-- 左：洋（广阔深水） -->
+  <g class="node">
+    <rect x="60" y="120" width="380" height="360" rx="16" fill="url(#osea2)" stroke="#5B8DD9" stroke-width="3"/>
+    <text x="250" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#1A2740" font-family="微软雅黑">洋（大洋）</text>
+    <!-- 深度示意 -->
+    <path d="M80 420 Q250 200 420 420 Z" fill="#B5CCF3" opacity="0.5"/>
+    <line x1="80" y1="420" x2="420" y2="420" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="250" y="450" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">广阔 · 深 · 远离大陆</text>
+    <text x="250" y="476" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">占海洋主体</text>
+  </g>
+
+  <!-- 右：海（靠大陆、浅） -->
+  <g class="node">
+    <!-- 大陆 -->
+    <path d="M480 140 L760 140 L780 380 Q640 340 520 300 Z" fill="#FFF4E0" stroke="#E5A22E" stroke-width="2"/>
+    <text x="680" y="200" text-anchor="middle" font-size="22" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">大陆</text>
+    <!-- 海 -->
+    <rect x="520" y="300" width="240" height="160" rx="14" fill="url(#osea2)" stroke="#5B8DD9" stroke-width="3"/>
+    <text x="640" y="350" text-anchor="middle" font-size="24" font-weight="800" fill="#1A2740" font-family="微软雅黑">海</text>
+    <text x="640" y="390" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">靠大陆 · 较浅</text>
+    <text x="640" y="418" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">常被陆地/岛屿包围</text>
+  </g>
+
+  <!-- 对比标注 -->
+  <g font-family="微软雅黑" font-size="18" fill="#3E5C8A">
+    <text x="450" y="520" text-anchor="middle">洋：面积大、水深、独立水体</text>
+    <text x="450" y="548" text-anchor="middle">海：面积小、水浅、靠近大陆边缘</text>
+  </g>
+
+  <text x="450" y="596" text-anchor="middle" font-size="17" fill="#E5A22E" font-family="微软雅黑">例：南海、渤海、黄海、东海都属于「海」</text>
+</svg>

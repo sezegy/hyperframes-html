@@ -1,0 +1,35 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="bio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4E0"/>
+      <stop offset="55%" stop-color="#B5CCF3"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海洋生物的分层分布</text>
+
+  <!-- 分层柱 -->
+  <g class="node">
+    <rect x="250" y="100" width="340" height="420" rx="14" fill="url(#bio)" stroke="#5B8DD9" stroke-width="3"/>
+    <line x1="250" y1="210" x2="590" y2="210" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 5"/>
+    <line x1="250" y1="360" x2="590" y2="360" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 5"/>
+
+    <!-- 浮游生物层 -->
+    <text x="420" y="150" text-anchor="middle" font-size="21" font-weight="800" fill="#1A2740" font-family="微软雅黑">浮游生物（表层）</text>
+    <text x="420" y="178" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">浮游植物 · 浮游动物</text>
+    <text x="420" y="198" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">随水漂流 · 食物网基础</text>
+
+    <!-- 游泳生物层 -->
+    <text x="420" y="270" text-anchor="middle" font-size="21" font-weight="800" fill="#1A2740" font-family="微软雅黑">游泳生物（中上层）</text>
+    <text x="420" y="298" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">鱼类 · 海洋哺乳动物</text>
+    <text x="420" y="318" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">能主动游动</text>
+
+    <!-- 底栖生物层 -->
+    <text x="420" y="420" text-anchor="middle" font-size="21" font-weight="800" fill="#1A2740" font-family="微软雅黑">底栖生物（海底）</text>
+    <text x="420" y="448" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">珊瑚 · 贝类 · 海星 · 蟹</text>
+    <text x="420" y="468" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">生活在海底或沉积物中</text>
+  </g>
+
+  <text x="450" y="570" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">浮游生物是海洋食物网的基础，也贡献大量氧气</text>
+</svg>

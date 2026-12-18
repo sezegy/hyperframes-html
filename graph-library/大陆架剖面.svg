@@ -1,0 +1,40 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="seaw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#B5CCF3"/>
+    </linearGradient>
+    <linearGradient id="landm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4E0"/>
+      <stop offset="100%" stop-color="#F2D9A6"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">大陆架剖面结构</text>
+
+  <!-- 海水 -->
+  <rect x="60" y="110" width="780" height="280" rx="10" fill="url(#seaw)" stroke="#5B8DD9" stroke-width="2"/>
+
+  <!-- 大陆 + 大陆架 + 陆坡 + 深海 -->
+  <g class="node">
+    <path d="M60 240 L240 240 L340 300 L420 390 L840 390 L840 490 L60 490 Z" fill="url(#landm)" stroke="#E5A22E" stroke-width="2"/>
+    <!-- 海平面线 -->
+    <line x1="60" y1="240" x2="840" y2="240" stroke="#5B8DD9" stroke-width="2"/>
+
+    <!-- 标注 -->
+    <text x="150" y="215" text-anchor="middle" font-size="20" font-weight="800" fill="#1A2740" font-family="微软雅黑">海岸</text>
+    <text x="290" y="275" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">大陆架</text>
+    <text x="290" y="305" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">平缓 · 浅水（&lt;200m）</text>
+    <text x="380" y="360" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">大陆坡</text>
+    <text x="630" y="415" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">深海平原</text>
+  </g>
+
+  <!-- 资源标注 -->
+  <g class="node" font-family="微软雅黑" font-size="16" fill="#3E5C8A">
+    <text x="250" y="450">▲ 渔业资源丰富</text>
+    <text x="250" y="476">▲ 石油、天然气</text>
+    <text x="250" y="502">▲ 砂矿、海洋生物</text>
+  </g>
+
+  <text x="450" y="570" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">大陆架是大陆向海洋的自然延伸，坡度平缓、水深较浅</text>
+</svg>

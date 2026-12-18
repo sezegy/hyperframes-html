@@ -787,6 +787,7 @@ bootstrap();
 
 // ================= 动态版（真实数据 + 真实 AI） =================
 let chaptersDyn = [];   // 来自 /api/course
+let courseTitleDyn = "操作系统";  // 课程标题（来自 /api/course，用于侧栏与概览标题）
 let chapterCache = {};  // chId -> 章节内容
 let dynState = { current: "overview", loading: null };
 
@@ -814,6 +815,10 @@ async function api(path, body) {
 async function bootstrap() {
   try {
     const course = await api("/api/course");
+    courseTitleDyn = course.courseTitle || courseTitleDyn;
+    document.title = courseTitleDyn + " · 学习站";
+    const logo = document.querySelector(".side-head .logo");
+    if (logo) logo.innerHTML = '<span class="mark">📘</span> ' + courseTitleDyn;
     chaptersDyn = course.chapters.map((c, i) => ({
       id: i + 1, chId: c.id, title: c.title, desc: c.desc,
       goals: c.goals || [], keys: c.keys || [],
@@ -898,7 +903,7 @@ function renderOverview() {
   const done = chaptersDyn.filter(c => c.generated).length;
   content.innerHTML = `
     <div class="hero">
-      <h1>操作系统 · 学习站</h1>
+      <h1>${courseTitleDyn} · 学习站</h1>
       <p>教材已按知识体系分为 ${chaptersDyn.length} 章。先看下面的知识关联图，把握整门课的结构，再逐章学习；未生成的章节点「继续加载」后 AI 才会现场生成。</p>
       <div class="meta"><span>共 ${chaptersDyn.length} 章</span><span>已生成 ${done} 章</span><span>每知识点 3 个关键问答</span></div>
     </div>

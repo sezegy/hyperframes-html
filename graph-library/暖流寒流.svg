@@ -1,0 +1,53 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5A22E"/>
+      <stop offset="100%" stop-color="#E5A22E"/>
+    </linearGradient>
+    <linearGradient id="cold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5B8DD9"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">暖流与寒流</text>
+
+  <!-- 左：暖流 -->
+  <g class="node">
+    <text x="230" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#E5A22E" font-family="微软雅黑">暖流</text>
+    <!-- 方向箭头 -->
+    <defs>
+      <marker id="aw" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+        <path d="M0,0 L9,4 L0,8 Z" fill="#E5A22E"/>
+      </marker>
+    </defs>
+    <line x1="120" y1="240" x2="340" y2="140" stroke="#E5A22E" stroke-width="6" marker-end="url(#aw)"/>
+    <text x="120" y="270" font-size="17" fill="#3E5C8A" font-family="微软雅黑">低纬</text>
+    <text x="300" y="120" font-size="17" fill="#3E5C8A" font-family="微软雅黑">高纬</text>
+    <text x="230" y="330" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">低纬 → 高纬 · 水温较高</text>
+    <text x="230" y="360" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">沿岸增温增湿</text>
+  </g>
+
+  <!-- 右：寒流 -->
+  <g class="node">
+    <text x="670" y="90" text-anchor="middle" font-size="22" font-weight="800" fill="#5B8DD9" font-family="微软雅黑">寒流</text>
+    <defs>
+      <marker id="ac" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+        <path d="M0,0 L9,4 L0,8 Z" fill="#5B8DD9"/>
+      </marker>
+    </defs>
+    <line x1="780" y1="140" x2="560" y2="240" stroke="#5B8DD9" stroke-width="6" marker-end="url(#ac)"/>
+    <text x="760" y="120" font-size="17" fill="#3E5C8A" font-family="微软雅黑">高纬</text>
+    <text x="520" y="270" font-size="17" fill="#3E5C8A" font-family="微软雅黑">低纬</text>
+    <text x="670" y="330" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">高纬 → 低纬 · 水温较低</text>
+    <text x="670" y="360" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">沿岸降温减湿</text>
+  </g>
+
+  <!-- 总结 -->
+  <g class="node" font-family="微软雅黑" font-size="18" fill="#3E5C8A">
+    <rect x="220" y="430" width="460" height="60" rx="12" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="450" y="466" text-anchor="middle">暖流增温增湿 · 寒流降温减湿</text>
+  </g>
+
+  <text x="450" y="560" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">洋流显著影响沿岸地区的气候</text>
+</svg>

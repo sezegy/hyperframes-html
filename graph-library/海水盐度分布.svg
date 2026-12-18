@@ -1,0 +1,39 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="salt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B5CCF3"/>
+      <stop offset="50%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#B5CCF3"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海水盐度分布规律</text>
+
+  <!-- 盐度随纬度曲线 -->
+  <g class="node">
+    <text x="450" y="90" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">全球表层盐度随纬度变化（副热带最高）</text>
+    <line x1="100" y1="360" x2="800" y2="360" stroke="#8FA8DC" stroke-width="2"/>
+    <line x1="100" y1="130" x2="100" y2="360" stroke="#8FA8DC" stroke-width="2"/>
+    <path d="M100 300 Q260 180 340 230 Q450 300 560 230 Q640 180 800 300" fill="none" stroke="#5B8DD9" stroke-width="3"/>
+    <!-- 标注 -->
+    <text x="100" y="125" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">60°N</text>
+    <text x="340" y="215" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">副热带高盐</text>
+    <text x="450" y="320" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">赤道低盐</text>
+    <text x="800" y="125" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">60°S</text>
+  </g>
+
+  <!-- 影响因素 -->
+  <g class="node" font-family="微软雅黑">
+    <text x="450" y="430" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A">影响盐度的主要因素</text>
+    <g font-size="18" fill="#3E5C8A">
+      <rect x="120" y="450" width="200" height="60" rx="10" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+      <text x="220" y="486" text-anchor="middle">蒸发强 → 盐度↑</text>
+      <rect x="350" y="450" width="200" height="60" rx="10" fill="#FFF4E0" stroke="#E5A22E" stroke-width="2"/>
+      <text x="450" y="486" text-anchor="middle">降水多 → 盐度↓</text>
+      <rect x="580" y="450" width="200" height="60" rx="10" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+      <text x="680" y="486" text-anchor="middle">淡水注入 → 盐度↓</text>
+    </g>
+  </g>
+
+  <text x="450" y="580" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">海水盐度平均值约 35‰（千分之三十五）</text>
+</svg>

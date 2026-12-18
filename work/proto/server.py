@@ -30,6 +30,23 @@ from course_model import load_course, build_dependency_graph  # noqa: E402
 
 MODEL = os.environ.get("AI_MODEL", "auto/deepseek-v4.1-flash-1214-free")
 
+# ---- 课程注册表：一个服务同一时间只服务一门课，用 --course 切换 ----
+COURSES = {
+    "os":    {"file": ROOT / "work/教材/course.json", "data": PROTO / "data", "out": "教学站.html"},
+    "ocean": {"file": ROOT / "work/海洋/course.json", "data": ROOT / "work/海洋/data", "out": "海洋教学站.html"},
+}
+_active_course = os.environ.get("COURSE_ID", "os")
+
+
+def _course_path():
+    return COURSES.get(_active_course, COURSES["os"])["file"]
+
+
+def _data_dir():
+    d = COURSES.get(_active_course, COURSES["os"])["data"]
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
 
 def _codex(prompt, timeout=240):
     """调用本机 Codex CLI，返回最终输出文本。失败返回 None。"""
@@ -73,7 +90,7 @@ def _list_graph_names():
 
 def generate_chapter(ch_id):
     """真实 AI 生成一章：知识点 + 讲解 + 图形名 + 每点 3 问答。"""
-    course = load_course(ROOT / "work/教材/course.json")
+    course = load_course(_course_path())
     ch = next((c for c in course["章节"] if c["id"] == ch_id), None)
     if not ch:
         return None, "章不存在"
@@ -160,14 +177,14 @@ def generate_chapter(ch_id):
 
         kp["图片"] = result
 
-    out = DATA / f"{ch_id}.json"
+    out = _data_dir() / f"{ch_id}.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     return data, None
 
 
 def ask(question, ch_id):
     """AI 问答：带当前章节上下文 + 教材事实。"""
-    course = load_course(ROOT / "work/教材/course.json")
+    course = load_course(_course_path())
     ctx = "（无具体章节，请基于课程整体回答）"
     if ch_id:
         ch = next((c for c in course["章节"] if c["id"] == ch_id), None)
@@ -203,7 +220,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/api/course":
-            course = load_course(ROOT / "work/教材/course.json")
+            course = load_course(_course_path())
             deps = build_dependency_graph(course)
             chapters = []
             for c in course["章节"]:
@@ -212,14 +229,14 @@ class Handler(BaseHTTPRequestHandler):
                     "goals": c.get("学习目标", []), "keys": c.get("重点", []),
                     "pre": c.get("前置", []), "next": c.get("后续", []),
                     "points": len(c.get("知识点", [])),
-                    "generated": (DATA / f"{c['id']}.json").exists(),
+                    "generated": (_data_dir() / f"{c['id']}.json").exists(),
                 })
             return self._json(200, {"courseTitle": course["课程标题"],
                                     "intro": course.get("课程简介", ""),
                                     "chapters": chapters, "deps": deps})
         m = re.match(r"^/api/chapter/(ch\d+)$", path)
         if m:
-            f = DATA / f"{m.group(1)}.json"
+            f = _data_dir() / f"{m.group(1)}.json"
             if f.exists():
                 return self._send(200, "application/json; charset=utf-8", f.read_bytes())
             return self._json(404, {"error": "章未生成"})
@@ -250,8 +267,25 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    print(f"教学站: http://localhost:{port}  （Ctrl+C 停止）")
+    global _active_course
+    args = sys.argv[1:]
+    port = 8000
+    course = _active_course
+    i = 0
+    while i < len(args):
+        if args[i] == "--course" and i + 1 < len(args):
+            course = args[i + 1]
+            i += 2
+        elif args[i].isdigit():
+            port = int(args[i])
+            i += 1
+        else:
+            i += 1
+    if course not in COURSES:
+        print(f"未知课程 {course}，可选：{', '.join(COURSES)}")
+        sys.exit(1)
+    _active_course = course
+    print(f"教学站: http://localhost:{port}  （课程: {course}，Ctrl+C 停止）")
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 

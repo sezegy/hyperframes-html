@@ -1,0 +1,47 @@
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#B5CCF3"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4E0"/>
+      <stop offset="100%" stop-color="#F2D9A6"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="44" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海洋覆盖地球表面约 71%</text>
+
+  <!-- 地球 -->
+  <circle cx="450" cy="300" r="210" fill="url(#sea)" stroke="#5B8DD9" stroke-width="3"/>
+
+  <!-- 陆地（示意几块大陆） -->
+  <g class="node" fill="url(#land)" stroke="#E5A22E" stroke-width="2">
+    <path d="M330 140 Q370 110 410 150 Q430 190 390 215 Q340 230 325 185 Z"/>
+    <path d="M470 165 Q520 140 560 175 Q545 220 505 225 Q465 205 470 165 Z"/>
+    <path d="M360 340 Q410 315 445 350 Q430 400 385 405 Q345 385 360 340 Z"/>
+    <path d="M520 350 Q580 335 605 375 Q590 420 540 425 Q505 400 520 350 Z"/>
+    <path d="M420 430 Q470 415 495 445 Q480 485 435 490 Q405 465 420 430 Z"/>
+  </g>
+
+  <!-- 经纬线 -->
+  <g stroke="#8FA8DC" stroke-width="1" fill="none" opacity="0.6">
+    <ellipse cx="450" cy="300" rx="210" ry="210"/>
+    <ellipse cx="450" cy="300" rx="210" ry="120"/>
+    <ellipse cx="450" cy="300" rx="210" ry="40"/>
+    <ellipse cx="450" cy="300" rx="120" ry="210"/>
+    <ellipse cx="450" cy="300" rx="40" ry="210"/>
+  </g>
+  <line x1="240" y1="300" x2="660" y2="300" stroke="#5B8DD9" stroke-width="2"/>
+  <line x1="450" y1="90" x2="450" y2="510" stroke="#5B8DD9" stroke-width="2"/>
+
+  <!-- 图例 -->
+  <g font-family="微软雅黑" font-size="20" fill="#3E5C8A">
+    <rect x="700" y="160" width="26" height="26" rx="5" fill="url(#sea)" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="736" y="182">海洋 71%</text>
+    <rect x="700" y="210" width="26" height="26" rx="5" fill="url(#land)" stroke="#E5A22E" stroke-width="2"/>
+    <text x="736" y="232">陆地 29%</text>
+  </g>
+
+  <text x="450" y="540" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">地球被称为「蓝色星球」：海洋面积约为陆地的两倍多</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="dens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海水密度分层与温盐环流</text>
+
+  <!-- 左：密度分层柱 -->
+  <g class="node">
+    <text x="230" y="85" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">垂直密度分层</text>
+    <rect x="110" y="105" width="240" height="320" rx="12" fill="url(#dens)" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="230" y="150" text-anchor="middle" font-size="18" fill="#1A2740" font-family="微软雅黑">表层：暖、低盐</text>
+    <text x="230" y="180" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">密度小（浮在上层）</text>
+    <line x1="110" y1="215" x2="350" y2="215" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="230" y="260" text-anchor="middle" font-size="18" fill="#1A2740" font-family="微软雅黑">深层：冷、高盐</text>
+    <text x="230" y="290" text-anchor="middle" font-size="17" fill="#3E5C8A" font-family="微软雅黑">密度大（沉在下层）</text>
+    <text x="230" y="390" text-anchor="middle" font-size="16" fill="#EAF2FF" font-family="微软雅黑">密度：表层 &lt; 深层</text>
+  </g>
+
+  <!-- 右：温盐环流示意 -->
+  <g class="node">
+    <text x="660" y="85" text-anchor="middle" font-size="20" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">温盐环流（密度驱动）</text>
+    <!-- 简化环流路径 -->
+    <path d="M560 180 Q720 140 820 200 Q760 300 640 320 Q560 280 560 180 Z" fill="none" stroke="#5B8DD9" stroke-width="3"/>
+    <defs>
+      <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+        <path d="M0,0 L9,4 L0,8 Z" fill="#5B8DD9"/>
+      </marker>
+    </defs>
+    <line x1="820" y1="200" x2="820" y2="320" stroke="#E5A22E" stroke-width="3" marker-end="url(#arr2)"/>
+    <text x="836" y="270" font-size="16" fill="#3E5C8A" font-family="微软雅黑">下沉</text>
+    <line x1="560" y1="320" x2="560" y2="180" stroke="#E5A22E" stroke-width="3" marker-end="url(#arr2)"/>
+    <text x="500" y="270" font-size="16" fill="#3E5C8A" font-family="微软雅黑">上升</text>
+    <text x="660" y="360" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">冷而咸的海水下沉，暖海水上升</text>
+    <text x="660" y="386" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">形成全球深层环流</text>
+  </g>
+
+  <text x="450" y="580" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">密度 = 温度↓ + 盐度↑，密度差异驱动深层洋流</text>
+</svg>

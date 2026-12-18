@@ -1,0 +1,47 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="prosea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#B5CCF3"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海洋保护的主要措施</text>
+
+  <!-- 海洋 -->
+  <rect x="60" y="110" width="780" height="300" rx="12" fill="url(#prosea)" stroke="#5B8DD9" stroke-width="2"/>
+
+  <!-- 保护措施卡片 -->
+  <g class="node" font-family="微软雅黑">
+    <!-- 海洋保护区 -->
+    <rect x="100" y="150" width="200" height="80" rx="12" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="200" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#1A2740">海洋保护区</text>
+    <text x="200" y="208" text-anchor="middle" font-size="15" fill="#3E5C8A">划定特殊管理区域</text>
+
+    <!-- 减少污染 -->
+    <rect x="350" y="150" width="200" height="80" rx="12" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="450" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#1A2740">减少污染</text>
+    <text x="450" y="208" text-anchor="middle" font-size="15" fill="#3E5C8A">减塑 · 控排</text>
+
+    <!-- 可持续捕捞 -->
+    <rect x="600" y="150" width="200" height="80" rx="12" fill="#FFFFFF" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="700" y="182" text-anchor="middle" font-size="20" font-weight="800" fill="#1A2740">可持续捕捞</text>
+    <text x="700" y="208" text-anchor="middle" font-size="15" fill="#3E5C8A">限制过度捕捞</text>
+  </g>
+
+  <!-- 恢复栖息地 -->
+  <g class="node" font-family="微软雅黑">
+    <rect x="350" y="280" width="200" height="80" rx="12" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="450" y="312" text-anchor="middle" font-size="20" font-weight="800" fill="#1A2740">恢复栖息地</text>
+    <text x="450" y="338" text-anchor="middle" font-size="15" fill="#3E5C8A">修复珊瑚礁 · 湿地</text>
+  </g>
+
+  <!-- 海洋生物 -->
+  <g class="node">
+    <path d="M180 380 q20 -14 40 0 q-20 14 -40 0 Z" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2"/>
+    <path d="M680 380 q20 -14 40 0 q-20 14 -40 0 Z" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2"/>
+  </g>
+
+  <text x="450" y="520" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">保护海洋生态，实现人与海洋和谐共生</text>
+  <text x="450" y="552" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">个人：减少一次性塑料 · 支持可持续海产品</text>
+</svg>

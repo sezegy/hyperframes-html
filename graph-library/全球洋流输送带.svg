@@ -1,0 +1,41 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <marker id="ab" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#E5A22E"/>
+    </marker>
+    <marker id="ab2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#5B8DD9"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">全球洋流输送带（温盐环流）</text>
+
+  <!-- 简化环流 -->
+  <g class="node">
+    <!-- 表层暖流（红色箭头，自左到右） -->
+    <path d="M160 160 L600 160" fill="none" stroke="#E5A22E" stroke-width="6" marker-end="url(#ab)"/>
+    <text x="380" y="140" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">表层暖流（低纬→高纬）</text>
+
+    <!-- 下沉 -->
+    <line x1="640" y1="160" x2="640" y2="280" stroke="#E5A22E" stroke-width="6" marker-end="url(#ab)"/>
+    <text x="660" y="230" font-size="16" fill="#3E5C8A" font-family="微软雅黑">冷海水下沉</text>
+
+    <!-- 深层寒流（蓝色箭头，自右到左） -->
+    <path d="M640 280 L160 280" fill="none" stroke="#5B8DD9" stroke-width="6" marker-end="url(#ab2)"/>
+    <text x="380" y="315" text-anchor="middle" font-size="18" fill="#5B8DD9" font-family="微软雅黑">深层寒流（高纬→低纬）</text>
+
+    <!-- 上升 -->
+    <line x1="160" y1="280" x2="160" y2="160" stroke="#5B8DD9" stroke-width="6" marker-end="url(#ab2)"/>
+    <text x="80" y="230" font-size="16" fill="#3E5C8A" font-family="微软雅黑">暖海水上升</text>
+  </g>
+
+  <!-- 说明 -->
+  <g class="node" font-family="微软雅黑" font-size="18" fill="#3E5C8A">
+    <rect x="180" y="390" width="540" height="80" rx="12" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="450" y="422" text-anchor="middle">表层风生洋流 + 深层温盐环流</text>
+    <text x="450" y="450" text-anchor="middle">共同构成全球输送带，调节全球热量</text>
+  </g>
+
+  <text x="450" y="540" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">把低纬热量带到高纬，使高纬地区比同纬度更温暖</text>
+  <text x="450" y="572" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">北大西洋暖流使西欧冬季比同纬度更温暖</text>
+</svg>

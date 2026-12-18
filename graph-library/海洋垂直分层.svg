@@ -1,0 +1,44 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="zone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF4E0"/>
+      <stop offset="45%" stop-color="#B5CCF3"/>
+      <stop offset="100%" stop-color="#1A2740"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海水按光照的垂直分层</text>
+
+  <!-- 分层柱 -->
+  <g class="node">
+    <rect x="300" y="100" width="300" height="380" rx="14" fill="url(#zone)" stroke="#5B8DD9" stroke-width="3"/>
+    <!-- 分层线 -->
+    <line x1="300" y1="210" x2="600" y2="210" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 5"/>
+    <line x1="300" y1="330" x2="600" y2="330" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 5"/>
+
+    <!-- 阳光带 -->
+    <text x="450" y="160" text-anchor="middle" font-size="22" font-weight="800" fill="#1A2740" font-family="微软雅黑">阳光带（0–200m）</text>
+    <text x="450" y="188" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">阳光充足 · 生物最丰富</text>
+
+    <!-- 暮光带 -->
+    <text x="450" y="270" text-anchor="middle" font-size="22" font-weight="800" fill="#1A2740" font-family="微软雅黑">暮光带（200–1000m）</text>
+    <text x="450" y="298" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">光线微弱 · 生物减少</text>
+
+    <!-- 深海带 -->
+    <text x="450" y="400" text-anchor="middle" font-size="22" font-weight="800" fill="#EAF2FF" font-family="微软雅黑">深海带（1000m以下）</text>
+    <text x="450" y="428" text-anchor="middle" font-size="16" fill="#B5CCF3" font-family="微软雅黑">黑暗 · 低温 · 高压</text>
+    <text x="450" y="452" text-anchor="middle" font-size="16" fill="#B5CCF3" font-family="微软雅黑">生物稀少但有特殊适应</text>
+  </g>
+
+  <!-- 右侧深度刻度 -->
+  <g font-family="微软雅黑" font-size="15" fill="#3E5C8A">
+    <line x1="620" y1="100" x2="650" y2="100" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="658" y="105">0m</text>
+    <line x1="620" y1="210" x2="650" y2="210" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="658" y="215">200m</text>
+    <line x1="620" y1="330" x2="650" y2="330" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="658" y="335">1000m</text>
+  </g>
+
+  <text x="450" y="560" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">阳光带是海洋生产力最高的区域，是绝大多数渔业资源所在</text>
+</svg>

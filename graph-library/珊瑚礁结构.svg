@@ -1,0 +1,44 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <linearGradient id="reefsea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </linearGradient>
+    <linearGradient id="reef" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5A22E"/>
+      <stop offset="100%" stop-color="#F2D9A6"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">珊瑚礁生态系统</text>
+
+  <!-- 海水 -->
+  <rect x="60" y="110" width="780" height="340" rx="12" fill="url(#reefsea)" stroke="#5B8DD9" stroke-width="2"/>
+  <line x1="60" y1="160" x2="840" y2="160" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="90" y="150" font-size="15" fill="#3E5C8A" font-family="微软雅黑">海平面</text>
+
+  <!-- 珊瑚礁 -->
+  <g class="node">
+    <path d="M120 440 Q220 300 340 360 Q440 320 540 380 Q660 340 760 440 Z" fill="url(#reef)" stroke="#E5A22E" stroke-width="2"/>
+    <!-- 珊瑚虫示意 -->
+    <circle cx="220" cy="380" r="14" fill="#FFFFFF" stroke="#E5A22E" stroke-width="2"/>
+    <circle cx="320" cy="400" r="14" fill="#FFFFFF" stroke="#E5A22E" stroke-width="2"/>
+    <circle cx="430" cy="390" r="14" fill="#FFFFFF" stroke="#E5A22E" stroke-width="2"/>
+    <circle cx="540" cy="400" r="14" fill="#FFFFFF" stroke="#E5A22E" stroke-width="2"/>
+    <circle cx="640" cy="395" r="14" fill="#FFFFFF" stroke="#E5A22E" stroke-width="2"/>
+    <text x="430" y="360" text-anchor="middle" font-size="19" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">珊瑚虫分泌钙质骨骼</text>
+
+    <!-- 共生藻 -->
+    <text x="430" y="470" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">虫黄藻（共生）提供能量与色彩</text>
+  </g>
+
+  <!-- 鱼类 -->
+  <g class="node" font-family="微软雅黑">
+    <path d="M680 260 q20 -14 40 0 q-20 14 -40 0 Z" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2"/>
+    <path d="M700 300 q18 -12 36 0 q-18 12 -36 0 Z" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="740" y="260" font-size="16" fill="#3E5C8A">鱼类栖息</text>
+  </g>
+
+  <text x="450" y="560" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">珊瑚礁生物多样性极高，被称为「海洋中的热带雨林」</text>
+  <text x="450" y="592" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">分布于温暖、清澈、浅水的热带和亚热带海域</text>
+</svg>

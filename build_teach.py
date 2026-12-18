@@ -19,13 +19,23 @@ sys.path.insert(0, str(ROOT))
 from course_model import load_course, build_dependency_graph  # noqa: E402
 
 
-def build():
-    course = load_course(ROOT / "work/教材/course.json")
+COURSES = {
+    "os":    {"file": ROOT / "work/教材/course.json", "data": ROOT / "work/proto/data", "out": "教学站.html"},
+    "ocean": {"file": ROOT / "work/海洋/course.json", "data": ROOT / "work/海洋/data", "out": "海洋教学站.html"},
+}
+
+
+def build(course_id="os"):
+    cfg = COURSES.get(course_id, COURSES["os"])
+    course_file = cfg["file"]
+    data_dir = cfg["data"]
+    out_name = cfg["out"]
+    course = load_course(course_file)
     deps = build_dependency_graph(course)
     chapters = []
     static_chs = {}
     for c in course["章节"]:
-        f = DATA / f"{c['id']}.json"
+        f = data_dir / f"{c['id']}.json"
         ch = {
             "id": c["id"], "title": c["标题"], "desc": c.get("简介", ""),
             "goals": c.get("学习目标", []), "keys": c.get("重点", []),
@@ -56,7 +66,7 @@ def build():
         sys.exit(1)
     html = html.replace(marker, inject + "\n" + marker, 1)
 
-    out = ROOT / "outputs/教学站.html"
+    out = ROOT / "outputs" / out_name
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding="utf-8")
     print(f"构建完成: {out}  ({out.stat().st_size // 1024} KB)")
@@ -64,4 +74,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    args = sys.argv[1:]
+    cid = "os"
+    if "--course" in args:
+        idx = args.index("--course")
+        if idx + 1 < len(args):
+            cid = args[idx + 1]
+    build(cid)

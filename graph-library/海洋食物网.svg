@@ -1,0 +1,57 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <marker id="af" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#5B8DD9"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">海洋食物网（能量传递）</text>
+
+  <!-- 层级：自下而上 -->
+  <g class="node" font-family="微软雅黑">
+    <!-- 生产者 -->
+    <rect x="360" y="480" width="180" height="50" rx="10" fill="#EAF2FF" stroke="#8FA8DC" stroke-width="2"/>
+    <text x="450" y="512" text-anchor="middle" font-size="19" font-weight="800" fill="#1A2740">生产者</text>
+    <text x="450" y="545" text-anchor="middle" font-size="15" fill="#3E5C8A">浮游植物等</text>
+
+    <!-- 初级消费者 -->
+    <rect x="360" y="360" width="180" height="50" rx="10" fill="#DCE8FF" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="450" y="392" text-anchor="middle" font-size="19" font-weight="800" fill="#1A2740">初级消费者</text>
+    <text x="450" y="425" text-anchor="middle" font-size="15" fill="#3E5C8A">浮游动物 · 小鱼</text>
+
+    <!-- 次级消费者 -->
+    <rect x="360" y="240" width="180" height="50" rx="10" fill="#B5CCF3" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="450" y="272" text-anchor="middle" font-size="19" font-weight="800" fill="#1A2740">次级消费者</text>
+    <text x="450" y="305" text-anchor="middle" font-size="15" fill="#3E5C8A">中型鱼类</text>
+
+    <!-- 顶级消费者 -->
+    <rect x="360" y="120" width="180" height="50" rx="10" fill="#5B8DD9" stroke="#5B8DD9" stroke-width="2"/>
+    <text x="450" y="152" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">顶级消费者</text>
+    <text x="450" y="185" text-anchor="middle" font-size="15" fill="#EAF2FF">鲨鱼 · 虎鲸</text>
+  </g>
+
+  <!-- 能量传递箭头（自下而上） -->
+  <g class="node">
+    <line x1="450" y1="478" x2="450" y2="412" stroke="#5B8DD9" stroke-width="3" marker-end="url(#af)"/>
+    <line x1="450" y1="358" x2="450" y2="292" stroke="#5B8DD9" stroke-width="3" marker-end="url(#af)"/>
+    <line x1="450" y1="238" x2="450" y2="172" stroke="#5B8DD9" stroke-width="3" marker-end="url(#af)"/>
+  </g>
+
+  <!-- 能量递减标注 -->
+  <g class="node" font-family="微软雅黑" font-size="15" fill="#E5A22E">
+    <text x="650" y="165">能量最多</text>
+    <text x="650" y="285">↓</text>
+    <text x="650" y="405">↓</text>
+    <text x="650" y="520">能量递减</text>
+  </g>
+
+  <!-- 分解者 -->
+  <g class="node" font-family="微软雅黑">
+    <rect x="100" y="480" width="180" height="50" rx="10" fill="#FFF4E0" stroke="#E5A22E" stroke-width="2"/>
+    <text x="190" y="512" text-anchor="middle" font-size="19" font-weight="800" fill="#3E5C8A">分解者</text>
+    <text x="190" y="545" text-anchor="middle" font-size="15" fill="#3E5C8A">细菌 · 分解有机物</text>
+    <line x1="280" y1="505" x2="358" y2="505" stroke="#E5A22E" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+
+  <text x="450" y="592" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">能量沿食物链逐级传递、逐级递减</text>
+</svg>

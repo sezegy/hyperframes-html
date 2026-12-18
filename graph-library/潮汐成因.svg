@@ -1,0 +1,49 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" class="graph-svg">
+  <defs>
+    <radialGradient id="earth" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EAF2FF"/>
+      <stop offset="100%" stop-color="#5B8DD9"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B5CCF3"/>
+    </linearGradient>
+  </defs>
+
+  <text x="450" y="42" text-anchor="middle" font-size="28" font-weight="800" fill="#1A2740" font-family="微软雅黑">潮汐的成因（月球引力）</text>
+
+  <!-- 地球 -->
+  <g class="node">
+    <circle cx="300" cy="320" r="130" fill="url(#earth)" stroke="#5B8DD9" stroke-width="3"/>
+    <text x="300" y="316" text-anchor="middle" font-size="22" font-weight="800" fill="#1A2740" font-family="微软雅黑">地球</text>
+    <text x="300" y="342" text-anchor="middle" font-size="16" fill="#3E5C8A" font-family="微软雅黑">海洋</text>
+
+    <!-- 潮汐隆起 -->
+    <ellipse cx="300" cy="320" rx="150" ry="120" fill="none" stroke="#E5A22E" stroke-width="3" stroke-dasharray="4 4"/>
+    <!-- 近月侧隆起 -->
+    <path d="M300 200 Q430 200 440 320 Q300 350 300 320 Z" fill="#B5CCF3" opacity="0.6"/>
+    <text x="395" y="230" font-size="16" fill="#E5A22E" font-family="微软雅黑">涨潮（近月）</text>
+    <!-- 远月侧隆起 -->
+    <path d="M300 440 Q170 440 160 320 Q300 290 300 320 Z" fill="#B5CCF3" opacity="0.6"/>
+    <text x="150" y="470" font-size="16" fill="#E5A22E" font-family="微软雅黑">涨潮（远月）</text>
+  </g>
+
+  <!-- 月球 -->
+  <g class="node">
+    <circle cx="730" cy="320" r="70" fill="url(#moon)" stroke="#8FA8DC" stroke-width="3"/>
+    <text x="730" y="316" text-anchor="middle" font-size="22" font-weight="800" fill="#3E5C8A" font-family="微软雅黑">月球</text>
+    <text x="730" y="342" text-anchor="middle" font-size="15" fill="#3E5C8A" font-family="微软雅黑">引力</text>
+  </g>
+
+  <!-- 引力箭头 -->
+  <defs>
+    <marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#E5A22E"/>
+    </marker>
+  </defs>
+  <line x1="440" y1="320" x2="650" y2="320" stroke="#E5A22E" stroke-width="3" marker-end="url(#a4)"/>
+  <text x="545" y="305" text-anchor="middle" font-size="16" fill="#E5A22E" font-family="微软雅黑">引力 →</text>
+
+  <text x="450" y="560" text-anchor="middle" font-size="18" fill="#3E5C8A" font-family="微软雅黑">月球引力使正对和背对月球两侧的海水隆起，形成涨潮</text>
+  <text x="450" y="592" text-anchor="middle" font-size="18" fill="#E5A22E" font-family="微软雅黑">大潮：新月和满月时，日月引力叠加</text>
+</svg>

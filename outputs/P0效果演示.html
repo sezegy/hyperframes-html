@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P0 效果演示 · 心脏四腔</title>
+<style>
+:root{--acc:#B5CCF3;--soft:#DCE8FF;--soft2:#EAF2FF;--line:#D5E2F7;--ink:#1A2740;--ink2:#3E5C8A;--warn:#E5A22E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"微软雅黑",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#F4F8FF 0%,#EAF2FF 100%);min-height:100vh;line-height:1.7}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--ink2)}
+h1{font-size:24px;margin:6px 0 20px}
+.kp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 30px rgba(181,204,243,.25)}
+h2{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+h2 .n{background:var(--acc);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+figure{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;margin:0 0 14px}
+figure svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:12px;color:var(--ink2);margin-top:8px}
+.src{display:inline-block;margin-left:8px;font-size:11px;color:#5B8DD9;border:1px solid rgba(91,141,217,.35);border-radius:999px;padding:1px 8px;background:#F1F6FF;text-decoration:none}
+.body{font-size:14.5px;color:var(--ink2);margin:14px 0}
+.seg{display:flex;gap:8px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:10px}
+.seg b{flex:none;font-size:12px;color:#fff;border-radius:6px;padding:2px 8px;margin-top:2px}
+.seg p{font-size:13.5px;color:var(--ink2)}
+.seg.what{background:#F4F8FF}.seg.what b{background:#5B8DD9}
+.seg.why{background:#FFF8EC}.seg.why b{background:var(--warn)}
+.seg.pit{background:#F6F1FF}.seg.pit b{background:#8E7CC3}
+.term{background:var(--soft);border-bottom:2px dotted var(--acc);cursor:pointer;position:relative;padding:0 2px;border-radius:3px;font-weight:600;color:var(--ink)}
+.term:hover::after,.term.open::after{content:attr(data-def);position:absolute;left:0;top:calc(100% + 6px);z-index:9;width:280px;background:#1A2740;color:#EAF2FF;font-size:12px;font-weight:400;line-height:1.6;padding:10px 12px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.term:hover::before,.term.open::before{content:"";position:absolute;left:12px;top:calc(100% + 1px);border:6px solid transparent;border-bottom-color:#1A2740;z-index:10}
+.qa{border-top:1px dashed var(--line);padding-top:16px;margin-top:18px}
+.qa .t{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--ink2);margin-bottom:10px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:8px;vertical-align:1px}
+.tag.recite{background:var(--soft2);color:#5B8DD9}
+.tag.why{background:#FFF4E0;color:#C77E12}
+.tag.apply{background:#EAF7EF;color:#2E8B57}
+.qa details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#FBFDFF}
+.qa summary{cursor:pointer;font-size:13.5px;font-weight:700}
+.qa .ans{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.7}
+.srcnote{font-size:11px;color:#8FA8DC;margin-top:16px}
+.footer{display:flex;gap:12px;margin-top:20px}
+.btn{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;color:var(--ink)}
+.btn small{display:block;color:var(--ink2);font-size:11px;margin-top:3px}
+.btn:hover{border-color:var(--acc);background:var(--soft2)}
+.note{font-size:12px;color:var(--ink2);background:#FFF8EC;border:1px dashed var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">P0 改造效果演示</div>
+<h1>这不是现在的页面，是改完后学生看到的样子</h1>
+
+<div class="note">⚠️ 演示说明：以下内容为手写示例，展示「三段式讲解 + 术语解释 + 分层问答 + 图注规范化」的最终效果。</div>
+
+<div class="kp">
+<h2><span class="n">1</span>心脏的四个腔与血流方向</h2>
+
+<svg style="max-height:420px;margin:0 auto" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="900" height="620" fill="#FFFFFF"/>
+<text x="40" y="46" font-family="微软雅黑" font-size="24" font-weight="bold" fill="#1A2740">心脏四腔与血流方向（示意图，非解剖精确）</text>
+<g font-family="微软雅黑" font-size="18" fill="#1A2740" stroke="#5B8DD9" stroke-width="2">
+  <rect x="60" y="110" width="330" height="150" rx="18" fill="#EAF2FF"/>
+  <text x="225" y="160" text-anchor="middle" stroke="none">右心房</text>
+  <text x="225" y="196" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">接收全身回流的缺氧血</text>
+  <rect x="60" y="290" width="330" height="170" rx="18" fill="#DCE8FF"/>
+  <text x="225" y="345" text-anchor="middle" stroke="none">右心室</text>
+  <text x="225" y="381" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">泵血 → 肺动脉 → 肺</text>
+  <rect x="470" y="110" width="330" height="150" rx="18" fill="#FFF4E0"/>
+  <text x="635" y="160" text-anchor="middle" stroke="none">左心房</text>
+  <text x="635" y="196" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">接收肺静脉回流的富氧血</text>
+  <rect x="470" y="290" width="330" height="170" rx="18" fill="#B5CCF3"/>
+  <text x="635" y="345" text-anchor="middle" stroke="none">左心室</text>
+  <text x="635" y="381" text-anchor="middle" font-size="14" fill="#3E5C8A" stroke="none">泵血 → 主动脉 → 全身</text>
+  <line x1="390" y1="185" x2="470" y2="185" stroke="#8FA8DC" stroke-dasharray="6 6"/>
+  <text x="430" y="172" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">房间隔</text>
+  <line x1="390" y1="375" x2="470" y2="375" stroke="#8FA8DC" stroke-dasharray="6 6"/>
+  <text x="430" y="362" text-anchor="middle" font-size="13" stroke="none" fill="#3E5C8A">室间隔</text>
+  <path d="M225 260 V290" stroke="#5B8DD9" marker-end="url(#a)"/>
+  <path d="M635 260 V290" stroke="#5B8DD9" marker-end="url(#a)"/>
+  <path d="M110 290 V260" stroke="#E5A22E" stroke-width="3" marker-end="url(#b)"/>
+  <path d="M560 290 V260" stroke="#E5A22E" stroke-width="3" marker-end="url(#b)"/>
+</g>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5B8DD9"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E5A22E"/></marker>
+</defs>
+<text x="450" y="522" text-anchor="middle" font-size="14" fill="#3E5C8A" font-family="微软雅黑">蓝色箭头＝静脉血路径　橙色箭头＝动脉血路径</text>
+<text x="450" y="556" text-anchor="middle" font-size="13" fill="#E5A22E" font-family="微软雅黑">注意：本图为教学示意，不代表真实解剖比例</text>
+<text x="450" y="590" text-anchor="middle" font-size="12" fill="#8FA8DC" font-family="微软雅黑">真实解剖图见同知识点检索图（Wikimedia Commons, CC BY）</text>
+</svg>
+
+<figure class="cap-wrap">
+<div class="cap">心脏四腔与血流路径（示意图，非解剖精确）<a class="src" href="#" onclick="return false">真实解剖图 · Wikimedia CC BY 3.0</a><br><span style="color:#8FA8DC">读图：先看蓝色箭头（静脉血），再看橙色箭头（动脉血），最后看中间两条虚线（房间隔/室间隔）</span></div>
+</figure>
+
+<div class="body">
+  <div class="seg what"><b>是什么</b><p>心脏内部被分成四个腔：上面两个是<b>心房</b>（负责接收血液），下面两个是<b>心室</b>（负责把血泵出去）。左右两侧由房间隔、室间隔完全隔开。</p></div>
+  <div class="seg why"><b>为什么</b><p>因为肺和全身是两条不同的「运输线」：右心只负责把血送去肺换气（路程短、压力低），左心负责把血送去全身（路程远、压力高），所以左右心室壁厚度差别很大。</p></div>
+  <div class="seg pit"><b>常见误解</b><p>以为「左」「右」是你看图时的左右——其实医学上的左右是指<b>病人自己的左右</b>，所以图上左心画在右侧。这是最容易混淆的一点。</p></div>
+</div>
+
+<div class="qa">
+  <div class="t">3 个关键问题</div>
+  <details><summary><span class="tag recite">复述</span>Q1：心脏的四个腔分别是什么？</summary><div class="ans">左心房、左心室、右心房、右心室。心房收血，心室泵血。</div></details>
+  <details><summary><span class="tag why">因果</span>Q2：为什么左心室壁比右心室厚得多？</summary><div class="ans">因为体循环要把血送到全身，路程远、阻力大，需要更高压力；而肺循环路程短，右心室不需要那么厚的肌肉。</div></details>
+  <details><summary><span class="tag apply">易错</span>Q3：看心脏示意图时，图上左侧的「右心房」是不是画错了？</summary><div class="ans">不是。医学图的左右按「病人自己的左右」标注，与观看者视角相反。</div></details>
+</div>
+
+<div class="srcnote">来源：教材常识 + Wikimedia 真实解剖图（CC BY 3.0）· 由 AI 辅助生成讲解，已过质量门禁（字数/术语/问答类型）</div>
+</div>
+
+<div class="footer">
+  <div class="btn">← 上一节<small>心脏的位置与外形</small></div>
+  <div class="btn">本节进度 2 / 6 ✓<small>已自动保存</small></div>
+  <div class="btn">下一节：体循环与肺循环 →<small>学完本节自动解锁</small></div>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.term').forEach(t=>{t.addEventListener('click',e=>{e.preventDefault();t.classList.toggle('open')})});
+</script>
+</body>
+</html>
